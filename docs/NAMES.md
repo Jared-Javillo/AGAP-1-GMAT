@@ -81,3 +81,10 @@ GMAT report files keep the old prefix (written inside each script), so scorers s
 | `results_isl_link_budget.txt` | `isl_link_budget_results.txt` |
 | `results_launch_mass.txt` | `launch_mass_budget_results.txt` |
 | `results_power_thermal.txt` | `power_thermal_budget_results.txt` |
+
+## Added 9 December 2026
+
+| New name | Output prefix | Note |
+|---|---|---|
+| `option_b_pairs_61deg.script` | `B61_6EO_pair3_` | option B at the 61 degree access angle |
+| `option_c_hub_61deg.script` | `C61_6EO_hub_` | option C at the 61 degree access angle |

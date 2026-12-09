@@ -20,6 +20,8 @@ RULES = [
     (r"AGAP1_V2_S2_E3_o(\d+)", lambda m: f"serveany55_3eo_{ph(m[1])}"),
     (r"AGAP1_V2_S3_E6even_o(\d+)", lambda m: f"serveany55_6eo_even_{ph(m[1])}"),
     (r"AGAP1_V2_A_3EO_trail3", lambda m: "option_a_trailing"),
+    (r"AGAP1_V2_B61_6EO_pair3", lambda m: "option_b_pairs_61deg"),
+    (r"AGAP1_V2_C61_6EO_hub", lambda m: "option_c_hub_61deg"),
     (r"AGAP1_V2_B_6EO_pair3", lambda m: "option_b_pairs"),
     (r"AGAP1_V2_C_6EO_hub", lambda m: "option_c_hub"),
     (r"AGAP1_V2_D_3EO_hub", lambda m: "option_d_hub_3eo"),

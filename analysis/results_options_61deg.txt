@@ -1,0 +1,9 @@
+Options B and C at the 61 degree access angle (SDD 5.2.4), GMAT R2026a, 6 EO satellites (3 close pairs), 10 min allowance, first 7 days, 51 observations.
+Scripts: 06_Baseline_v2/option_b_pairs_61deg (prefix B61_6EO_pair3), option_c_hub_61deg (prefix C61_6EO_hub); generator tools/gmat_variants/make_options_61.py; scorer v2_latency.pl. Link range 1500 km for both, as in the 55 degree runs.
+
+B61_6EO_pair3            QC,ILOILO,DAVAO                              obs  51  n= 51 mean 11.09 h med 11.63 h max 11.90 h | <=30m   0.0% <=1h   0.0% <=3h   0.0% <=6h   0.0%
+B61_6EO_pair3            QC,ILOILO,DAVAO,SVALBARD                     obs  51  n= 51 mean  2.31 h med  0.32 h max  4.46 h | <=30m  51.0% <=1h  51.0% <=3h  51.0% <=6h 100.0%
+B61_6EO_pair3            QC,ILOILO,DAVAO,SVALBARD,TROLL               obs  51  n= 51 mean  0.35 h med  0.32 h max  0.46 h | <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+C61_6EO_hub              QC,ILOILO,DAVAO                              obs  51  n= 51 mean 19.00 h med 22.19 h max 35.75 h | <=30m   0.0% <=1h   0.0% <=3h   0.0% <=6h   0.0%
+C61_6EO_hub              QC,ILOILO,DAVAO,SVALBARD                     obs  51  n= 51 mean 14.77 h med 16.84 h max 28.64 h | <=30m   3.9% <=1h   3.9% <=3h   7.8% <=6h  21.6%
+C61_6EO_hub              QC,ILOILO,DAVAO,SVALBARD,TROLL               obs  51  n= 51 mean 14.44 h med 16.84 h max 28.64 h | <=30m   3.9% <=1h   3.9% <=3h   7.8% <=6h  23.5%
