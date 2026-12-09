@@ -1,0 +1,11 @@
+Command contact gaps (hours), baseline with the station sets of the ground station study; first 7 days; three ring phasings (o0, o40, o80).
+any satellite = longest gap with no contact to any of the 3 AGAP-1 satellites; one satellite = longest gap to a given satellite (worst of the 3).
+
+station set                                       any, worst phasing  one, worst phasing   per phasing (any / one)
+PhilSA only                                                    10.07               12.19   10.07 / 12.19, 10.07 / 12.19, 10.07 / 12.19
++ Svalbard                                                      2.40                4.53   2.40 / 4.53, 2.40 / 4.53, 2.39 / 4.53
++ Svalbard + Troll (baseline)                                   0.40                1.49   0.40 / 1.49, 0.40 / 1.49, 0.40 / 1.49
++ Svalbard + Kiruna (contingency, Troll lost)                   2.40                4.53   2.40 / 4.53, 2.40 / 4.53, 2.39 / 4.53
++ Troll + Kiruna (contingency, Svalbard lost)                   0.43                1.51   0.43 / 1.51, 0.43 / 1.51, 0.43 / 1.51
++ Svalbard + Inuvik                                             0.41                1.53   0.41 / 1.53, 0.41 / 1.53, 0.41 / 1.53
++ Troll + Tromso                                                0.43                1.51   0.43 / 1.51, 0.41 / 1.50, 0.42 / 1.50

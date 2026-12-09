@@ -1,0 +1,8 @@
+Disposal orbit lifetime, 750 x 300 km sun-synchronous, 100 kg, Cd 2.2, Jacchia-Roberts drag, GMAT R2026a (SDD 12.2). Scripts: 07_Disposal_lifetime/LIFE_*.script
+Each run ends with the GMAT message "Jacchia-Roberts atmosphere model is not available for altitudes below 100 km", which marks decay. The table gives the last stored sample (every 10 days); the satellite decays within the next 10 days. Lifetime is therefore 80 to 370 days over solar flux 70 to 200 (drag area 1.8 m2) and about 190 days at 1.0 m2.
+
+case                            last sample (day)  perigee alt then (km)  apogee alt then (km)
+F10.7 70, drag area 1.8 m2                    370                    181                   226
+F10.7 150, drag area 1.8 m2                   120                    205                   266
+F10.7 200, drag area 1.8 m2                    80                    218                   375
+F10.7 150, drag area 1.0 m2                   180                    244                   483

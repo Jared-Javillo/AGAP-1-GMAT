@@ -1,0 +1,6 @@
+WPS imaging coverage of the baseline (6 EO satellites in two planes, 61 deg access), first 7 days; visits = windows within 1 hour counted once; visit interval = start of one visit to the start of the next.
+Script: tools/gmat_variants/coverage.py <output> <prefix> 6
+
+S1E61_o0_  visits  26 (3.7/day) | visit interval median  6.55 h, longest 11.95 h
+S1E61_o40_ visits  26 (3.7/day) | visit interval median  6.55 h, longest 11.95 h
+S1E61_o80_ visits  26 (3.7/day) | visit interval median  6.55 h, longest 11.95 h
