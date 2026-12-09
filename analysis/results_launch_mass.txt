@@ -17,14 +17,15 @@
    LTAN 07:00: Sun angle  54.6 to  75.6 deg, longest eclipse 22.0 min
    LTAN 10:30: Sun angle  14.6 to  25.5 deg, longest eclipse 34.7 min
 
-2. Delta-v by drop altitude (Hohmann raise to 750 km, 6 m/s phasing, disposal by perigee 300 km, 10% margin) and propellant (monopropellant, 220 s)
-       drop    raise    total  with 10%   propellant on 120 kg at 220 s
-     500 km  134.7 m/s    264 m/s     290 m/s           15.1 kg (total impulse 32.6 kN s)
-     525 km  120.9 m/s    250 m/s     275 m/s           14.3 kg (total impulse 31.0 kN s)
-     550 km  107.2 m/s    236 m/s     260 m/s           13.6 kg (total impulse 29.4 kN s)
-     560 km  101.7 m/s    231 m/s     254 m/s           13.3 kg (total impulse 28.7 kN s)
-   design basis: the lowest drop seen (500 km): 290 m/s, propellant 15.1 kg on a 120 kg satellite (the 260 m/s of PER-SC-02 covers drops of about 548 km and above)
-   the monopropellant system must deliver 32.6 kN s of total impulse; the 12 kN s integrated system found in the search gives about 109 m/s on 120 kg and is too small
+2. Delta-v by drop altitude (raise to 750 km with the plane change from the sun-synchronous inclination of the drop altitude, 6 m/s phasing, disposal by perigee 300 km, 10% margin) and propellant (monopropellant, 220 s)
+       drop    raise  raise+plane    total  with 10%   propellant on 120 kg at 220 s
+     500 km  134.7 m/s    187.6 m/s    316 m/s     348 m/s           17.9 kg (total impulse 38.6 kN s)
+     525 km  120.9 m/s    168.9 m/s    298 m/s     328 m/s           16.9 kg (total impulse 36.5 kN s)
+     550 km  107.2 m/s    150.2 m/s    279 m/s     307 m/s           15.9 kg (total impulse 34.3 kN s)
+     575 km   93.5 m/s    131.5 m/s    260 m/s     286 m/s           14.9 kg (total impulse 32.2 kN s)
+     600 km   79.9 m/s    112.7 m/s    242 m/s     266 m/s           13.9 kg (total impulse 30.0 kN s)
+   design basis: the lowest drop seen (500 km): 350 m/s, propellant 18.0 kg on a 120 kg satellite (this budget covers drops of about 500 km and above; 290 m/s covers about 575 km and above)
+   the monopropellant system must deliver 38.8 kN s of total impulse; the 12 kN s integrated system found in the search gives about 109 m/s on 120 kg and is too small
 
 3. Mass budget per satellite (kg). Components other than propellant are ASSUMED unless marked; ranges in the last two columns are the stress cases.
    item                                                                        nominal  type
@@ -41,22 +42,22 @@
    Structure, separation interface and mechanisms                                 15.0  A   conventional rule of 20% of spacecraft mass (Univ. of Colorado FISHCHIPS study) gives 15.6 kg; InfraSat 10.55 kg (15.1%)
    Dry mass, nominal                                                              45.1
    Margin on dry mass (A: 40%)                                                    18.0
-   Propellant, 290 m/s at 220 s (D)                                               15.1
-   WET MASS                                                                       78.2   against the 120 kg limit of PER-SC-01: slack 41.8 kg (35%)
+   Propellant, 350 m/s at 220 s (D)                                               18.0
+   WET MASS                                                                       81.1   against the 120 kg limit of PER-SC-01: slack 38.9 kg (32%)
 
    stress cases (the propellant is recomputed for the wet mass reached, same delta-v)
-   nominal                                              wet mass   72.2 kg (propellant  9.1 kg) -> fits 120 kg, slack  47.8 kg
-   ISL terminal 12 kg (SCOT80 class)                    wet mass   78.6 kg (propellant  9.9 kg) -> fits 120 kg, slack  41.4 kg
-   every assumed mass 30% higher                        wet mass   93.9 kg (propellant 11.8 kg) -> fits 120 kg, slack  26.1 kg
-   every assumed mass 50% higher                        wet mass  108.3 kg (propellant 13.6 kg) -> fits 120 kg, slack  11.7 kg
-   terminal 12 kg and every other mass 30% higher       wet mass   96.5 kg (propellant 12.1 kg) -> fits 120 kg, slack  23.5 kg
-   every assumed mass 50% higher (margin stays 40%)     wet mass  108.3 kg (propellant 13.6 kg) -> fits 120 kg, slack  11.7 kg
+   nominal                                              wet mass   74.3 kg (propellant 11.1 kg) -> fits 120 kg, slack  45.7 kg
+   ISL terminal 12 kg (SCOT80 class)                    wet mass   80.8 kg (propellant 12.1 kg) -> fits 120 kg, slack  39.2 kg
+   every assumed mass 30% higher                        wet mass   96.5 kg (propellant 14.5 kg) -> fits 120 kg, slack  23.5 kg
+   every assumed mass 50% higher                        wet mass  111.4 kg (propellant 16.7 kg) -> fits 120 kg, slack   8.6 kg
+   terminal 12 kg and every other mass 30% higher       wet mass   99.2 kg (propellant 14.9 kg) -> fits 120 kg, slack  20.8 kg
+   every assumed mass 50% higher (margin stays 40%)     wet mass  111.4 kg (propellant 16.7 kg) -> fits 120 kg, slack   8.6 kg
    cross-check, shares of the dry mass with margin: 
    structure 33% of dry mass (worked example: 15% of wet), power system 21% (24%), propulsion dry 9% (7.9% incl. propellant, 5.5 kg), attitude control 13% (4.6%) of a 70 kg SAR smallsat budget (arXiv 2107.09253)
 
 4. Launch stack and cost (rideshare price secondary source, Feb 2026: $350,000 up to 50 kg, $7,000 per kg beyond)
    3 x 120 kg ceiling            360 kg -> $2.52M
-   3 x nominal 78 kg             235 kg -> $1.64M
+   3 x nominal 81 kg             243 kg -> $1.70M
    3 x stress case 109 kg        327 kg -> $2.29M
    dedicated launch capacity found: Firefly Alpha 630 to 745 kg to a 500 km SSO (secondary, less at 750 km, not found); Electron about 200 to 225 kg (too small); Vega-C about 2,200 kg to 700 km (ESA).
    disposal: perigee 300 km costs 123 m/s; 450 km would cost 81 m/s and 500 km 67 m/s (propellant saving about 2 to 2.5 kg); lifetime from 300 km (GMAT, 100 kg): 80 to 370+ days over F10.7 of 200 to 70, 230 days at 1.0 m2.

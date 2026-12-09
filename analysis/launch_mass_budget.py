@@ -72,8 +72,15 @@ for lt in (16.0, 16.5, 17.0, 17.27, 18.0, 19.0, 19.5, 5.0, 5.5, 6.0, 6.5, 7.0, 1
     emit(f"   LTAN {fmt(lt)}: Sun angle {b.min():5.1f} to {b.max():5.1f} deg, longest eclipse {e:4.1f} min")
 
 emit("")
-emit("2. Delta-v by drop altitude (Hohmann raise to 750 km, 6 m/s phasing, disposal by perigee 300 km, 10% margin) and propellant (monopropellant, 220 s)")
+emit("2. Delta-v by drop altitude (raise to 750 km with the plane change from the sun-synchronous inclination of the drop altitude, 6 m/s phasing, disposal by perigee 300 km, 10% margin) and propellant (monopropellant, 220 s)")
 vc = lambda r: math.sqrt(MU / r)
+J2 = 1.08263e-3
+RATE = 2 * math.pi / (365.2422 * 86400)
+
+
+def inc_sso(h):
+    a = RE + h; n = math.sqrt(MU / a ** 3)
+    return math.degrees(math.acos(-RATE / (1.5 * J2 * n * (RE / a) ** 2)))
 
 
 def hoh(h1, h2):
@@ -82,21 +89,31 @@ def hoh(h1, h2):
     return 1000 * (abs(math.sqrt(MU * (2 / r1 - 1 / a)) - vc(r1)) + abs(vc(r2) - math.sqrt(MU * (2 / r2 - 1 / a))))
 
 
+def combined(h1, h2):
+    """Raise and plane change as one two-burn transfer, the plane change split between the burns to minimise the total."""
+    r1, r2 = RE + h1, RE + h2
+    v1, v2 = vc(r1), vc(r2)
+    vt1 = math.sqrt(2 * MU * r2 / (r1 * (r1 + r2))); vt2 = math.sqrt(2 * MU * r1 / (r2 * (r1 + r2)))
+    di = math.radians(inc_sso(h2) - inc_sso(h1))
+    burn = lambda va, vb, ang: math.sqrt(va ** 2 + vb ** 2 - 2 * va * vb * math.cos(ang))
+    return 1000 * min(burn(v1, vt1, a) + burn(v2, vt2, di - a) for a in [di * k / 2000 for k in range(2001)])
+
+
 def disposal(hp):
     r = RE + 750; rp = RE + hp; a = (r + rp) / 2
     return 1000 * (vc(r) - math.sqrt(MU * (2 / r - 1 / a)))
 
 
-emit(f"   {'drop':>8} {'raise':>8} {'total':>8} {'with 10%':>9} {'propellant on 120 kg at 220 s':>31}")
+emit(f"   {'drop':>8} {'raise':>8} {'raise+plane':>12} {'total':>8} {'with 10%':>9} {'propellant on 120 kg at 220 s':>31}")
 DV = {}
-for h in (500, 525, 550, 560):
-    tot = hoh(h, 750) + 6 + disposal(300)
+for h in (500, 525, 550, 575, 600):
+    tot = combined(h, 750) + 6 + disposal(300)
     DV[h] = 1.1 * tot
     mp = 120 * (1 - math.exp(-1.1 * tot / (G0 * 220)))
-    emit(f"   {h:>5} km {hoh(h, 750):>6.1f} m/s {tot:>6.0f} m/s {1.1 * tot:>7.0f} m/s {mp:>14.1f} kg (total impulse {mp * 220 * G0 / 1000:.1f} kN s)")
+    emit(f"   {h:>5} km {hoh(h, 750):>6.1f} m/s {combined(h, 750):>8.1f} m/s {tot:>6.0f} m/s {1.1 * tot:>7.0f} m/s {mp:>14.1f} kg (total impulse {mp * 220 * G0 / 1000:.1f} kN s)")
 DV_DESIGN = math.ceil(DV[500] / 5) * 5
 MP = 120 * (1 - math.exp(-DV_DESIGN / (G0 * 220)))
-emit(f"   design basis: the lowest drop seen (500 km): {DV_DESIGN} m/s, propellant {MP:.1f} kg on a 120 kg satellite (the 260 m/s of PER-SC-02 covers drops of about 548 km and above)")
+emit(f"   design basis: the lowest drop seen (500 km): {DV_DESIGN} m/s, propellant {MP:.1f} kg on a 120 kg satellite (this budget covers drops of about 500 km and above; 290 m/s covers about 575 km and above)")
 emit("   the monopropellant system must deliver " + f"{MP * 220 * G0 / 1000:.1f} kN s of total impulse; the 12 kN s integrated system found in the search gives about 109 m/s on 120 kg and is too small")
 
 emit("")
@@ -121,7 +138,7 @@ for n, v, t, note in items:
     emit(f"   {n:<74} {v:>8.1f}  {t}   {note}")
 emit(f"   {'Dry mass, nominal':<74} {dry:>8.1f}")
 emit(f"   {'Margin on dry mass (A: 40%)':<74} {MARGIN * dry:>8.1f}")
-emit(f"   {'Propellant, 290 m/s at 220 s (D)':<74} {MP:>8.1f}")
+emit(f"   {'Propellant, ' + str(DV_DESIGN) + ' m/s at 220 s (D)':<74} {MP:>8.1f}")
 wet = dry * (1 + MARGIN) + MP
 emit(f"   {'WET MASS':<74} {wet:>8.1f}   against the 120 kg limit of PER-SC-01: slack {120 - wet:.1f} kg ({100 * (120 - wet) / 120:.0f}%)")
 emit("")
