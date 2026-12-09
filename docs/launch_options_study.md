@@ -59,3 +59,8 @@ Disposal (123 m/s) and phasing (6 m/s) are taken unchanged from the SDD. The RAA
 6. Arianespace, "Any mission to any orbit" (VV24, Sentinel-2C): https://www.arianespace.com/any-mission-to-any-orbit/
 7. Firefly Aerospace, Alpha: https://fireflyspace.com/alpha/
 8. SatNews, "SpaceX limits future commercial rideshare bookings past 2028": https://satnews.com/2026/07/20/spacex-limits-future-commercial-rideshare-bookings-past-2028-amid-severe-manifest-saturation/
+
+## 6. SpaceX Rideshare Payload User's Guide, Version 11 (August 2026)
+The guide was found at https://storage.googleapis.com/rideshare-static/Rideshare_Payload_Users_Guide.pdf and read in full. The facts used are in `docs/spacex_guide_facts.md`. It settles the loads, the minimum frequency (40 Hz), the interfaces, the qualification approach (protoflight, each flight unit), the pressure vessel rules and the rule that propulsive maneuvers wait 7 days after separation.
+It does not give a standard drop altitude, a local time or a price: the drop-off altitude is chosen from the mission's list of available orbits about five months before launch, and the price is on spacex.com/rideshare. Those three items still have to come from SpaceX or an integrator such as Exolaunch.
+Consequence for the delta-v: nothing in the guide changes the 350 m/s budget; the 7-day wait before any burn leaves about 23 of the 30 days of phasing.
