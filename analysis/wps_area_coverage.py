@@ -4,7 +4,7 @@ Input: output/SNAP_States.txt, 7 days, one row per 60 s (AGAP1_Baseline_Snapshot
 A partner 'sees' a ground cell when it is at least ELEV degrees above that cell's horizon (the study's SAR access criterion is 45 deg).
 Two regions are measured: the whole sea region and a tight box around the three monitoring points. The region boxes are my own
 rough rectangles, not an official boundary of the Philippines' exclusive economic zone.
-Outputs: analysis/gmat_results_area_coverage.txt and figures/agap1_wps_coverage_gmat.png
+Outputs: analysis/results_area_coverage.txt and figures/agap1_wps_coverage_gmat.png
 Run: py wps_area_coverage.py
 """
 import os
@@ -95,7 +95,7 @@ for elev in (45, 30):
                          f"in the whole week {week:.1f}% ({never:.1f}% never seen); average passes per cell per day {mean_passes:.2f}")
 text = "\n".join(out_lines)
 print(text)
-with open(os.path.join(HERE, "gmat_results_area_coverage.txt"), "w", encoding="utf-8") as fh:
+with open(os.path.join(HERE, "results_area_coverage.txt"), "w", encoding="utf-8") as fh:
     fh.write("GMAT R2026a states (AGAP1_Baseline_Snapshot.script, 7 days, 60 s), partner elevation criterion applied to every cell of a 0.25 deg grid.\n"
              "Regions are rough rectangles of mine, not an official boundary.\n" + text + "\n")
 

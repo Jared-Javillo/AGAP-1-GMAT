@@ -151,5 +151,5 @@ for lab, m in (("3 x 120 kg ceiling", 360.0), (f"3 x nominal {wet:.0f} kg", 3 * 
     emit(f"   {lab:<26} {m:6.0f} kg -> ${cost / 1e6:.2f}M")
 emit("   dedicated launch capacity found: Firefly Alpha 630 to 745 kg to a 500 km SSO (secondary, less at 750 km, not found); Electron about 200 to 225 kg (too small); Vega-C about 2,200 kg to 700 km (ESA).")
 emit("   disposal: perigee 300 km costs 123 m/s; 450 km would cost 81 m/s and 500 km 67 m/s (propellant saving about 2 to 2.5 kg); lifetime from 300 km (GMAT, 100 kg): 80 to 370+ days over F10.7 of 200 to 70, 230 days at 1.0 m2.")
-(HERE / "launch_mass_budget_results.txt").write_text("\n".join(out) + "\n", encoding="utf-8")
-print("\nwrote analysis\\launch_mass_budget_results.txt")
+(HERE / "results_launch_mass.txt").write_text("\n".join(out) + "\n", encoding="utf-8")
+print("\nwrote analysis\\results_launch_mass.txt")

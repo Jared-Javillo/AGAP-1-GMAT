@@ -5,7 +5,7 @@ plus a usable flag computed for the run's maxIslRange. A smaller range is theref
 The scoring below replicates gmat_scripts\\06_Baseline_v2\\v2_latency.pl line for line; validate() checks it
 against the Perl output. Extra outputs the Perl scorer does not give: unserved observations, link-window lengths, COV-02 wait, ranges used.
 
-usage: py isl_range_sweep.py            (validation, then sweep; writes gmat_results_isl_range.txt)
+usage: py isl_range_sweep.py            (validation, then sweep; writes results_isl_range.txt)
 """
 import sys
 import re
@@ -306,5 +306,5 @@ if __name__ == "__main__":
     emit(f"   direction of the link relative to local horizontal (nominal circular orbits, usable link-minutes): EO sees the AI satellite from {eo_el.min():.1f} to {eo_el.max():.1f} deg (5th pct {np.percentile(eo_el, 5):.1f}); AI sees the EO satellite from {ai_el.min():.1f} to {ai_el.max():.1f} deg (5th pct {np.percentile(ai_el, 5):.1f})")
     emit(f"   at the 5000 km limit exactly: EO elevation {np.degrees(np.arcsin((r2 ** 2 - r1 ** 2 - 5000 ** 2) / (2 * r1 * 5000))):.1f} deg, AI elevation {np.degrees(np.arcsin((r1 ** 2 - r2 ** 2 - 5000 ** 2) / (2 * r2 * 5000))):.1f} deg; at 1500 km: EO {np.degrees(np.arcsin((r2 ** 2 - r1 ** 2 - 1500 ** 2) / (2 * r1 * 1500))):.1f} deg")
     emit("   extra loss versus 5000 km for a shorter range: " + ", ".join(f"{R} km {20 * np.log10(5000 / R):.1f} dB" for R in (3500, 4000, 4500)))
-    (HERE / "gmat_results_isl_range.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print("\nwrote analysis\\gmat_results_isl_range.txt")
+    (HERE / "results_isl_range.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\nwrote analysis\\results_isl_range.txt")

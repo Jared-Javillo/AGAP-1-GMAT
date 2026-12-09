@@ -1,4 +1,4 @@
-"""MRR figure: the current baseline from GMAT states (06_Baseline_v2\\AGAP1_V2_SNAPB.script, one orbit, inertial frame, 1 Jan 2028).
+"""MRR figure: the current baseline from GMAT states (06_Baseline_v2\\positions_option_b.script, one orbit, inertial frame, 1 Jan 2028).
 Three AGAP-1 satellites at 750 km in one plane, six EO satellites at 500 km in two planes. Two views to scale:
 left, looking down the AGAP-1 orbit normal (the three 17:16 EO satellites share that plane); right, looking down the normal of the 10:30 EO plane.
 Writes figures\\agap1_baseline_gmat.png."""

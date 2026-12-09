@@ -11,6 +11,9 @@ Run: py make_v2_script.py            (writes all configurations below)
 import re
 from pathlib import Path
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from names import new_script
 ARCH = Path(__file__).resolve().parents[2] / "gmat_scripts"   # repo layout: tools/gmat_variants/ -> gmat_scripts/
 RING = (ARCH / "02_Main_study" / "AGAP1_WPS_Ring60_750km_Svalbard_10d.script").read_text(encoding="utf-8", errors="replace").replace("\r", "")
 HUB = (ARCH / "02_Main_study" / "AGAP1_WPS_Hub_750km_Svalbard_10d.script").read_text(encoding="utf-8", errors="replace").replace("\r", "")
@@ -172,8 +175,9 @@ def generate(tag, eo, ai, extra, elev, title, isl=1500):
 
 EndWhile
 """
-    (OUT / f"AGAP1_V2_{tag}.script").write_text(s, encoding="utf-8")
-    print("wrote", f"AGAP1_V2_{tag}.script", f"({nai} AI, {neo} EO, {len(stations)} stations, {elev} deg)")
+    fname = (new_script(f"AGAP1_V2_{tag}") or f"AGAP1_V2_{tag}") + ".script"
+    (OUT / fname).write_text(s, encoding="utf-8")
+    print("wrote", fname, f"({nai} AI, {neo} EO, {len(stations)} stations, {elev} deg)")
 
 
 ALLX = ["GS_TROLL", "GS_DONGARA", "GS_INUVIK"]

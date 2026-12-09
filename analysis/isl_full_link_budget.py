@@ -203,5 +203,5 @@ emit(f"   The pointing loss is 8.686 (error / half-angle)^2 dB. Spacecraft body 
 emit("")
 emit("G. Not in this budget")
 emit("   Acquisition and tracking time; coding gain and the bit-error target; electrical power of the terminal; background from the Earth, and sun outage handling (section A and B give the occurrence).")
-(HERE / "isl_full_link_budget_results.txt").write_text("\n".join(out) + "\n", encoding="utf-8")
-print("\nwrote analysis\\isl_full_link_budget_results.txt")
+(HERE / "results_isl_full_link_budget.txt").write_text("\n".join(out) + "\n", encoding="utf-8")
+print("\nwrote analysis\\results_isl_full_link_budget.txt")

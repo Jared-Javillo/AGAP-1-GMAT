@@ -12,7 +12,7 @@ Iloilo, Davao, Svalbard and Troll. Epoch 1 January 2028, 7-day scoring window.
 
 | Folder | What it holds |
 |---|---|
-| `gmat_scripts/` | The GMAT scripts, in numbered folders (see `gmat_scripts/README.md`). `06_Baseline_v2` holds the live baseline (`S1E61_*`) and the ground station study (`GSS_*`). |
+| `gmat_scripts/` | The GMAT scripts, in numbered folders (see `gmat_scripts/README.md`). `06_Baseline_v2` holds the live baseline (`baseline_*`) and the ground station study (`groundstations_*`); `docs/NAMES.md` maps the old names. |
 | `tools/gmat_variants/` | Python generators that write the variant scripts, a batch runner and the scorer for the ground station study. Regenerating gives byte-identical scripts. |
 | `analysis/` | Python models and budgets (link budget, power and thermal, launch mass, coverage, figures) and their result files (`gmat_results_*.txt`). |
 | `figures/` | Figures built from GMAT output. |
@@ -24,9 +24,9 @@ Iloilo, Davao, Svalbard and Troll. Epoch 1 January 2028, 7-day scoring window.
 2. Run a script headless: `GmatConsole.exe --run <script>` (10-day runs take 2 to 4 minutes). Reports go to GMAT's `output` folder.
 3. Point the tools at that folder: set `GMAT_OUTPUT` to it (default `./output`).
 4. Score: `perl gmat_scripts/06_Baseline_v2/v2_latency.pl <output> <tag> 3 6 600 <station list>`, or `py tools/gmat_variants/score_gs_study.py` for the ground station study.
-5. Batch run: `powershell -File tools/gmat_variants/run_variants.ps1 -GmatRoot <GMAT folder> -Folder 06_Baseline_v2 -Pattern 'AGAP1_V2_GSS_*.script'`.
+5. Batch run: `powershell -File tools/gmat_variants/run_variants.ps1 -GmatRoot <GMAT folder> -Folder 06_Baseline_v2 -Pattern 'groundstations_*.script'`.
 
-Check: the baseline with Svalbard + Troll must score mean 0.53 h, worst 3.23 h, 100% within 6 h for phasing `o0` (tag `S1E61_o0`).
+Check: the baseline with Svalbard + Troll must score mean 0.53 h, worst 3.23 h, 100% within 6 h for `baseline_phase00` (output prefix `S1E61_o0`, which the scorer takes as its tag).
 
 ## Rules
 

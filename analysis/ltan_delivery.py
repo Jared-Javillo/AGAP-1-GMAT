@@ -29,5 +29,5 @@ for label, tags in CASES:
         T = np.concatenate(allT)
         emit(f"   LTAN {label:<17} {'pooled':<16} " + stat_line(nobs_all, T) + f" | unserved {un}")
     emit("")
-(HERE / "gmat_results_ltan.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
-print("wrote analysis\\gmat_results_ltan.txt")
+(HERE / "results_ltan.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+print("wrote analysis\\results_ltan.txt")

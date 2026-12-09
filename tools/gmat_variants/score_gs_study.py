@@ -70,5 +70,5 @@ for tag in PH:
 for s in sites: lines.append(f"  {s:10s} {tot[s]:5.2f} h/day")
 lines += ["", "Distinct contact time of each station set, h/day per satellite", ""]
 for nm, _ in SETS: lines.append(f"  {nm:36s} {un[nm]:5.2f} h/day")
-Path(ROOT / "analysis" / "gmat_results_ground_station_study.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+Path(ROOT / "analysis" / "results_ground_stations.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 print("written")

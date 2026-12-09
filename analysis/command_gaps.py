@@ -43,5 +43,5 @@ for name, extra in SETS:
         anyg.append(longest_gap([x for s in "ABC" for x in sat_iv[s]]))
         oneg.append(max(longest_gap(sat_iv[s]) for s in "ABC"))
     lines.append(f"{name:48s} {max(anyg):19.2f} {max(oneg):19.2f}   " + ", ".join(f"{a:.2f} / {o:.2f}" for a, o in zip(anyg, oneg)))
-Path(__file__).with_name("gmat_results_command_gaps.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+Path(__file__).with_name("results_command_gaps.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 print("\n".join(lines))

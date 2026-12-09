@@ -2,7 +2,7 @@ use strict; use warnings;
 # Delivery time for a v2 run (any number of AI satellites and EO satellites) and any set of ground stations.
 # usage: perl v2_latency.pl <output dir> <tag> <nAI> <nEO> <allowance seconds> <comma list of station names>
 #   e.g. perl v2_latency.pl out A_3EO_trail3 3 3 600 GS_QC,GS_ILOILO,GS_DAVAO,GS_SVALBARD,GS_TROLL
-# Reads <tag>_EO_Access.txt, <tag>_Contacts_A..., <tag>_Observations_EO1...  (made by AGAP1_V2_<tag>.script)
+# Reads <tag>_EO_Access.txt, <tag>_Contacts_A..., <tag>_Observations_EO1...  (made by the script whose output prefix is <tag>; see docs/NAMES.md)
 # Same logic as wps_latency_d600.pl: from each observation, the first minute any AI satellite has a usable link to that EO satellite;
 # add the allowance; deliver at the next ground pass of the best linked AI satellite (immediately if already in a pass).
 my ($D, $TAG, $NAI, $NEO, $ALLOW, $LIST) = @ARGV;

@@ -345,5 +345,5 @@ for A in (0.10, 0.15, 0.33):
         cells.append(max(0.0, loss - Q_MIN))
     emit(f"   cold-case heater at {A:.2f} m2: " + ", ".join(f"{c:.1f} W at {T} C" for c, T in zip(cells, (-10, 0, 10))))
 emit(f"   transients, adiabatic: AI module 1 kg at 25 W for 10 min {25 * 600 / 900:.0f} K; ISL terminal 5 kg at 60 W for 10 min {60 * 600 / (5 * 900):.1f} K; whole satellite, 104 W excess for 10 min {(pk60 - a60) * 600 / C_SAT:.2f} K; 20 min eclipse with 30 W imbalance {30 * 1200 / C_SAT:.2f} K")
-(HERE / "power_thermal_budget_results.txt").write_text("\n".join(out) + "\n", encoding="utf-8")
-print("\nwrote analysis\\power_thermal_budget_results.txt")
+(HERE / "results_power_thermal.txt").write_text("\n".join(out) + "\n", encoding="utf-8")
+print("\nwrote analysis\\results_power_thermal.txt")

@@ -1,3 +1,5 @@
+> Script names changed on 9 December 2026 (for example `AGAP1_V2_S1E61_o0` is now `baseline_phase00`). See `docs/NAMES.md`; the text below uses the old names.
+
 # Baseline v2: what it is and what GMAT shows
 
 Built 17 Oct 2026. **Status: proposed, not yet adopted in the Google Docs.** All numbers below are from GMAT R2026a runs (10 days, observations in the first 7), single phasing, 10 minute transfer-and-processing allowance unless stated.
@@ -72,7 +74,7 @@ Each run takes 1 to 5 minutes; do not stop one partway.
 
 # Option S: serve any partner (3 AI, 750 km ring, 5000 km laser link)
 
-Added 17 Oct 2026 after the question "what if we still want to serve any partner?". The AI satellites are **not** tied to any EO: three in a ring at 750 km (120 deg apart), as in v1, but with a **5000 km laser link** (the CubeISL class is 1500 km) and the other v2 changes (ICEYE-class EO payload at 55 deg, six EO satellites, extra ground stations). Confirmed in GMAT (scripts `AGAP1_V2_S1..S3_*.script`; results `independent_check/gmat_results_v2_serve_any.txt`, screening `v2_serve5000_results.txt`).
+Added 17 Oct 2026 after the question "what if we still want to serve any partner?". The AI satellites are **not** tied to any EO: three in a ring at 750 km (120 deg apart), as in v1, but with a **5000 km laser link** (the CubeISL class is 1500 km) and the other v2 changes (ICEYE-class EO payload at 55 deg, six EO satellites, extra ground stations). Confirmed in GMAT (scripts `AGAP1_V2_S1..S3_*.script`; results `independent_check/results_serve_any_55deg.txt`, screening `v2_serve5000_results.txt`).
 
 | Configuration (55 deg, 10 min allowance) | Stations | Obs/week | Mean delivery | Worst | Within 30 min | Within 6 h | Longest imaging gap |
 |---|---|---|---|---|---|---|---|
