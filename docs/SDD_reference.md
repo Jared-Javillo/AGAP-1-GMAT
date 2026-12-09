@@ -1,17 +1,19 @@
 # Where the SDD numbers come from
 
 Each row names an SDD section, the claim it makes, and the script and result file that back it. Result files are in `analysis/`.
-Scripts are in `gmat_scripts/`. Section numbers refer to the SDD of 9 December 2026.
+Scripts are in `gmat_scripts/`. Section numbers refer to the SDD of 9 December 2026 (chapter 5 numbering as in the document).
 
 | SDD section | Claim | Script | Result file |
 |---|---|---|---|
-| 5.2 Constellation architecture | Three 750 km ring satellites match the alternatives (hub, string, two planes, SSO companions, low inclination) | `03_Other_architectures_tested`, `05_Earlier_and_supporting_work` | `gmat_results_sso_companions.txt`, `gmat_results_v2.txt` |
-| 5.2 and 5.3 Robustness | Altitude, LTAN, phasing and access-angle variants | `04_Robustness_checks`, `tools/gmat_variants/make_variants.py` | `gmat_results_robustness.txt`, `gmat_results_ltan.txt`, `gmat_results_elevation.txt`, `gmat_results_v2_altitude.txt` |
-| 5.2 Ground station selection, 5.3 ground station study | Svalbard + Troll gives mean 0.77 h, worst 3.35 h, 3.7 h/day of contact; Troll + Tromso or Kiruna matches it; a third station adds nothing | `06_Baseline_v2/AGAP1_V2_GSS_o{0,40,80}.script`, `tools/gmat_variants/make_gs_study.py`, `score_gs_study.py` | `gmat_results_ground_station_study.txt` |
-| 5.3 Delivery results | Every observation within 6 h, worst 3.35 h, mean 0.53 to 0.97 h across three phasings | `06_Baseline_v2/AGAP1_V2_S1E61_o{0,40,80}.script`, `v2_latency.pl` | `gmat_results_v2_serve_any.txt`, `gmat_results_isl_range.txt` |
-| 5.3 Imaging and command contact | 3.7 visits a day, median gap 6.6 h, longest 12.0 h; command gap 0.4 h and 1.5 h | `tools/gmat_variants/coverage.py`, `06_Baseline_v2` S1E61 scripts | `gmat_results_v2_coverage.txt`, `gmat_results_area_coverage.txt` |
-| 5.3 Platform allowance | 10-minute allowance sensitivity | `06_Baseline_v2/v2_latency.pl` | `gmat_results_v2_allowance.txt` |
-| 5.3 Satellite count | 1 to 5 ring satellites | `04_Robustness_checks` | `gmat_results_satellite_count.txt` |
+| 5.2.2 Orbital plane | Delivery does not depend on the LTAN; power and thermal fix the window of about 17:15 to 18:50 | `06_Baseline_v2/AGAP1_V2_S1E61LT0600_o0`, `S1E61LT1030_o0`, `S1E61LT1800_o{0,20,40,80}`; `analysis/launch_mass_budget.py` section 1 | `gmat_results_ltan.txt` |
+| 5.2.3 Orbit altitude | 750 km: 600 km misses the 6 h bound in one phasing, 800 km gains nothing | `06_Baseline_v2/AGAP1_V2_S1E61_a600_o{0,40,80}`, `S1E61_a800_o{0,40,80}`, `S1E61_o{0,40,80}` | `gmat_results_v2_altitude.txt` |
+| 5.2.4 Constellation architecture | Ring of three at 750 km against pairs at 500 km and a single hub; two partner planes halve the imaging gap | `06_Baseline_v2/AGAP1_V2_B_6EO_pair3`, `AGAP1_V2_C_6EO_hub`; `03_Other_architectures_tested/AGAP1_LI20_Companions500_10d` (low inclination) | `gmat_results_v2.txt`, `gmat_results_v2_coverage.txt` |
+| 5.2.5 and 5.3.3 Ground stations | Svalbard + Troll: mean 0.77 h, worst 3.35 h, 3.7 h/day of contact; Troll with Tromso or Kiruna matches it; a third station adds nothing | `06_Baseline_v2/AGAP1_V2_GSS_o{0,40,80}`, `tools/gmat_variants/make_gs_study.py`, `score_gs_study.py` | `gmat_results_ground_station_study.txt` |
+| 5.3.2 Simulation setup | Force model, epoch, access angle, ISL rule | `06_Baseline_v2/AGAP1_V2_S1E61_o{0,40,80}`, `v2_latency.pl` | |
+| 5.3.3 Delivery results | Every observation within 6 h, worst 3.35 h, mean 0.53 to 0.97 h across three phasings | `06_Baseline_v2/AGAP1_V2_S1E61_o{0,40,80}`, `v2_latency.pl` | `gmat_results_isl_range.txt`, `gmat_results_ltan.txt` (S1E61 rows) |
+| 5.3.4 Imaging and command contact | 3.7 visits a day, median gap 6.6 h, longest 12.0 h; command gap 0.4 h and 1.5 h | `tools/gmat_variants/coverage.py` on the S1E61 runs | `06_Baseline_v2/README_V2.md` |
+| 5.3.5 Eclipse and Sun angle | Sun angle 56.5 to 83.5 degrees, longest eclipse 20 minutes | `analysis/launch_mass_budget.py` section 1 | `launch_mass_budget_results.txt` |
+| 5.3.6 Limits (satellite count, allowance, robustness) | 1 to 5 ring satellites; 10-minute allowance; phasing, altitude and access-angle variants | `04_Robustness_checks`, `06_Baseline_v2/v2_latency.pl` | `gmat_results_satellite_count.txt`, `gmat_results_robustness.txt`, `gmat_results_v2_allowance.txt`, `gmat_results_elevation.txt` |
 | 8.2 and 8.3 ISL range and link budget | Closes at 5000 km and 100 Mbps with a terminal 21.0 dB beyond the published one; mean wait 0.34 h at 5000 km | `analysis/isl_range_sweep.py`, `isl_link_budget.py`, `isl_full_link_budget.py` | `gmat_results_isl_range.txt`, `isl_link_budget_results.txt`, `isl_full_link_budget_results.txt` |
 | 9.3 and 10.3 Power and thermal | 33.3 W average, 137 W peak, 47 W array, about 0.10 m2 radiator | `analysis/power_thermal_budget.py` | `power_thermal_budget_results.txt` |
 | 11.3 and 12.3 Mass and delta-v | 290 m/s budget, mass budget and stress cases | `analysis/launch_mass_budget.py` | `launch_mass_budget_results.txt` |
