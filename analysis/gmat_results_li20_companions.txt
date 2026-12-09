@@ -1,0 +1,23 @@
+Low-inclination alternative (SDD 5.2.4): 3 PhilSA partners at 500 km and 20 deg, with companions at 500 km, GMAT R2026a, 10 min allowance, first 7 days. Scripts: 03_Other_architectures_tested/AGAP1_LI20_Hub_10d, AGAP1_LI20_Ring750_10d, AGAP1_LI20_Companions500_10d; scorer li_latency_d600.pl (reruns on 9 Dec 2026 of the companions case; hub and ring outputs from October).
+The SDD figure is the 'LI companions 500 km (3)' row, PhilSA stations only: 153 observations, mean 1.66 h to product, all within 6 h; the longest revisit gap over the WPS is 14.6 h.
+
+WPS observation opportunities in 7 days: EO_1 55, EO_2 45, EO_3 53 (total 153); by point: WPS_AYUNGIN 44, WPS_PAGASA 46, WPS_SCARBOROUGH 63
+Group revisit over WPS (any partner, any point): 91 gaps, mean 1.61 h, median 0.52 h, max 14.58 h
+
+#### Ground segment: PhilSA only ####
+  Bent pipe        raw data on ground   : n=153 mean  0.00 h  median  0.00 h | <=15 min 100.0%  <=1 h 100.0%  <=6 h 100.0%
+  LI ring 750 km (6) wait for encounter   : n=153 mean  0.93 h  median  0.63 h | <=15 min  43.1%  <=1 h  59.5%  <=6 h 100.0%
+  LI ring 750 km (6) product on ground    : n=153 mean  2.29 h  median  1.70 h | <=15 min   0.0%  <=1 h   0.0%  <=6 h  98.0%
+  LI companions 500 km (6) wait for encounter   : n=153 mean  0.01 h  median  0.01 h | <=15 min 100.0%  <=1 h 100.0%  <=6 h 100.0%
+  LI companions 500 km (6) product on ground    : n=153 mean  1.61 h  median  1.60 h | <=15 min   0.0%  <=1 h   0.0%  <=6 h 100.0%
+  LI companions 500 km (3) wait for encounter   : n=153 mean  0.01 h  median  0.01 h | <=15 min 100.0%  <=1 h 100.0%  <=6 h 100.0%
+  LI companions 500 km (3) product on ground    : n=153 mean  1.66 h  median  1.66 h | <=15 min   0.0%  <=1 h   0.0%  <=6 h 100.0%
+
+#### Ground segment: PhilSA + Svalbard ####
+  Bent pipe        raw data on ground   : n=153 mean  0.00 h  median  0.00 h | <=15 min 100.0%  <=1 h 100.0%  <=6 h 100.0%
+  LI ring 750 km (6) wait for encounter   : n=153 mean  0.93 h  median  0.63 h | <=15 min  43.1%  <=1 h  59.5%  <=6 h 100.0%
+  LI ring 750 km (6) product on ground    : n=153 mean  2.29 h  median  1.70 h | <=15 min   0.0%  <=1 h   0.0%  <=6 h  98.0%
+  LI companions 500 km (6) wait for encounter   : n=153 mean  0.01 h  median  0.01 h | <=15 min 100.0%  <=1 h 100.0%  <=6 h 100.0%
+  LI companions 500 km (6) product on ground    : n=153 mean  1.61 h  median  1.60 h | <=15 min   0.0%  <=1 h   0.0%  <=6 h 100.0%
+  LI companions 500 km (3) wait for encounter   : n=153 mean  0.01 h  median  0.01 h | <=15 min 100.0%  <=1 h 100.0%  <=6 h 100.0%
+  LI companions 500 km (3) product on ground    : n=153 mean  1.66 h  median  1.66 h | <=15 min   0.0%  <=1 h   0.0%  <=6 h 100.0%
