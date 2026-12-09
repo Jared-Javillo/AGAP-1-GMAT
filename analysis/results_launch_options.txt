@@ -1,0 +1,15 @@
+Launch options: delta-v, propellant and mass against the rideshare drop altitude (SDD 12.3). Target orbit 750 km sun-synchronous.
+Raise and plane change are one combined two-burn transfer; the sum of the separate burns is shown for comparison. Isp 220 s, dry mass with margin 63.1 kg, disposal 123 m/s, phasing 6 m/s, 10% margin.
+
+ drop km  SSO inc   raise   plane     sum  combined  budget  prop nominal  prop, 120 kg tank  wet nominal
+     500    97.40   134.7   129.5   264.1     187.6     348        11.1 kg            17.9 kg       74.2 kg
+     525    97.50   120.9   117.0   237.9     168.9     328        10.4 kg            16.9 kg       73.5 kg
+     550    97.59   107.2   104.5   211.7     150.2     307         9.7 kg            15.9 kg       72.8 kg
+     575    97.69    93.5    91.9   185.4     131.5     287         9.0 kg            14.9 kg       72.1 kg
+     600    97.79    79.9    79.1   159.0     112.7     266         8.3 kg            13.9 kg       71.4 kg
+     650    97.99    53.0    53.2   106.2      75.2     225         6.9 kg            11.9 kg       70.0 kg
+     700    98.19    26.4    26.8    53.2      37.7     183         5.6 kg             9.8 kg       68.7 kg
+     750    98.39     0.0     0.0     0.0       0.0     142         4.3 kg             7.6 kg       67.4 kg
+
+For reference, the SDD budget of 290 m/s counts the raise from 500 km (135 m/s) with no plane change:
+  raise 135 + phasing 6 + disposal 123 = 264, with 10% margin 290 m/s; propellant 9.1 kg nominal, 15.1 kg for the 120 kg tank.
