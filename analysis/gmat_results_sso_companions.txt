@@ -1,0 +1,77 @@
+﻿GMAT R2026a results: SSO trailing companions vs ring baseline. Scripts: gmat-win-R2026a\AGAP1_Architectures\trade_studies\AGAP1_SSOCOMP500_10d.script and sso_latency.pl
+
+================ allowance 300 s ================
+Observations in 7 days: EO_1 15, EO_2 10, EO_3 19 (total 44); allowance 300 s
+
+#### Ground segment: PhilSA only ####
+  Ring (baseline)    wait for encounter : n= 44 mean  0.92 h med  0.65 h max  2.67 h | <=15m  47.7% <=30m  47.7% <=1h  59.1% <=3h 100.0% <=6h 100.0%
+  Ring (baseline)    product on ground  : n= 44 mean  9.98 h med 10.64 h max 12.07 h | <=15m   6.8% <=30m   6.8% <=1h   6.8% <=3h   6.8% <=6h   6.8%
+  SSO trailing x3    wait for encounter : n= 44 mean  0.01 h med  0.01 h max  0.02 h | <=15m 100.0% <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+  SSO trailing x3    product on ground  : n= 44 mean 10.35 h med 11.66 h max 11.89 h | <=15m   6.8% <=30m   6.8% <=1h   6.8% <=3h   6.8% <=6h   6.8%
+  SSO trail+lead x6  wait for encounter : n= 44 mean  0.01 h med  0.01 h max  0.02 h | <=15m 100.0% <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+  SSO trail+lead x6  product on ground  : n= 44 mean 10.31 h med 11.61 h max 11.83 h | <=15m   6.8% <=30m   6.8% <=1h   6.8% <=3h   6.8% <=6h   6.8%
+
+#### Ground segment: PhilSA + Svalbard ####
+  Ring (baseline)    wait for encounter : n= 44 mean  0.92 h med  0.65 h max  2.67 h | <=15m  47.7% <=30m  47.7% <=1h  59.1% <=3h 100.0% <=6h 100.0%
+  Ring (baseline)    product on ground  : n= 44 mean  2.23 h med  2.80 h max  4.50 h | <=15m  18.2% <=30m  22.7% <=1h  22.7% <=3h  84.1% <=6h 100.0%
+  SSO trailing x3    wait for encounter : n= 44 mean  0.01 h med  0.01 h max  0.02 h | <=15m 100.0% <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+  SSO trailing x3    product on ground  : n= 44 mean  2.26 h med  0.31 h max  4.45 h | <=15m   6.8% <=30m  52.3% <=1h  52.3% <=3h  52.3% <=6h 100.0%
+  SSO trail+lead x6  wait for encounter : n= 44 mean  0.01 h med  0.01 h max  0.02 h | <=15m 100.0% <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+  SSO trail+lead x6  product on ground  : n= 44 mean  2.21 h med  0.26 h max  4.40 h | <=15m  34.1% <=30m  52.3% <=1h  52.3% <=3h  52.3% <=6h 100.0%
+
+================ allowance 600 s ================
+Observations in 7 days: EO_1 15, EO_2 10, EO_3 19 (total 44); allowance 600 s
+
+#### Ground segment: PhilSA only ####
+  Ring (baseline)    wait for encounter : n= 44 mean  0.92 h med  0.65 h max  2.67 h | <=15m  47.7% <=30m  47.7% <=1h  59.1% <=3h 100.0% <=6h 100.0%
+  Ring (baseline)    product on ground  : n= 44 mean 10.70 h med 10.65 h max 12.07 h | <=15m   0.0% <=30m   0.0% <=1h   0.0% <=3h   0.0% <=6h   0.0%
+  SSO trailing x3    wait for encounter : n= 44 mean  0.01 h med  0.01 h max  0.02 h | <=15m 100.0% <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+  SSO trailing x3    product on ground  : n= 44 mean 11.15 h med 11.67 h max 11.90 h | <=15m   0.0% <=30m   0.0% <=1h   0.0% <=3h   0.0% <=6h   0.0%
+  SSO trail+lead x6  wait for encounter : n= 44 mean  0.01 h med  0.01 h max  0.02 h | <=15m 100.0% <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+  SSO trail+lead x6  product on ground  : n= 44 mean 11.10 h med 11.62 h max 11.84 h | <=15m   0.0% <=30m   0.0% <=1h   0.0% <=3h   0.0% <=6h   0.0%
+
+#### Ground segment: PhilSA + Svalbard ####
+  Ring (baseline)    wait for encounter : n= 44 mean  0.92 h med  0.65 h max  2.67 h | <=15m  47.7% <=30m  47.7% <=1h  59.1% <=3h 100.0% <=6h 100.0%
+  Ring (baseline)    product on ground  : n= 44 mean  2.42 h med  2.90 h max  4.50 h | <=15m  11.4% <=30m  20.5% <=1h  20.5% <=3h  77.3% <=6h 100.0%
+  SSO trailing x3    wait for encounter : n= 44 mean  0.01 h med  0.01 h max  0.02 h | <=15m 100.0% <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+  SSO trailing x3    product on ground  : n= 44 mean  2.49 h med  4.42 h max  6.01 h | <=15m   0.0% <=30m  47.7% <=1h  47.7% <=3h  47.7% <=6h  97.7%
+  SSO trail+lead x6  wait for encounter : n= 44 mean  0.01 h med  0.01 h max  0.02 h | <=15m 100.0% <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+  SSO trail+lead x6  product on ground  : n= 44 mean  2.44 h med  4.37 h max  5.96 h | <=15m  27.3% <=30m  47.7% <=1h  47.7% <=3h  47.7% <=6h 100.0%
+
+================ allowance 1200 s ================
+Observations in 7 days: EO_1 15, EO_2 10, EO_3 19 (total 44); allowance 1200 s
+
+#### Ground segment: PhilSA only ####
+  Ring (baseline)    wait for encounter : n= 44 mean  0.92 h med  0.65 h max  2.67 h | <=15m  47.7% <=30m  47.7% <=1h  59.1% <=3h 100.0% <=6h 100.0%
+  Ring (baseline)    product on ground  : n= 44 mean 10.70 h med 10.65 h max 12.07 h | <=15m   0.0% <=30m   0.0% <=1h   0.0% <=3h   0.0% <=6h   0.0%
+  SSO trailing x3    wait for encounter : n= 44 mean  0.01 h med  0.01 h max  0.02 h | <=15m 100.0% <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+  SSO trailing x3    product on ground  : n= 44 mean 11.15 h med 11.67 h max 11.90 h | <=15m   0.0% <=30m   0.0% <=1h   0.0% <=3h   0.0% <=6h   0.0%
+  SSO trail+lead x6  wait for encounter : n= 44 mean  0.01 h med  0.01 h max  0.02 h | <=15m 100.0% <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+  SSO trail+lead x6  product on ground  : n= 44 mean 11.10 h med 11.62 h max 11.84 h | <=15m   0.0% <=30m   0.0% <=1h   0.0% <=3h   0.0% <=6h   0.0%
+
+#### Ground segment: PhilSA + Svalbard ####
+  Ring (baseline)    wait for encounter : n= 44 mean  0.92 h med  0.65 h max  2.67 h | <=15m  47.7% <=30m  47.7% <=1h  59.1% <=3h 100.0% <=6h 100.0%
+  Ring (baseline)    product on ground  : n= 44 mean  2.43 h med  2.90 h max  4.50 h | <=15m   0.0% <=30m  20.5% <=1h  20.5% <=3h  77.3% <=6h 100.0%
+  SSO trailing x3    wait for encounter : n= 44 mean  0.01 h med  0.01 h max  0.02 h | <=15m 100.0% <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+  SSO trailing x3    product on ground  : n= 44 mean  2.51 h med  4.42 h max  6.01 h | <=15m   0.0% <=30m  47.7% <=1h  47.7% <=3h  47.7% <=6h  97.7%
+  SSO trail+lead x6  wait for encounter : n= 44 mean  0.01 h med  0.01 h max  0.02 h | <=15m 100.0% <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+  SSO trail+lead x6  product on ground  : n= 44 mean  2.49 h med  4.37 h max  5.96 h | <=15m   0.0% <=30m  47.7% <=1h  47.7% <=3h  47.7% <=6h 100.0%
+
+================ allowance 1800 s ================
+Observations in 7 days: EO_1 15, EO_2 10, EO_3 19 (total 44); allowance 1800 s
+
+#### Ground segment: PhilSA only ####
+  Ring (baseline)    wait for encounter : n= 44 mean  0.92 h med  0.65 h max  2.67 h | <=15m  47.7% <=30m  47.7% <=1h  59.1% <=3h 100.0% <=6h 100.0%
+  Ring (baseline)    product on ground  : n= 44 mean 10.70 h med 10.65 h max 12.07 h | <=15m   0.0% <=30m   0.0% <=1h   0.0% <=3h   0.0% <=6h   0.0%
+  SSO trailing x3    wait for encounter : n= 44 mean  0.01 h med  0.01 h max  0.02 h | <=15m 100.0% <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+  SSO trailing x3    product on ground  : n= 44 mean 11.15 h med 11.67 h max 11.90 h | <=15m   0.0% <=30m   0.0% <=1h   0.0% <=3h   0.0% <=6h   0.0%
+  SSO trail+lead x6  wait for encounter : n= 44 mean  0.01 h med  0.01 h max  0.02 h | <=15m 100.0% <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+  SSO trail+lead x6  product on ground  : n= 44 mean 11.10 h med 11.62 h max 11.84 h | <=15m   0.0% <=30m   0.0% <=1h   0.0% <=3h   0.0% <=6h   0.0%
+
+#### Ground segment: PhilSA + Svalbard ####
+  Ring (baseline)    wait for encounter : n= 44 mean  0.92 h med  0.65 h max  2.67 h | <=15m  47.7% <=30m  47.7% <=1h  59.1% <=3h 100.0% <=6h 100.0%
+  Ring (baseline)    product on ground  : n= 44 mean  2.86 h med  2.92 h max  4.50 h | <=15m   0.0% <=30m   0.0% <=1h   0.0% <=3h  70.5% <=6h 100.0%
+  SSO trailing x3    wait for encounter : n= 44 mean  0.01 h med  0.01 h max  0.02 h | <=15m 100.0% <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+  SSO trailing x3    product on ground  : n= 44 mean  3.24 h med  4.42 h max  6.01 h | <=15m   0.0% <=30m   0.0% <=1h   0.0% <=3h  47.7% <=6h  97.7%
+  SSO trail+lead x6  wait for encounter : n= 44 mean  0.01 h med  0.01 h max  0.02 h | <=15m 100.0% <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+  SSO trail+lead x6  product on ground  : n= 44 mean  3.19 h med  4.37 h max  5.96 h | <=15m   0.0% <=30m   0.0% <=1h   0.0% <=3h  47.7% <=6h 100.0%

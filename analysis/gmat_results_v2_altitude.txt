@@ -1,0 +1,27 @@
+GMAT R2026a, baseline altitude check (2026-10-22): 3 AI ring at 600 / 750 / 800 km (120 deg apart), 5000 km laser link, 6 EO in two planes (17:16 and 10:30) at 500 km, 61 deg access angle (the live MAS baseline), 10 min allowance, 51 observations in 7 days. Ring phasing 0, 40, 80 deg (o0, o40, o80). Scorer: 06_Baseline_v2\v2_latency.pl <out> <tag> 3 6 600 <stations>. Scripts: 06_Baseline_v2\AGAP1_V2_S1E61_a600_o*.script and a800_o*.script (generated with make_v2_script.generate, elev 61, isl 5000, ai altitude changed). The 750 km rows are the earlier S1E61 runs; S1E61_o0 had incomplete output and was rerun alone (0.53 h, matches the MAS).
+
+Stations PH3 + Svalbard + Troll
+Alt  Phase  Mean h  Worst h  <=3h    <=6h
+750  0      0.53    3.23     98.0%   100.0%
+750  40     0.80    3.29     92.2%   100.0%
+750  80     0.97    3.35     90.2%   100.0%
+800  0      0.64    3.25     98.0%   100.0%
+800  40     0.79    3.29     96.1%   100.0%
+800  80     0.89    3.30     92.2%   100.0%
+600  0      1.01    7.94     92.2%   92.2%
+600  40     1.54    5.81     76.5%   100.0%
+600  80     0.66    3.25     96.1%   100.0%
+
+Stations PH3 + Svalbard only
+750  0      1.30    3.23     90.2%   100.0%
+750  40     1.45    3.29     92.2%   100.0%
+750  80     1.39    4.29     90.2%   100.0%
+800  0      1.25    3.25     94.1%   100.0%
+800  40     1.29    3.29     96.1%   100.0%
+800  80     1.47    3.30     84.3%   100.0%
+600  0      2.42    7.98     68.6%   92.2%
+600  40     1.64    5.81     76.5%   100.0%
+600  80     1.54    4.60     74.5%   100.0%
+
+Findings: 800 km matches 750 km within the phasing spread (mean of the three phasings 0.77 h at both; worst 3.30 h or less at both). 600 km is worse and phasing dependent: mean of the three phasings 1.07 h, worst case 7.94 h in one phasing (92.2% within 6 h, so the 6 h bound is missed), 5.81 h in another. One epoch, three phasings, 10 min allowance.
+Superseded check at 55 deg access angle (not the baseline): same pattern (750 km worst 3.35 h, 800 km same, 600 km worst 7.93 h and 91.2% within 6 h).

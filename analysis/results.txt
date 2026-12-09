@@ -1,0 +1,88 @@
+=== epoch 2028-01-01 RAAN 359.18 deg
+baseline both   allow  5min | obs/run mean 45.0 [43-49] | mean 2.30 h (per-phase 2.22-2.35) max 4.6 h | 15m: 18% 30m: 22% 1h: 22% 3h: 79% 6h:100% 12h:100% | undelivered 0
+baseline both   allow 10min | obs/run mean 45.0 [43-49] | mean 2.36 h (per-phase 2.34-2.37) max 4.6 h | 15m: 11% 30m: 21% 1h: 21% 3h: 79% 6h:100% 12h:100% | undelivered 0
+baseline both   allow 20min | obs/run mean 45.0 [43-49] | mean 2.48 h (per-phase 2.39-2.54) max 4.6 h | 15m:  0% 30m: 19% 1h: 19% 3h: 74% 6h:100% 12h:100% | undelivered 0
+baseline both   allow 30min | obs/run mean 45.0 [43-49] | mean 2.83 h (per-phase 2.81-2.84) max 4.6 h | 15m:  0% 30m:  0% 1h:  0% 3h: 71% 6h:100% 12h:100% | undelivered 0
+baseline philsa allow  5min | obs/run mean 45.0 [43-49] | mean 9.95 h (per-phase 9.46-10.30) max 12.2 h | 15m:  7% 30m:  7% 1h:  7% 3h:  7% 6h:  7% 12h: 97% | undelivered 0
+baseline philsa allow 10min | obs/run mean 45.0 [43-49] | mean 10.72 h (per-phase 10.70-10.74) max 12.2 h | 15m:  0% 30m:  0% 1h:  0% 3h:  0% 6h:  0% 12h: 97% | undelivered 0
+baseline philsa allow 20min | obs/run mean 45.0 [43-49] | mean 10.72 h (per-phase 10.70-10.74) max 12.2 h | 15m:  0% 30m:  0% 1h:  0% 3h:  0% 6h:  0% 12h: 97% | undelivered 0
+baseline philsa allow 30min | obs/run mean 45.0 [43-49] | mean 10.72 h (per-phase 10.70-10.74) max 12.2 h | 15m:  0% 30m:  0% 1h:  0% 3h:  0% 6h:  0% 12h: 97% | undelivered 0
+alt      both   allow  5min | obs/run mean 45.0 [43-49] | mean 2.11 h (per-phase 2.00-2.20) max 4.5 h | 15m: 11% 30m: 56% 1h: 56% 3h: 56% 6h:100% 12h:100% | undelivered 0
+alt      both   allow 10min | obs/run mean 45.0 [43-49] | mean 2.39 h (per-phase 2.33-2.42) max 4.5 h | 15m:  0% 30m: 49% 1h: 49% 3h: 49% 6h:100% 12h:100% | undelivered 0
+alt      both   allow 20min | obs/run mean 45.0 [43-49] | mean 2.41 h (per-phase 2.34-2.43) max 4.5 h | 15m:  0% 30m: 49% 1h: 49% 3h: 49% 6h:100% 12h:100% | undelivered 0
+alt      both   allow 30min | obs/run mean 45.0 [43-49] | mean 3.16 h (per-phase 3.12-3.18) max 4.5 h | 15m:  0% 30m:  0% 1h:  0% 3h: 49% 6h:100% 12h:100% | undelivered 0
+alt      philsa allow  5min | obs/run mean 45.0 [43-49] | mean 9.87 h (per-phase 9.57-10.08) max 11.9 h | 15m: 11% 30m: 11% 1h: 11% 3h: 11% 6h: 11% 12h:100% | undelivered 0
+alt      philsa allow 10min | obs/run mean 45.0 [43-49] | mean 11.17 h (per-phase 11.04-11.28) max 11.9 h | 15m:  0% 30m:  0% 1h:  0% 3h:  0% 6h:  0% 12h:100% | undelivered 0
+alt      philsa allow 20min | obs/run mean 45.0 [43-49] | mean 11.17 h (per-phase 11.04-11.28) max 11.9 h | 15m:  0% 30m:  0% 1h:  0% 3h:  0% 6h:  0% 12h:100% | undelivered 0
+alt      philsa allow 30min | obs/run mean 45.0 [43-49] | mean 11.17 h (per-phase 11.04-11.28) max 11.9 h | 15m:  0% 30m:  0% 1h:  0% 3h:  0% 6h:  0% 12h:100% | undelivered 0
+=== epoch 2028-04-01 RAAN 88.88 deg
+baseline both   allow  5min | obs/run mean 45.0 [43-49] | mean 2.30 h (per-phase 2.22-2.35) max 4.6 h | 15m: 18% 30m: 22% 1h: 22% 3h: 79% 6h:100% 12h:100% | undelivered 0
+baseline both   allow 10min | obs/run mean 45.0 [43-49] | mean 2.36 h (per-phase 2.34-2.37) max 4.6 h | 15m: 11% 30m: 21% 1h: 21% 3h: 79% 6h:100% 12h:100% | undelivered 0
+baseline both   allow 20min | obs/run mean 45.0 [43-49] | mean 2.48 h (per-phase 2.39-2.54) max 4.6 h | 15m:  0% 30m: 19% 1h: 19% 3h: 74% 6h:100% 12h:100% | undelivered 0
+baseline both   allow 30min | obs/run mean 45.0 [43-49] | mean 2.83 h (per-phase 2.81-2.84) max 4.6 h | 15m:  0% 30m:  0% 1h:  0% 3h: 71% 6h:100% 12h:100% | undelivered 0
+baseline philsa allow  5min | obs/run mean 45.0 [43-49] | mean 9.95 h (per-phase 9.46-10.30) max 12.2 h | 15m:  7% 30m:  7% 1h:  7% 3h:  7% 6h:  7% 12h: 97% | undelivered 0
+baseline philsa allow 10min | obs/run mean 45.0 [43-49] | mean 10.72 h (per-phase 10.70-10.74) max 12.2 h | 15m:  0% 30m:  0% 1h:  0% 3h:  0% 6h:  0% 12h: 97% | undelivered 0
+baseline philsa allow 20min | obs/run mean 45.0 [43-49] | mean 10.72 h (per-phase 10.70-10.74) max 12.2 h | 15m:  0% 30m:  0% 1h:  0% 3h:  0% 6h:  0% 12h: 97% | undelivered 0
+baseline philsa allow 30min | obs/run mean 45.0 [43-49] | mean 10.72 h (per-phase 10.70-10.74) max 12.2 h | 15m:  0% 30m:  0% 1h:  0% 3h:  0% 6h:  0% 12h: 97% | undelivered 0
+alt      both   allow  5min | obs/run mean 45.0 [43-49] | mean 2.11 h (per-phase 2.00-2.20) max 4.5 h | 15m: 11% 30m: 56% 1h: 56% 3h: 56% 6h:100% 12h:100% | undelivered 0
+alt      both   allow 10min | obs/run mean 45.0 [43-49] | mean 2.39 h (per-phase 2.33-2.42) max 4.5 h | 15m:  0% 30m: 49% 1h: 49% 3h: 49% 6h:100% 12h:100% | undelivered 0
+alt      both   allow 20min | obs/run mean 45.0 [43-49] | mean 2.41 h (per-phase 2.34-2.43) max 4.5 h | 15m:  0% 30m: 49% 1h: 49% 3h: 49% 6h:100% 12h:100% | undelivered 0
+alt      both   allow 30min | obs/run mean 45.0 [43-49] | mean 3.16 h (per-phase 3.12-3.18) max 4.5 h | 15m:  0% 30m:  0% 1h:  0% 3h: 49% 6h:100% 12h:100% | undelivered 0
+alt      philsa allow  5min | obs/run mean 45.0 [43-49] | mean 9.87 h (per-phase 9.57-10.08) max 11.9 h | 15m: 11% 30m: 11% 1h: 11% 3h: 11% 6h: 11% 12h:100% | undelivered 0
+alt      philsa allow 10min | obs/run mean 45.0 [43-49] | mean 11.17 h (per-phase 11.04-11.28) max 11.9 h | 15m:  0% 30m:  0% 1h:  0% 3h:  0% 6h:  0% 12h:100% | undelivered 0
+alt      philsa allow 20min | obs/run mean 45.0 [43-49] | mean 11.17 h (per-phase 11.04-11.28) max 11.9 h | 15m:  0% 30m:  0% 1h:  0% 3h:  0% 6h:  0% 12h:100% | undelivered 0
+alt      philsa allow 30min | obs/run mean 45.0 [43-49] | mean 11.17 h (per-phase 11.04-11.28) max 11.9 h | 15m:  0% 30m:  0% 1h:  0% 3h:  0% 6h:  0% 12h:100% | undelivered 0
+=== epoch 2028-07-01 RAAN 178.57 deg
+baseline both   allow  5min | obs/run mean 45.0 [43-49] | mean 2.30 h (per-phase 2.22-2.35) max 4.6 h | 15m: 18% 30m: 22% 1h: 22% 3h: 79% 6h:100% 12h:100% | undelivered 0
+baseline both   allow 10min | obs/run mean 45.0 [43-49] | mean 2.36 h (per-phase 2.34-2.37) max 4.6 h | 15m: 11% 30m: 21% 1h: 21% 3h: 79% 6h:100% 12h:100% | undelivered 0
+baseline both   allow 20min | obs/run mean 45.0 [43-49] | mean 2.48 h (per-phase 2.39-2.54) max 4.6 h | 15m:  0% 30m: 19% 1h: 19% 3h: 74% 6h:100% 12h:100% | undelivered 0
+baseline both   allow 30min | obs/run mean 45.0 [43-49] | mean 2.83 h (per-phase 2.81-2.84) max 4.6 h | 15m:  0% 30m:  0% 1h:  0% 3h: 71% 6h:100% 12h:100% | undelivered 0
+baseline philsa allow  5min | obs/run mean 45.0 [43-49] | mean 9.95 h (per-phase 9.46-10.30) max 12.2 h | 15m:  7% 30m:  7% 1h:  7% 3h:  7% 6h:  7% 12h: 97% | undelivered 0
+baseline philsa allow 10min | obs/run mean 45.0 [43-49] | mean 10.72 h (per-phase 10.70-10.74) max 12.2 h | 15m:  0% 30m:  0% 1h:  0% 3h:  0% 6h:  0% 12h: 97% | undelivered 0
+baseline philsa allow 20min | obs/run mean 45.0 [43-49] | mean 10.72 h (per-phase 10.70-10.74) max 12.2 h | 15m:  0% 30m:  0% 1h:  0% 3h:  0% 6h:  0% 12h: 97% | undelivered 0
+baseline philsa allow 30min | obs/run mean 45.0 [43-49] | mean 10.72 h (per-phase 10.70-10.74) max 12.2 h | 15m:  0% 30m:  0% 1h:  0% 3h:  0% 6h:  0% 12h: 97% | undelivered 0
+alt      both   allow  5min | obs/run mean 45.0 [43-49] | mean 2.11 h (per-phase 2.00-2.20) max 4.5 h | 15m: 11% 30m: 56% 1h: 56% 3h: 56% 6h:100% 12h:100% | undelivered 0
+alt      both   allow 10min | obs/run mean 45.0 [43-49] | mean 2.39 h (per-phase 2.33-2.42) max 4.5 h | 15m:  0% 30m: 49% 1h: 49% 3h: 49% 6h:100% 12h:100% | undelivered 0
+alt      both   allow 20min | obs/run mean 45.0 [43-49] | mean 2.41 h (per-phase 2.34-2.43) max 4.5 h | 15m:  0% 30m: 49% 1h: 49% 3h: 49% 6h:100% 12h:100% | undelivered 0
+alt      both   allow 30min | obs/run mean 45.0 [43-49] | mean 3.16 h (per-phase 3.12-3.18) max 4.5 h | 15m:  0% 30m:  0% 1h:  0% 3h: 49% 6h:100% 12h:100% | undelivered 0
+alt      philsa allow  5min | obs/run mean 45.0 [43-49] | mean 9.87 h (per-phase 9.57-10.08) max 11.9 h | 15m: 11% 30m: 11% 1h: 11% 3h: 11% 6h: 11% 12h:100% | undelivered 0
+alt      philsa allow 10min | obs/run mean 45.0 [43-49] | mean 11.17 h (per-phase 11.04-11.28) max 11.9 h | 15m:  0% 30m:  0% 1h:  0% 3h:  0% 6h:  0% 12h:100% | undelivered 0
+alt      philsa allow 20min | obs/run mean 45.0 [43-49] | mean 11.17 h (per-phase 11.04-11.28) max 11.9 h | 15m:  0% 30m:  0% 1h:  0% 3h:  0% 6h:  0% 12h:100% | undelivered 0
+alt      philsa allow 30min | obs/run mean 45.0 [43-49] | mean 11.17 h (per-phase 11.04-11.28) max 11.9 h | 15m:  0% 30m:  0% 1h:  0% 3h:  0% 6h:  0% 12h:100% | undelivered 0
+=== epoch 2028-10-01 RAAN 269.25 deg
+baseline both   allow  5min | obs/run mean 45.0 [43-49] | mean 2.30 h (per-phase 2.22-2.35) max 4.6 h | 15m: 18% 30m: 22% 1h: 22% 3h: 79% 6h:100% 12h:100% | undelivered 0
+baseline both   allow 10min | obs/run mean 45.0 [43-49] | mean 2.36 h (per-phase 2.34-2.37) max 4.6 h | 15m: 11% 30m: 21% 1h: 21% 3h: 79% 6h:100% 12h:100% | undelivered 0
+baseline both   allow 20min | obs/run mean 45.0 [43-49] | mean 2.48 h (per-phase 2.39-2.54) max 4.6 h | 15m:  0% 30m: 19% 1h: 19% 3h: 74% 6h:100% 12h:100% | undelivered 0
+baseline both   allow 30min | obs/run mean 45.0 [43-49] | mean 2.83 h (per-phase 2.81-2.84) max 4.6 h | 15m:  0% 30m:  0% 1h:  0% 3h: 71% 6h:100% 12h:100% | undelivered 0
+baseline philsa allow  5min | obs/run mean 45.0 [43-49] | mean 9.95 h (per-phase 9.46-10.30) max 12.2 h | 15m:  7% 30m:  7% 1h:  7% 3h:  7% 6h:  7% 12h: 97% | undelivered 0
+baseline philsa allow 10min | obs/run mean 45.0 [43-49] | mean 10.72 h (per-phase 10.70-10.74) max 12.2 h | 15m:  0% 30m:  0% 1h:  0% 3h:  0% 6h:  0% 12h: 97% | undelivered 0
+baseline philsa allow 20min | obs/run mean 45.0 [43-49] | mean 10.72 h (per-phase 10.70-10.74) max 12.2 h | 15m:  0% 30m:  0% 1h:  0% 3h:  0% 6h:  0% 12h: 97% | undelivered 0
+baseline philsa allow 30min | obs/run mean 45.0 [43-49] | mean 10.72 h (per-phase 10.70-10.74) max 12.2 h | 15m:  0% 30m:  0% 1h:  0% 3h:  0% 6h:  0% 12h: 97% | undelivered 0
+alt      both   allow  5min | obs/run mean 45.0 [43-49] | mean 2.11 h (per-phase 2.00-2.20) max 4.5 h | 15m: 11% 30m: 56% 1h: 56% 3h: 56% 6h:100% 12h:100% | undelivered 0
+alt      both   allow 10min | obs/run mean 45.0 [43-49] | mean 2.39 h (per-phase 2.33-2.42) max 4.5 h | 15m:  0% 30m: 49% 1h: 49% 3h: 49% 6h:100% 12h:100% | undelivered 0
+alt      both   allow 20min | obs/run mean 45.0 [43-49] | mean 2.41 h (per-phase 2.34-2.43) max 4.5 h | 15m:  0% 30m: 49% 1h: 49% 3h: 49% 6h:100% 12h:100% | undelivered 0
+alt      both   allow 30min | obs/run mean 45.0 [43-49] | mean 3.16 h (per-phase 3.12-3.18) max 4.5 h | 15m:  0% 30m:  0% 1h:  0% 3h: 49% 6h:100% 12h:100% | undelivered 0
+alt      philsa allow  5min | obs/run mean 45.0 [43-49] | mean 9.87 h (per-phase 9.57-10.08) max 11.9 h | 15m: 11% 30m: 11% 1h: 11% 3h: 11% 6h: 11% 12h:100% | undelivered 0
+alt      philsa allow 10min | obs/run mean 45.0 [43-49] | mean 11.17 h (per-phase 11.04-11.28) max 11.9 h | 15m:  0% 30m:  0% 1h:  0% 3h:  0% 6h:  0% 12h:100% | undelivered 0
+alt      philsa allow 20min | obs/run mean 45.0 [43-49] | mean 11.17 h (per-phase 11.04-11.28) max 11.9 h | 15m:  0% 30m:  0% 1h:  0% 3h:  0% 6h:  0% 12h:100% | undelivered 0
+alt      philsa allow 30min | obs/run mean 45.0 [43-49] | mean 11.17 h (per-phase 11.04-11.28) max 11.9 h | 15m:  0% 30m:  0% 1h:  0% 3h:  0% 6h:  0% 12h:100% | undelivered 0
+
+=== VALIDATION (1 Jan 2028, allowance 10 min), ring at 750 km
+ring encounters/partner/week 34.0 (range 34-34); mean encounter 120.7 min; mean wait 0.90 h; contact fraction 0.407
+enc B pass P1 both   | obs/run mean 45.0 [43-49] | mean 2.36 h (per-phase 2.34-2.37) max 4.6 h | 15m: 11% 30m: 21% 1h: 21% 3h: 79% 6h:100% 12h:100% | undelivered 0
+enc B pass P1 philsa | obs/run mean 45.0 [43-49] | mean 10.72 h (per-phase 10.70-10.74) max 12.2 h | 15m:  0% 30m:  0% 1h:  0% 3h:  0% 6h:  0% 12h: 97% | undelivered 0
+enc B pass P2 both   | obs/run mean 45.0 [43-49] | mean 2.43 h (per-phase 2.38-2.48) max 4.6 h | 15m: 10% 30m: 19% 1h: 19% 3h: 76% 6h:100% 12h:100% | undelivered 0
+enc B pass P2 philsa | obs/run mean 45.0 [43-49] | mean 10.72 h (per-phase 10.70-10.74) max 12.2 h | 15m:  0% 30m:  0% 1h:  0% 3h:  0% 6h:  0% 12h: 97% | undelivered 0
+enc A pass P1 both   | obs/run mean 45.0 [43-49] | mean 3.62 h (per-phase 3.50-3.75) max 6.6 h | 15m:  1% 30m:  1% 1h:  1% 3h: 41% 6h: 97% 12h:100% | undelivered 0
+enc A pass P1 philsa | obs/run mean 45.0 [43-49] | mean 10.66 h (per-phase 10.63-10.68) max 12.2 h | 15m:  0% 30m:  0% 1h:  0% 3h:  0% 6h:  0% 12h: 97% | undelivered 0
+enc A pass P2 both   | obs/run mean 45.0 [43-49] | mean 3.82 h (per-phase 3.59-4.09) max 6.6 h | 15m:  0% 30m:  0% 1h:  0% 3h: 38% 6h: 92% 12h:100% | undelivered 0
+enc A pass P2 philsa | obs/run mean 45.0 [43-49] | mean 10.66 h (per-phase 10.63-10.68) max 12.2 h | 15m:  0% 30m:  0% 1h:  0% 3h:  0% 6h:  0% 12h: 97% | undelivered 0
+per-phase obs counts (baseline): [49, 45, 43, 43, 49, 45, 43, 43, 49, 45, 43, 43]
+per-phase mean latency h, both: ['2.34', '2.37', '2.37', '2.37', '2.34', '2.37', '2.37', '2.37', '2.34', '2.37', '2.37', '2.37']
+per-phase mean latency h, philsa: ['10.73', '10.74', '10.71', '10.70', '10.73', '10.74', '10.71', '10.70', '10.73', '10.74', '10.71', '10.70']
+
+=== ALTERNATIVE detail (1 Jan 2028 and all epochs pooled), allowance 10 min
+1 Jan partner-companion ISL usable fraction mean 1.0000 min 1.0000; companion above 10 deg at a PhilSA station at observation: 100.0% of 540 obs
+all 4 epochs partner-companion ISL usable fraction mean 1.0000 min 1.0000; companion above 10 deg at a PhilSA station at observation: 100.0% of 2160 obs
+alt philsa latency minutes: min 612.5 median 700.5 mean 670.1 p90 712.5 max 714.3
+alt both latency minutes: min 17.2 median 265.1 mean 143.6 p90 266.9 max 267.8

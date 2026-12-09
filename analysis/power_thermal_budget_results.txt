@@ -1,0 +1,105 @@
+POWER AND THERMAL BUDGET, one AGAP-1 satellite (750 km SSO, LTAN 17:16), operations from GMAT, 10 days from 1 Jan 2028
+
+1. Orbit environment from GMAT
+   Sun angle to the orbit plane (beta): 72.0 to 72.2 deg over the 10 days (MAS 5.2: 56.5 to 83.5 deg over the year)
+   eclipses in the GMAT window: 0 (0.0% of the time); eclipses occur only when beta is below 63.5 deg, so 1 to 10 Jan 2028 is in the full-sunlight season
+   eclipse duration against beta (analytic, cylindrical shadow, 750 km, 99.8 min orbit): 56.5 deg 20.0 min, 58 deg 18.1 min, 60 deg 14.8 min, 62 deg 10.0 min, 63.4 deg 2.4 min
+   longest eclipse at beta = 56.5 deg: 20.0 min (MAS 5.2: 20 min), used below as the design eclipse
+
+2. Ground contact per satellite per day (GMAT contact windows, first 7 days, 10 deg minimum elevation)
+   AGAP-1 A: 3.73 h/day in contact with any station (Qc 0.41 h, Iloilo 0.41 h, Davao 0.40 h, Svalbard 1.70 h, Troll 1.50 h); 31.4 passes/day
+   AGAP-1 B: 3.72 h/day in contact with any station (Qc 0.39 h, Iloilo 0.40 h, Davao 0.41 h, Svalbard 1.71 h, Troll 1.50 h); 31.3 passes/day
+   AGAP-1 C: 3.73 h/day in contact with any station (Qc 0.42 h, Iloilo 0.41 h, Davao 0.39 h, Svalbard 1.70 h, Troll 1.50 h); 31.1 passes/day
+   mean 3.73 h/day (MAS 7.2: about 4.4 h; MAS 5.2 table assumed 2.2 h)
+
+3. Use of the satellites by the baseline (51 observations in 7 days)
+   scenes received per satellite per day: 2.86, 2.86, 1.57 (mean 2.43, busiest 2.86)
+   ground passes used for delivery per satellite per day: 1.57, 1.57, 1.00 (busiest 1.57)
+   time with a usable ISL to any EO satellite: 18.72, 18.69, 18.69 h/day per satellite (MAS 5.2 table assumed 4.87 h)
+
+4. On-time per day for the busiest satellite (D from section 3; allowances A)
+   AI module: 2.86 scenes x (13 min = 10 min allowance + 3 min warm-up) = 37 min/day = 2.6%   (MAS table: 25%)
+   ISL terminal: 2.86 scenes x (9.7 min = 5 acquisition + 1.7 transfer + 3 margin) = 28 min/day = 1.9%   (MAS table: 20%; all usable links: 78%)
+   X-band: products 0.11 GB + 10% raw comparison frames 0.37 GB at 100 Mbps, plus 120 s on each of 1.57 passes = 3.8 min/day = 0.26%   (MAS table: 9%)
+            if every scene were also downlinked raw: 8 min/day = 0.6%
+   S-band transmitter: during ground contact, 224 min/day = 15.5%   (MAS table: 9%)
+   budgeted duty cycle = 3 x the derived on-time for the scene-driven loads (A: covers retries, unscheduled passes, tests): AI 7.7%, ISL 5.8%, X-band 0.8%; S-band transmitter 15.5% (all contact time, no factor)
+
+5. Power budget (one satellite)
+   load                     power when on   MAS duty   MAS average   budgeted duty   budgeted average
+   Bus (computer, ADCS, thermal, losses)       25 W      100%       25.0 W       100.0%          25.00 W
+   S-band receiver                              2 W      100%        2.0 W       100.0%           2.00 W
+   AI module                                   25 W       25%        6.2 W         7.7%           1.93 W
+   ISL terminal (placeholder 15 W)             15 W       20%        3.0 W         5.8%           0.87 W
+   X-band transmitter                          20 W        9%        1.8 W         0.8%           0.16 W
+   S-band transmitter                           5 W        9%        0.4 W        15.5%           0.78 W
+   Total                                       92 W peak              38.6 W                        30.74 W
+
+   The MAS table's average (38.6 W) and the budgeted average are far apart because the MAS duty cycles were placeholders; the array and battery are then set by:
+   array at end of life = 1.10 x average x (1 + eclipse / (sunlit x 0.9)) = 43 W with budgeted duty; 54 W reproduces the MAS 55 W
+
+6. What the ISL terminal's power does to the satellite (budgeted duty; scheduled event in eclipse)
+   Event in eclipse: baseline loads (bus + S-band receiver) for the 20 min eclipse, plus one scene event of 10 min with the AI module, terminal, S-band transmitter and X-band on.
+    terminal power  total peak   average  array EOL  eclipse event energy  needs battery  heat avg
+              15 W        92 W    30.7 W       43 W              19.8 Wh          66 Wh    30.7 W
+              35 W       112 W    31.9 W       45 W              23.1 Wh          77 Wh    31.9 W
+              60 W       137 W    33.3 W       47 W              27.3 Wh          91 Wh    33.3 W
+              80 W       157 W    34.5 W       48 W              30.6 Wh         102 Wh    34.5 W
+   Largest terminal power that keeps the 55 W array: 160 W; that keeps the 100 Wh battery within 30% depth of discharge for the eclipse event: 76 W.
+   Even with the terminal on for every usable link (78% duty): the average at 35 W is 57.1 W, array 80 W; at 80 W 92.2 W, array 130 W.
+
+7. Thermal environment (GSFC GD-AP-2301: solar 1422 / 1318 W/m2, albedo 0.35 / 0.25, Earth emission 267 / 214 W/m2 at the surface; scaled to 750 km by (RE / r)^2 as in the MIT 16.851 lecture)
+   Earth emission at orbit: hot 214, cold 171 W/m2 (surface value x 0.80); Earth angular radius 63.5 deg
+   Layout (MAS 5.3: fixed array on the sunward side, so on the orbit normal facing the Sun): radiator on the opposite face, normal 90 deg from nadir at every point of the orbit;
+   it sees no direct Sun (beta is at most 84 deg and the Sun stays on the array side) and a view factor of 0.225 to the Earth (derived), the rest deep space (A: layout).
+    hot case: environment absorbed by the radiator 55 W/m2 (emissivity 0.85, end-of-life absorptance 0.25, albedo on 50% of the visible Earth)
+   cold case: environment absorbed by the radiator 42 W/m2 (emissivity 0.85, end-of-life absorptance 0.25, albedo on 50% of the visible Earth)
+
+8. Heat to reject (electrical power becomes heat; the 1.3 W class of optical output and the RF output are neglected, conservative)
+    terminal  day average  all-on peak
+        15 W       30.7 W         92 W
+        35 W       31.9 W        112 W
+        60 W       33.3 W        137 W
+        80 W       34.5 W        157 W
+
+9. Radiator area (hot case, absorbed environment above; area = heat / (emission at the limit temperature - absorbed))
+    heat to reject     T<=30 C     T<=40 C     T<=50 C
+              30 W      0.09 m2      0.07 m2      0.06 m2
+              40 W      0.11 m2      0.10 m2      0.09 m2
+              60 W      0.17 m2      0.15 m2      0.13 m2
+              92 W      0.26 m2      0.23 m2      0.20 m2
+             112 W      0.32 m2      0.27 m2      0.24 m2
+             157 W      0.45 m2      0.38 m2      0.33 m2
+   Size to the day-average heat, with the thermal capacity of the satellite absorbing the short peaks (section 11), not to the all-on peak.
+
+10. Cold case: heater power to hold a minimum temperature (minimum dissipation = bus + S-band receiver, eclipse, cold environment)
+   other surfaces: 1.5 m2 of insulation at effective emittance 0.03 (A) lose heat as well; the bus 25 W already includes thermal control (MAS 5.2)
+    radiator area    Tmin -10 C      Tmin 0 C     Tmin 10 C
+           0.10 m2        4.1 W        9.8 W       16.2 W
+           0.15 m2       13.6 W       21.1 W       29.6 W
+           0.20 m2       23.0 W       32.4 W       42.9 W
+           0.30 m2       41.9 W       55.1 W       69.7 W
+
+11. Transients (lumped, adiabatic upper bound; masses are assumptions)
+   whole satellite 84 kJ/K (120 kg at 700 J/kgK, A): a 20 min eclipse with a 30 W imbalance changes the mean temperature by 0.43 K
+   AI module and carrier        30 W for a 10 min event: 18 kJ into 1 kg x 900 J/kgK = 20.0 K rise with no heat path (upper bound)
+   ISL terminal, 5 kg           40 W for a 10 min event: 24 kJ into 5 kg x 900 J/kgK = 5.3 K rise with no heat path (upper bound)
+   ISL terminal, 5 kg at 80 W   80 W for a 10 min event: 48 kJ into 5 kg x 900 J/kgK = 10.7 K rise with no heat path (upper bound)
+
+12. Limits used and not used
+   Orin NX: SoC junction -25 to 105 C and a reported cold-boot problem near -25 C (NVIDIA forum threads, secondhand; the module datasheet is not in the project, only the 2-page brief).
+   Not set here: battery, laser amplifier and receiver temperature limits (assumed 0 to 40 C battery, 0 to 50 C optics for the cold-case table), radiator coating data, the terminal's mass and baseplate temperature.
+
+13. Figures quoted in the documents (60 W terminal allocation)
+   average 33.3 W, peak 137 W, array 46.9 W at end of life (55 W kept: margin 8.1 W = 17%)
+   sustained peak through the eclipse: 45.6 Wh, battery 152 Wh at 30% depth of discharge
+   terminal kept ready for every usable link (78% duty): average 76.6 W, array 108 W
+   hot-case environment on the radiator 55.0 W/m2, cold 42.1 W/m2; Earth emission at orbit hot 214, cold 171 W/m2
+   radiator area for 33.3 W (day average): 0.095 m2 at 30 C, 0.082 m2 at 40 C, 0.071 m2 at 50 C
+   radiator area for 76.6 W (terminal kept ready): 0.218 m2 at 30 C, 0.188 m2 at 40 C, 0.163 m2 at 50 C
+   radiator area for 137.0 W (all-on peak): 0.389 m2 at 30 C, 0.335 m2 at 40 C, 0.291 m2 at 50 C
+   0.10 m2: capacity at 40 C 41 W, temperature at the day average 26 C, margin 23%
+   cold-case heater at 0.10 m2: 4.1 W at -10 C, 9.8 W at 0 C, 16.2 W at 10 C
+   cold-case heater at 0.15 m2: 13.6 W at -10 C, 21.1 W at 0 C, 29.6 W at 10 C
+   cold-case heater at 0.33 m2: 47.6 W at -10 C, 61.8 W at 0 C, 77.7 W at 10 C
+   transients, adiabatic: AI module 1 kg at 25 W for 10 min 17 K; ISL terminal 5 kg at 60 W for 10 min 8.0 K; whole satellite, 104 W excess for 10 min 0.74 K; 20 min eclipse with 30 W imbalance 0.43 K

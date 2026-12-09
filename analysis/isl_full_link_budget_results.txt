@@ -1,0 +1,67 @@
+FULL ISL LINK BUDGET: geometry validation against the baseline GMAT reports (S1E61_o0)
+   samples 14401; largest range difference 0.000 km; usable-flag mismatches 0 of 259218
+
+A. Sun near the line of sight (usable link-minutes, first 7 days, three AGAP-1 and six EO satellites)
+   usable link-minutes 28896
+   sun within  0.5 deg of the line of sight: AGAP-1 receiving  0.00% | EO receiving  0.01%
+   sun within    1 deg of the line of sight: AGAP-1 receiving  0.02% | EO receiving  0.02%
+   sun within    2 deg of the line of sight: AGAP-1 receiving  0.07% | EO receiving  0.07%
+   sun within    5 deg of the line of sight: AGAP-1 receiving  0.26% | EO receiving  0.28%
+   sun within   10 deg of the line of sight: AGAP-1 receiving  0.69% | EO receiving  0.73%
+   smallest sun angle: AGAP-1 receiving 0.55 deg, EO receiving 0.27 deg
+
+B. The 51 links the baseline actually uses (first usable link after each observation, chosen AGAP-1 satellite)
+   sun angle at the start of the transfer, AGAP-1 receiving: min 23.3 deg, 5th percentile 33.0, median 83.6; within 5 deg: 0 of 51; within 10 deg: 0
+   (EO receiving, for the return link, is 180 minus these angles)
+
+C. Dynamics and geometry of usable links (first 7 days)
+   range: median 2892 km, 95th percentile 4810 km, longest 5000 km; one-way light time at 5000 km 16.7 ms
+   relative transverse speed: median 3.38 km/s, 95th percentile 11.56, maximum 12.75
+   point-ahead angle (transverse speed / c): median 11 urad, 95th percentile 39, maximum 43
+   relative radial speed: up to 11.31 km/s; Doppler shift up to 7.3 GHz (0.058 nm at 1550 nm; the published terminal types differ by 16 nm)
+   angular separation between the line of sight and the Earth's surface limb, seen from the AGAP-1 satellite: minimum -60.6 deg, 5th percentile -10.1, median 8.0 (100 km limb clearance enforced)
+   seen from the EO satellite: minimum 3.6 deg, 5th percentile 4.8, median 15.0
+   a negative separation means the target sits in front of the Earth's disk: the AGAP-1 receiver sees the EO satellite against the Earth for 8% of usable link-minutes (the EO receiver, looking up at the AGAP-1 satellite, for 0%)
+   for the 51 links the baseline uses: 3 have the EO satellite against the Earth's disk at the start of the transfer, so the receiver field of view must keep Earth light out (background not in the margin)
+
+D. Full budget at 5000 km and 100 Mbps: reference terminal (CubeISL as published) against what the AGAP-1 terminal must provide
+   type: P published (Nonay et al. 2024), D derived here, A assumed here
+   term                                                       dB  type  note
+   Free-space loss, 5000 km, 1550 nm                      -272.2  D     20 log10(4 pi R / lambda); checked against the paper's 143 km figure
+   Transmit optical loss                                    -0.3  P     Table 2
+   Receive optical loss                                     -1.5  P     Table 2
+   Pointing loss, static and jitter                         -2.0  P     Table 2 for the paper's own beam; a narrower beam tightens the pointing needed (section F)
+   Point-ahead residual                                     -0.5  A     43 urad point-ahead must be applied (section F); 0.5 dB for the residual
+   Extinction-ratio and receiver implementation loss        -1.0  A     the paper gives no figure
+   Radiation and thermal degradation over the mission       -1.0  A     amplifier output and receiver aging; the paper: +25% power after 23 krad(Si)
+   Detector split for tracking (data path)                   0.0  A     the paper's tracking path loses 5.2 dB; not stated for the data path, so shown as a sensitivity
+   Total of the terms above                               -278.5
+   Receiver requirement: 1000 photons per bit at 100 Mbps = -48.9 dBm (paper p. 595, P); design margin 3.0 dB (A)
+   REQUIRED  Pt(dBm) + Gt(dB) + Gr(dB) >= 232.5
+   REFERENCE terminal: 31.1 + 88.2 + 92.2 = 211.5
+   UPLIFT the AGAP-1 terminal must provide: 21.0 dB, a factor of 126 in transmit power x transmit aperture area x receive aperture area
+   with the 5.2 dB detector split on the data path: 26.2 dB
+
+E. Sensitivity of the uplift (dB) to the assumptions
+   design margin 3 dB to 6 dB                 24.0 dB   (+3.0)
+   design margin 3 dB to 0 dB                 18.0 dB   (-3.0)
+   no point-ahead residual allowance          20.5 dB   (-0.5)
+   no radiation/thermal allowance             20.0 dB   (-1.0)
+   receiver 500 photons per bit               18.0 dB   (-3.0)
+   receiver 250 photons per bit               15.0 dB   (-6.0)
+   receiver 100 photons per bit               11.0 dB   (-10.0)
+   range 4000 km instead of 5000              19.1 dB   (-1.9)
+   rate 50 Mbps                               18.0 dB   (-3.0)
+   rate 25 Mbps                               15.0 dB   (-6.0)
+
+F. What the beam implies for pointing (derived from the paper's gain scaling: 88.2 dB at 14 mm, so the 1/e2 half-angle is 110 urad x 14 mm / D)
+    transmit aperture  beam half-angle  error for 2 dB  point-ahead / half-angle  FoU 1 deg / half-angle  fine-pointing reduction
+                14 mm           110 urad           53 urad                     0.4x                   159x                     33x
+                30 mm            51 urad           25 urad                     0.8x                   340x                     71x
+                45 mm            34 urad           16 urad                     1.2x                   510x                    106x
+                60 mm            26 urad           12 urad                     1.7x                   680x                    142x
+               100 mm            15 urad            7 urad                     2.8x                  1133x                    236x
+   The pointing loss is 8.686 (error / half-angle)^2 dB. Spacecraft body pointing is 0.1 deg (3 sigma) = 1745 urad, so the terminal's own fine pointing must remove that error by the factor in the last column, and the 43 urad point-ahead must be compensated (uncompensated it would cost 8.686 x (43 / half-angle)^2 dB, for example 14 dB at 45 mm).
+
+G. Not in this budget
+   Acquisition and tracking time; coding gain and the bit-error target; electrical power of the terminal; background from the Earth, and sun outage handling (section A and B give the occurrence).

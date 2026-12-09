@@ -1,0 +1,16 @@
+DELIVERY AGAINST THE AGAP-1 LTAN (three AGAP-1 satellites at 750 km, 120 deg apart; six EO satellites in two planes at LTAN 17:16 and 10:30; 5000 km link)
+
+   LTAN 17:16 (baseline)  S1E61_o0         obs  51 served  51 | mean  0.53 h max  3.23 h | <=30m  60.8% <=1h  98.0% <=3h  98.0% <=6h 100.0% | unserved 0
+   LTAN 17:16 (baseline)  S1E61_o40        obs  51 served  51 | mean  0.80 h max  3.29 h | <=30m  52.9% <=1h  82.4% <=3h  92.2% <=6h 100.0% | unserved 0
+   LTAN 17:16 (baseline)  S1E61_o80        obs  51 served  51 | mean  0.97 h max  3.35 h | <=30m  43.1% <=1h  76.5% <=3h  90.2% <=6h 100.0% | unserved 0
+   LTAN 17:16 (baseline)  pooled           obs 153 served 153 | mean  0.77 h max  3.35 h | <=30m  52.3% <=1h  85.6% <=3h  93.5% <=6h 100.0% | unserved 0
+
+   LTAN 18:00             S1E61LT1800_o0   obs  51 served  51 | mean  0.63 h max  3.31 h | <=30m  56.9% <=1h  90.2% <=3h  96.1% <=6h 100.0% | unserved 0
+   LTAN 18:00             S1E61LT1800_o20  obs  51 served  51 | mean  0.63 h max  1.93 h | <=30m  56.9% <=1h  82.4% <=3h 100.0% <=6h 100.0% | unserved 0
+   LTAN 18:00             S1E61LT1800_o80  obs  51 served  51 | mean  0.97 h max  3.36 h | <=30m  37.3% <=1h  72.5% <=3h  90.2% <=6h 100.0% | unserved 0
+   LTAN 18:00             pooled           obs 153 served 153 | mean  0.74 h max  3.36 h | <=30m  50.3% <=1h  81.7% <=3h  95.4% <=6h 100.0% | unserved 0
+
+   LTAN 06:00             S1E61LT0600_o0   obs  51 served  51 | mean  0.65 h max  2.67 h | <=30m  68.6% <=1h  78.4% <=3h 100.0% <=6h 100.0% | unserved 0
+
+   LTAN 10:30             S1E61LT1030_o0   obs  51 served  51 | mean  0.75 h max  1.91 h | <=30m  51.0% <=1h  56.9% <=3h 100.0% <=6h 100.0% | unserved 0
+

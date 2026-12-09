@@ -1,0 +1,22 @@
+﻿
+Serve-any-partner options (3 EO, one plane, 55 deg, PH3+SVAL+TROLL, 10 min allowance). Worst of AI phase offsets 0/30/60/90.
+option                                                  mean h  worst h  w/in 6h  meets
+-- number of AI satellites (750 km ring, 1500 km link)
+3 AI, 750 km, 1500 km link                                4.12     8.18    68.8%     no
+4 AI, 750 km, 1500 km link                                2.77     5.95   100.0%     no
+5 AI, 750 km, 1500 km link                                2.15     4.98   100.0%    YES
+6 AI, 750 km, 1500 km link                                1.64     3.49   100.0%    YES
+-- 3 AI, 750 km ring, longer laser link
+3 AI, 750 km, 1500 km link                                4.12     8.18    68.8%     no
+3 AI, 750 km, 2500 km link                                2.97     7.42    93.8%     no
+3 AI, 750 km, 3500 km link                                1.89     5.88   100.0%    YES
+3 AI, 750 km, 5000 km link                                0.98     3.35   100.0%    YES
+-- 3 AI ring, other altitudes (1500 km link)
+3 AI, 600 km, 1500 km link                                5.74    19.36    43.8%     no
+3 AI, 750 km, 1500 km link                                4.12     8.18    68.8%     no
+3 AI, 900 km, 1500 km link                                3.00     5.98   100.0%     no
+3 AI, 1000 km, 1500 km link                               2.30     5.04   100.0%    YES
+3 AI, 1200 km, 1500 km link                               2.06     3.56   100.0%    YES
+-- 3 AI, 750 km, with Svalbard only / with the longest link and all stations
+3 AI, 750 km, 1500 km link, PH3+SVAL only                 4.68     9.12    65.6%     no
+3 AI, 750 km, 5000 km link, PH3+SVAL+TROLL+DONGARA        0.89     3.35   100.0%    YES

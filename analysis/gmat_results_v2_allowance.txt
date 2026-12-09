@@ -1,0 +1,37 @@
+﻿Option B (6 EO pairs + 3 AI between pairs), delivery vs processing allowance, GMAT
+
+--- allowance 5 min
+PH3+SVAL                  n= 68 mean  2.28 h med  0.31 h max  4.45 h | <=30m  51.5% <=1h  51.5% <=3h  51.5% <=6h 100.0%
+PH3+SVAL+DONGARA          n= 68 mean  0.20 h med  0.24 h max  0.31 h | <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+PH3+SVAL+TROLL            n= 68 mean  0.34 h med  0.31 h max  0.46 h | <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+PH3+SVAL+TROLL+DONGARA    n= 68 mean  0.20 h med  0.24 h max  0.31 h | <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+
+--- allowance 10 min
+PH3+SVAL                  n= 68 mean  2.28 h med  0.32 h max  4.45 h | <=30m  51.5% <=1h  51.5% <=3h  51.5% <=6h 100.0%
+PH3+SVAL+DONGARA          n= 68 mean  0.23 h med  0.24 h max  0.32 h | <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+PH3+SVAL+TROLL            n= 68 mean  0.34 h med  0.32 h max  0.46 h | <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+PH3+SVAL+TROLL+DONGARA    n= 68 mean  0.23 h med  0.24 h max  0.32 h | <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+
+--- allowance 15 min
+PH3+SVAL                  n= 68 mean  2.28 h med  0.32 h max  4.45 h | <=30m  51.5% <=1h  51.5% <=3h  51.5% <=6h 100.0%
+PH3+SVAL+DONGARA          n= 68 mean  1.98 h med  0.31 h max  4.44 h | <=30m  58.8% <=1h  58.8% <=3h  58.8% <=6h 100.0%
+PH3+SVAL+TROLL            n= 68 mean  0.35 h med  0.32 h max  0.46 h | <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+PH3+SVAL+TROLL+DONGARA    n= 68 mean  0.33 h med  0.31 h max  0.44 h | <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+
+--- allowance 20 min
+PH3+SVAL                  n= 68 mean  2.31 h med  0.35 h max  4.45 h | <=30m  51.5% <=1h  51.5% <=3h  51.5% <=6h 100.0%
+PH3+SVAL+DONGARA          n= 68 mean  2.31 h med  0.35 h max  4.45 h | <=30m  51.5% <=1h  51.5% <=3h  51.5% <=6h 100.0%
+PH3+SVAL+TROLL            n= 68 mean  0.38 h med  0.35 h max  0.46 h | <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+PH3+SVAL+TROLL+DONGARA    n= 68 mean  0.38 h med  0.35 h max  0.46 h | <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+
+--- allowance 30 min
+PH3+SVAL                  n= 68 mean  3.08 h med  1.88 h max  4.45 h | <=30m   0.0% <=1h   0.0% <=3h  51.5% <=6h 100.0%
+PH3+SVAL+DONGARA          n= 68 mean  2.89 h med  1.87 h max  4.45 h | <=30m   0.0% <=1h   0.0% <=3h  51.5% <=6h 100.0%
+PH3+SVAL+TROLL            n= 68 mean  1.55 h med  1.85 h max  1.96 h | <=30m   0.0% <=1h  23.5% <=3h 100.0% <=6h 100.0%
+PH3+SVAL+TROLL+DONGARA    n= 68 mean  1.36 h med  1.36 h max  1.96 h | <=30m   0.0% <=1h  23.5% <=3h 100.0% <=6h 100.0%
+
+--- allowance 40 min
+PH3+SVAL                  n= 68 mean  3.08 h med  1.88 h max  4.45 h | <=30m   0.0% <=1h   0.0% <=3h  51.5% <=6h 100.0%
+PH3+SVAL+DONGARA          n= 68 mean  2.89 h med  1.87 h max  4.45 h | <=30m   0.0% <=1h   0.0% <=3h  51.5% <=6h 100.0%
+PH3+SVAL+TROLL            n= 68 mean  1.90 h med  1.88 h max  2.01 h | <=30m   0.0% <=1h   0.0% <=3h 100.0% <=6h 100.0%
+PH3+SVAL+TROLL+DONGARA    n= 68 mean  1.71 h med  1.87 h max  2.01 h | <=30m   0.0% <=1h   0.0% <=3h 100.0% <=6h 100.0%

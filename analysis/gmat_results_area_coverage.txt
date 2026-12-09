@@ -1,0 +1,10 @@
+GMAT R2026a states (AGAP1_Baseline_Snapshot.script, 7 days, 60 s), partner elevation criterion applied to every cell of a 0.25 deg grid.
+Regions are rough rectangles of mine, not an official boundary.
+
+=== partner must be 45 deg or more above the cell ===
+sea region (7-21N, 109-121E): share of the area seen at least once in a day: mean 100.0% (range 100.0 to 100.0%); in the whole week 100.0% (0.0% never seen); average passes per cell per day 2.11
+box around the 3 points (8-17N, 112-120E): share of the area seen at least once in a day: mean 100.0% (range 100.0 to 100.0%); in the whole week 100.0% (0.0% never seen); average passes per cell per day 2.10
+
+=== partner must be 30 deg or more above the cell ===
+sea region (7-21N, 109-121E): share of the area seen at least once in a day: mean 100.0% (range 100.0 to 100.0%); in the whole week 100.0% (0.0% never seen); average passes per cell per day 3.54
+box around the 3 points (8-17N, 112-120E): share of the area seen at least once in a day: mean 100.0% (range 100.0 to 100.0%); in the whole week 100.0% (0.0% never seen); average passes per cell per day 3.50

@@ -1,0 +1,17 @@
+﻿
+Best two-plane layouts for 3 pairs (2 pairs in the 17:16 plane 180 deg apart + 1 pair in a second plane), by longest gap at 55 deg:
+rank  LTAN2   m1   m2  obs long gap h mean gap h
+   1    6.0  120    0   68      12.42       8.15
+   2    6.0  120  315   68      12.42       7.75
+   3   13.5  120   45   65      12.42       7.93
+   4    6.0    0   45   58      12.42      10.33
+   5    9.0   60  135   62      12.43       9.07
+   6    6.0   60  135   60      12.43       9.12
+   7   15.0  120   45   69      12.44       8.01
+   8   12.0  120    0   68      12.44       7.85
+
+Best layout: EO pairs at (17:16: 120, 300; 6.0: 0), 3 AI at 500 km between the pairs. Delivery:
+  PH3+SVAL                   obs  68 mean  2.17 worst  4.46 within6h 100.0% within30m  54.4% meets YES
+  PH3+SVAL+TROLL             obs  68 mean  0.35 worst  0.46 within6h 100.0% within30m 100.0% meets YES
+  PH3+SVAL+DONGARA           obs  68 mean  0.23 worst  0.32 within6h 100.0% within30m 100.0% meets YES
+  PH3+SVAL+TROLL+DONGARA     obs  68 mean  0.23 worst  0.32 within6h 100.0% within30m 100.0% meets YES

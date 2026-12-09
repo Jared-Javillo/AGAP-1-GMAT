@@ -1,0 +1,30 @@
+﻿3 AI at 750 km (120 deg apart), laser link 5000 km, access 55 deg, 10 min allowance; worst over AI phase offsets (0, 40, 80)
+EO layout                    stations                        obs long gap  mean h  worst h  w/in 6h  w/in 30m  meets
+E3 one plane                 PH3+SVAL                         32    12.25    2.08     4.40   100.0%     34.4%    YES
+E3 one plane                 PH3+SVAL+TROLL                   32    12.25    1.13     3.34   100.0%     56.2%    YES
+E3 one plane                 PH3+SVAL+INUVIK                  32    12.25    1.38     4.11   100.0%     34.4%    YES
+E3 one plane                 PH3+SVAL+DONGARA                 32    12.25    1.53     4.40   100.0%     53.1%    YES
+E3 one plane                 PH3+SVAL+TROLL+INUVIK            32    12.25    1.08     3.34   100.0%     56.2%    YES
+E3 one plane                 PH3+TROLL+INUVIK (no SVAL)       32    12.25    2.07     3.81   100.0%     31.2%    YES
+E3 one plane                 PH3+INUVIK                       32    12.25    2.37     4.11   100.0%      9.4%    YES
+E6 one plane, even           PH3+SVAL                         61    11.97    2.03     4.40   100.0%     36.1%    YES
+E6 one plane, even           PH3+SVAL+TROLL                   61    11.97    1.01     3.35   100.0%     62.3%    YES
+E6 one plane, even           PH3+SVAL+INUVIK                  61    11.97    1.33     4.11   100.0%     36.1%    YES
+E6 one plane, even           PH3+SVAL+DONGARA                 61    11.97    1.37     4.40   100.0%     59.0%    YES
+E6 one plane, even           PH3+SVAL+TROLL+INUVIK            61    11.97    0.98     3.35   100.0%     62.3%    YES
+E6 one plane, even           PH3+TROLL+INUVIK (no SVAL)       61    11.97    2.02     3.81   100.0%     36.1%    YES
+E6 one plane, even           PH3+INUVIK                       61    11.97    2.36     4.11   100.0%      9.8%    YES
+E6 two planes 17:16+10:30    PH3+SVAL                         65     7.08    1.53     4.40   100.0%     30.8%    YES
+E6 two planes 17:16+10:30    PH3+SVAL+TROLL                   65     7.08    0.89     3.34   100.0%     44.6%    YES
+E6 two planes 17:16+10:30    PH3+SVAL+INUVIK                  65     7.08    1.18     4.11   100.0%     30.8%    YES
+E6 two planes 17:16+10:30    PH3+SVAL+DONGARA                 65     7.08    1.26     4.40   100.0%     40.0%    YES
+E6 two planes 17:16+10:30    PH3+SVAL+TROLL+INUVIK            65     7.08    0.87     3.34   100.0%     44.6%    YES
+E6 two planes 17:16+10:30    PH3+TROLL+INUVIK (no SVAL)       65     7.08    1.46     3.81   100.0%     18.5%    YES
+E6 two planes 17:16+10:30    PH3+INUVIK                       65     7.08    2.90     6.62    84.6%      4.6%     no
+
+Sensitivity to the processing allowance (E6 two planes, 3 AI, 5000 km), worst over phase offsets:
+stations                          5min mean/worst   10min mean/worst   20min mean/worst   30min mean/worst
+PH3+SVAL                           1.36/ 4.40 h     1.53/ 4.40 h     1.88/ 4.40 h     2.01/ 4.84 h
+PH3+SVAL+TROLL                     0.78/ 3.34 h     0.89/ 3.34 h     1.15/ 3.36 h     1.39/ 4.84 h
+PH3+SVAL+INUVIK                    1.07/ 4.11 h     1.18/ 4.11 h     1.53/ 4.11 h     1.63/ 4.84 h
+PH3+SVAL+TROLL+INUVIK              0.75/ 3.34 h     0.87/ 3.34 h     1.13/ 3.36 h     1.31/ 4.84 h

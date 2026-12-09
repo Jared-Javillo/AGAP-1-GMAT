@@ -1,0 +1,486 @@
+%General Mission Analysis Tool(GMAT) Script
+%--------------------------------------------------------------------------
+% AGAP-1 / TALINO  Mission Architecture 1: Central Hub at High-Altitude LEO
+% (MCR slide 12)
+%
+% One hub satellite carrying the HPC payload sits at 750 km sun-synchronous,
+% above the partner EO layer, and ingests raw sensor data from partner EO
+% satellites over RF/optical ISL. Inference products go down to the
+% PhilSA ground segment (QC, Iloilo, Davao).
+%
+% REQUIREMENTS THIS SCRIPT SCORES (MCR slides 5, 6, 9)
+%   R1  ISL > 100 Mbps at ranges up to 1500 km
+%           -> a crosslink is counted as USABLE only when the slant range
+%              is <= 1500 km AND the line of sight clears the Earth limb.
+%   R2  Latency < 15 min from observation to actionable result on the ground
+%           -> driven by ISL access plus the hub's own downlink passes,
+%              both reported here.
+%   R3  Operate in SSO chosen to maximise ISL contact windows with the
+%       partner EO constellations.
+%
+% WHY THE PLANE IS MATCHED, NOT OFFSET
+% All spacecraft here are sun-synchronous, so they all precess at about
+% 0.9856 deg/day and relative RAAN stays nearly frozen. Access is therefore
+% set almost entirely by the RAAN offset you launch into. A partner in a
+% different plane never comes inside 1500 km, so the hub is placed in the
+% same plane as the primary partner and the out-of-plane partner below
+% (EO_3, 30 deg offset) is included deliberately to show that penalty.
+%
+% ACCESS IS SET BY THE PERIOD DIFFERENCE
+% Hub period at 750 km is 99.82 min. EO_1 at 400 km is 92.56 min, so
+% they lap each other every 21.2 h. EO_2 at 500 km laps every 30.2 h.
+% Each lap yields a window inside the 1500 km budget. The run is 7 days,
+% which captures roughly 8 laps of EO_1 and 5 of EO_2. A 1 day run shows
+% too few to average.
+%
+% ORBIT ALTITUDE NOTE
+% MCR slide 6 asks for 500-600 km SSO, while slides 9 and 12 ask for
+% 700-800 km. They cannot both hold. This script implements the 750 km
+% case from slides 9/12. Change AGAP1.BrouwerLongSMA to 6978.14 and
+% AGAP1.BrouwerLongINC to 97.787 for the 600 km case, then re-run and compare.
+%
+% THE PARTNER EO SATELLITES ARE IDEALISED, NOT REAL SPACECRAFT.
+% Earlier drafts used stand-ins for Diwata-2, MULA and a commercial
+% constellation member. Those orbits were realistic but they illustrated
+% the architecture badly: access was governed by lap periods of 1.3 to
+% 15.7 days, so nothing legible happened inside any window short enough
+% to watch. EO_1 through EO_3 below are chosen instead to make the
+% architecture visible, while staying physically ordinary sun-synchronous
+% orbits. Two are coplanar with the host and phased to produce
+% conjunctions on cue. The third is deliberately out of plane and never
+% closes. Substitute real TLE-derived elements before quoting any number
+% from this script as a result.
+%--------------------------------------------------------------------------
+
+%----------------------------------------
+%---------- Spacecraft
+%----------------------------------------
+
+% ---- AGAP-1 hub: 750 km SSO, HPC + Ka SDR + optical transceiver ----
+Create Spacecraft AGAP1;
+AGAP1.DateFormat        = UTCGregorian;
+AGAP1.Epoch             = '01 Jan 2028 00:00:00.000';
+AGAP1.CoordinateSystem  = EarthMJ2000Eq;
+AGAP1.DisplayStateType  = BrouwerMeanLong;
+AGAP1.BrouwerLongSMA               = 7128.14;
+AGAP1.BrouwerLongECC               = 0.001;
+AGAP1.BrouwerLongINC               = 98.393;
+AGAP1.BrouwerLongRAAN              = 0;
+AGAP1.BrouwerLongAOP               = 0;
+AGAP1.BrouwerLongMA                = 0;
+AGAP1.DryMass           = 180;
+AGAP1.Cd                = 2.2;
+AGAP1.Cr                = 1.8;
+AGAP1.DragArea          = 2.5;
+AGAP1.SRPArea           = 2.5;
+AGAP1.Id                = 'AGAP1-HUB';
+AGAP1.OrbitColor        = Yellow;
+
+% ---- Partner EO-1: 400 km SSO, coplanar with the AGAP host orbit.
+% This one is the workhorse of the illustration. Sitting 200 km below
+% the Arch 2 nodes and 350 km below the Arch 1 hub, it is the fastest
+% of the three and laps the host often: every 21.2 h against the hub.
+% Its mean anomaly is tuned so the first conjunction lands 35 min into
+% the Architecture 1 view window, and so that in Architecture 2 it
+% enters the string at node A and sweeps the full 60 deg arc out past
+% node F inside that view window. ----
+Create Spacecraft EO_1;
+EO_1.DateFormat       = UTCGregorian;
+EO_1.Epoch            = '01 Jan 2028 00:00:00.000';
+EO_1.CoordinateSystem = EarthMJ2000Eq;
+EO_1.DisplayStateType = BrouwerMeanLong;
+EO_1.BrouwerLongSMA  = 6878.14;
+EO_1.BrouwerLongECC  = 0.001;
+EO_1.BrouwerLongINC  = 97.401;
+EO_1.BrouwerLongRAAN = 0;
+EO_1.BrouwerLongAOP  = 0;
+EO_1.BrouwerLongMA   = 0;
+EO_1.DryMass          = 80;
+EO_1.Cd               = 2.2;
+EO_1.Cr               = 1.8;
+EO_1.DragArea         = 1.0;
+EO_1.SRPArea          = 1.0;
+EO_1.Id               = 'EO-1';
+EO_1.OrbitColor       = Red;
+
+% ---- Partner EO-2: 500 km SSO, coplanar, phased to arrive late.
+% Its conjunction with the Arch 1 hub falls about 150 min into the view
+% window, well after EO_1 has come and gone, so the hub is seen serving
+% two different partners in sequence rather than one. Against the Arch 2
+% string it closes much more slowly and reaches node A only near the end
+% of that window, which is the second partner arriving. ----
+Create Spacecraft EO_2;
+EO_2.DateFormat       = UTCGregorian;
+EO_2.Epoch            = '01 Jan 2028 00:00:00.000';
+EO_2.CoordinateSystem = EarthMJ2000Eq;
+EO_2.DisplayStateType = BrouwerMeanLong;
+EO_2.BrouwerLongSMA  = 6878.14;
+EO_2.BrouwerLongECC  = 0.001;
+EO_2.BrouwerLongINC  = 97.401;
+EO_2.BrouwerLongRAAN = 0;
+EO_2.BrouwerLongAOP  = 0;
+EO_2.BrouwerLongMA   = 180;
+EO_2.DryMass          = 100;
+EO_2.Cd               = 2.2;
+EO_2.Cr               = 1.8;
+EO_2.DragArea         = 1.2;
+EO_2.SRPArea          = 1.2;
+EO_2.Id               = 'EO-2';
+EO_2.OrbitColor       = Green;
+
+% ---- Partner EO-3: 550 km SSO but 25 deg out of plane. This is the
+% counterexample and it is here on purpose. Two orbit planes with the
+% same inclination and different RAAN intersect along one line, so an
+% out-of-plane partner is reachable ONLY near that intersection and only
+% when both spacecraft happen to arrive there together. Everywhere else
+% the planes are tens of degrees apart and the link is impossible.
+% Access is therefore rare, brief and geometrically pinned, in contrast
+% to the long regular windows a coplanar partner gives. All these orbits
+% are sun-synchronous, so they precess together and the 25 deg offset
+% never washes out: this penalty is permanent, not something that
+% averages away. It is the argument for launching AGAP-1 into a plane
+% matched to the partners it intends to serve. ----
+Create Spacecraft EO_3;
+EO_3.DateFormat       = UTCGregorian;
+EO_3.Epoch            = '01 Jan 2028 00:00:00.000';
+EO_3.CoordinateSystem = EarthMJ2000Eq;
+EO_3.DisplayStateType = BrouwerMeanLong;
+EO_3.BrouwerLongSMA  = 6878.14;
+EO_3.BrouwerLongECC  = 0.001;
+EO_3.BrouwerLongINC  = 97.401;
+EO_3.BrouwerLongRAAN = 90;
+EO_3.BrouwerLongAOP  = 0;
+EO_3.BrouwerLongMA   = 0;
+EO_3.DryMass          = 100;
+EO_3.Cd               = 2.2;
+EO_3.Cr               = 1.8;
+EO_3.DragArea         = 1.2;
+EO_3.SRPArea          = 1.2;
+EO_3.Id               = 'EO-3';
+EO_3.OrbitColor       = Cyan;
+
+%----------------------------------------
+%---------- Ground segment (MCR slide 9)
+%----------------------------------------
+
+Create GroundStation GS_QC;
+GS_QC.CentralBody           = Earth;
+GS_QC.StateType             = Spherical;
+GS_QC.HorizonReference      = Ellipsoid;
+GS_QC.Location1             = 14.6500;
+GS_QC.Location2             = 121.0640;
+GS_QC.Location3             = 0.070;
+GS_QC.Id                    = 'QC';
+GS_QC.MinimumElevationAngle = 10;
+
+Create GroundStation GS_ILOILO;
+GS_ILOILO.CentralBody           = Earth;
+GS_ILOILO.StateType             = Spherical;
+GS_ILOILO.HorizonReference      = Ellipsoid;
+GS_ILOILO.Location1             = 10.7200;
+GS_ILOILO.Location2             = 122.5620;
+GS_ILOILO.Location3             = 0.010;
+GS_ILOILO.Id                    = 'ILOILO';
+GS_ILOILO.MinimumElevationAngle = 10;
+
+Create GroundStation GS_DAVAO;
+GS_DAVAO.CentralBody           = Earth;
+GS_DAVAO.StateType             = Spherical;
+GS_DAVAO.HorizonReference      = Ellipsoid;
+GS_DAVAO.Location1             = 7.0700;
+GS_DAVAO.Location2             = 125.6100;
+GS_DAVAO.Location3             = 0.030;
+GS_DAVAO.Id                    = 'DAVAO';
+GS_DAVAO.MinimumElevationAngle = 10;
+
+% Fix 2 test: high-latitude station. A polar SSO passes over it on nearly every orbit.
+Create GroundStation GS_SVALBARD;
+GS_SVALBARD.CentralBody           = Earth;
+GS_SVALBARD.StateType             = Spherical;
+GS_SVALBARD.HorizonReference      = Ellipsoid;
+GS_SVALBARD.Location1             = 78.2306;
+GS_SVALBARD.Location2             = 15.3894;
+GS_SVALBARD.Location3             = 0.500;
+GS_SVALBARD.Id                    = 'SVALBARD';
+GS_SVALBARD.MinimumElevationAngle = 10;
+
+% West Philippine Sea monitoring points. Elevation mask 45 deg = a partner
+% can image the point at roughly 45 deg incidence or steeper (SAR access).
+Create GroundStation WPS_SCARBOROUGH;
+WPS_SCARBOROUGH.CentralBody           = Earth;
+WPS_SCARBOROUGH.StateType             = Spherical;
+WPS_SCARBOROUGH.HorizonReference      = Ellipsoid;
+WPS_SCARBOROUGH.Location1             = 15.18;
+WPS_SCARBOROUGH.Location2             = 117.76;
+WPS_SCARBOROUGH.Location3             = 0;
+WPS_SCARBOROUGH.Id                    = 'SCARBOROUGH';
+WPS_SCARBOROUGH.MinimumElevationAngle = 45;
+
+Create GroundStation WPS_PAGASA;
+WPS_PAGASA.CentralBody           = Earth;
+WPS_PAGASA.StateType             = Spherical;
+WPS_PAGASA.HorizonReference      = Ellipsoid;
+WPS_PAGASA.Location1             = 11.05;
+WPS_PAGASA.Location2             = 114.28;
+WPS_PAGASA.Location3             = 0;
+WPS_PAGASA.Id                    = 'PAGASA';
+WPS_PAGASA.MinimumElevationAngle = 45;
+
+Create GroundStation WPS_AYUNGIN;
+WPS_AYUNGIN.CentralBody           = Earth;
+WPS_AYUNGIN.StateType             = Spherical;
+WPS_AYUNGIN.HorizonReference      = Ellipsoid;
+WPS_AYUNGIN.Location1             = 9.73;
+WPS_AYUNGIN.Location2             = 115.87;
+WPS_AYUNGIN.Location3             = 0;
+WPS_AYUNGIN.Id                    = 'AYUNGIN';
+WPS_AYUNGIN.MinimumElevationAngle = 45;
+
+%----------------------------------------
+%---------- ForceModel / Propagator
+%----------------------------------------
+
+Create ForceModel LEOProp_ForceModel;
+LEOProp_ForceModel.CentralBody                      = Earth;
+LEOProp_ForceModel.PrimaryBodies                    = {Earth};
+LEOProp_ForceModel.GravityField.Earth.PotentialFile = 'JGM2.cof';
+LEOProp_ForceModel.GravityField.Earth.Degree        = 21;
+LEOProp_ForceModel.GravityField.Earth.Order         = 21;
+LEOProp_ForceModel.GravityField.Earth.TideModel     = 'None';
+LEOProp_ForceModel.PointMasses                      = {Luna, Sun};
+LEOProp_ForceModel.Drag.AtmosphereModel             = JacchiaRoberts;
+LEOProp_ForceModel.Drag.F107                        = 150;
+LEOProp_ForceModel.Drag.F107A                       = 150;
+LEOProp_ForceModel.Drag.MagneticIndex               = 3;
+LEOProp_ForceModel.SRP                              = On;
+LEOProp_ForceModel.RelativisticCorrection           = Off;
+LEOProp_ForceModel.ErrorControl                     = RSSStep;
+
+Create Propagator LEOProp;
+LEOProp.FM              = LEOProp_ForceModel;
+LEOProp.Type            = RungeKutta89;
+LEOProp.InitialStepSize = 30;
+LEOProp.Accuracy        = 1e-11;
+LEOProp.MinStep         = 0.001;
+LEOProp.MaxStep         = 60;
+LEOProp.MaxStepAttempts = 50;
+
+%----------------------------------------
+%---------- Downlink windows
+%----------------------------------------
+
+% Hub downlink: this is the AGAP-1 latency path for inference products.
+Create ContactLocator Contact_Hub;
+Contact_Hub.Target               = AGAP1;
+Contact_Hub.Observers            = {GS_QC, GS_ILOILO, GS_DAVAO, GS_SVALBARD};
+Contact_Hub.Filename             = 'WPS2HUB_Contacts_Hub.txt';
+Contact_Hub.StepSize             = 30;
+Contact_Hub.UseEntireInterval    = true;
+Contact_Hub.UseLightTimeDelay    = true;
+Contact_Hub.UseStellarAberration = true;
+Contact_Hub.LightTimeDirection   = Transmit;
+Contact_Hub.WriteReport          = true;
+Contact_Hub.RunMode              = Automatic;
+
+% Partner downlinks: this is the bent-pipe baseline AGAP-1 is compared
+% against in the cost and latency trade.
+Create ContactLocator Contact_EO1;
+Contact_EO1.Target            = EO_1;
+Contact_EO1.Observers         = {GS_QC, GS_ILOILO, GS_DAVAO, GS_SVALBARD};
+Contact_EO1.Filename          = 'WPS2HUB_Contacts_EO1.txt';
+Contact_EO1.StepSize          = 30;
+Contact_EO1.UseEntireInterval = true;
+Contact_EO1.WriteReport       = true;
+Contact_EO1.RunMode           = Automatic;
+
+Create ContactLocator Contact_EO2;
+Contact_EO2.Target            = EO_2;
+Contact_EO2.Observers         = {GS_QC, GS_ILOILO, GS_DAVAO, GS_SVALBARD};
+Contact_EO2.Filename          = 'WPS2HUB_Contacts_EO2.txt';
+Contact_EO2.StepSize          = 30;
+Contact_EO2.UseEntireInterval = true;
+Contact_EO2.WriteReport       = true;
+Contact_EO2.RunMode           = Automatic;
+
+Create ContactLocator Contact_EO3;
+Contact_EO3.Target            = EO_3;
+Contact_EO3.Observers         = {GS_QC, GS_ILOILO, GS_DAVAO, GS_SVALBARD};
+Contact_EO3.Filename          = 'WPS2HUB_Contacts_EO3.txt';
+Contact_EO3.StepSize          = 30;
+Contact_EO3.UseEntireInterval = true;
+Contact_EO3.WriteReport       = true;
+Contact_EO3.RunMode           = Automatic;
+
+Create ContactLocator Obs_WPS1;
+Obs_WPS1.Target            = EO_1;
+Obs_WPS1.Observers         = {WPS_SCARBOROUGH, WPS_PAGASA, WPS_AYUNGIN};
+Obs_WPS1.Filename          = 'WPS2HUB_Observations_EO1.txt';
+Obs_WPS1.StepSize          = 30;
+Obs_WPS1.UseEntireInterval = true;
+Obs_WPS1.WriteReport       = true;
+Obs_WPS1.RunMode           = Automatic;
+
+Create ContactLocator Obs_WPS2;
+Obs_WPS2.Target            = EO_2;
+Obs_WPS2.Observers         = {WPS_SCARBOROUGH, WPS_PAGASA, WPS_AYUNGIN};
+Obs_WPS2.Filename          = 'WPS2HUB_Observations_EO2.txt';
+Obs_WPS2.StepSize          = 30;
+Obs_WPS2.UseEntireInterval = true;
+Obs_WPS2.WriteReport       = true;
+Obs_WPS2.RunMode           = Automatic;
+
+Create ContactLocator Obs_WPS3;
+Obs_WPS3.Target            = EO_3;
+Obs_WPS3.Observers         = {WPS_SCARBOROUGH, WPS_PAGASA, WPS_AYUNGIN};
+Obs_WPS3.Filename          = 'WPS2HUB_Observations_EO3.txt';
+Obs_WPS3.StepSize          = 30;
+Obs_WPS3.UseEntireInterval = true;
+Obs_WPS3.WriteReport       = true;
+Obs_WPS3.RunMode           = Automatic;
+
+%----------------------------------------
+%---------- Variables and Arrays
+%----------------------------------------
+
+Create Variable simDays limbRadius maxIslRange i;
+Create Variable dx dy dz rng tPar rHost rPart dMin nUsable;
+Create Array hostPos[3,1] partX[1,3] partY[1,3] partZ[1,3];
+Create Array islRange[1,3] islLimb[1,3] islUsable[1,3];
+
+%----------------------------------------
+%---------- Output
+%----------------------------------------
+
+% Columns: elapsed days | slant range to each partner (km) |
+%          Earth-limb clearance altitude of each line of sight (km) |
+%          usable flag per partner (1 = clear AND within 1500 km) |
+%          number of partners usable at this sample
+Create ReportFile rptISL;
+rptISL.Filename     = 'WPS2HUB_ISL_Access.txt';
+rptISL.WriteHeaders = true;
+rptISL.LeftJustify  = On;
+rptISL.ZeroFill     = Off;
+rptISL.ColumnWidth  = 25;
+rptISL.WriteReport  = true;
+
+Create ReportFile rptOrbit;
+rptOrbit.Filename     = 'WPS2HUB_OrbitStates.txt';
+rptOrbit.Add          = {AGAP1.UTCGregorian, AGAP1.Earth.Altitude, AGAP1.EarthMJ2000Eq.RAAN, ...
+                         EO_1.Earth.Altitude, EO_1.EarthMJ2000Eq.RAAN, ...
+                         EO_2.Earth.Altitude, EO_2.EarthMJ2000Eq.RAAN, ...
+                         EO_3.Earth.Altitude, EO_3.EarthMJ2000Eq.RAAN};
+rptOrbit.WriteHeaders = true;
+rptOrbit.ColumnWidth  = 22;
+
+Create OrbitView Arch1_3DView;
+Arch1_3DView.Add                = {AGAP1, EO_1, EO_2, EO_3, Earth};
+Arch1_3DView.CoordinateSystem   = EarthMJ2000Eq;
+Arch1_3DView.ViewPointReference = Earth;
+Arch1_3DView.ViewPointVector    = [ 0 0 30000 ];
+Arch1_3DView.ViewDirection      = Earth;
+Arch1_3DView.ViewUpAxis         = X;
+Arch1_3DView.EclipticPlane      = Off;
+Arch1_3DView.XYPlane            = Off;
+% ANIMATION SPEED. This install loads the libOVtoOFI plugin, which
+% silently converts every OrbitView into an OpenFramesInterface object.
+% GMAT says so in the message window when you run. The consequence is that
+% the toolbar speed slider is scaled by PlaybackTimeScale, in mission
+% seconds per real second, and a view that never sets it inherits a much
+% lower default. That is why this window showed 28.125x at full slider
+% while EE298_Lab01, which sets 3600, showed 450x.
+% 3600 here matches the Lab 1 script so the slider behaves identically.
+% Lower it to animate slower: 600 for 10 min of mission per real second,
+% 60 for 1 min per real second.
+Arch1_3DView.PlaybackTimeScale    = 3600;
+Arch1_3DView.DataCollectFrequency = 1;
+Arch1_3DView.UpdatePlotFrequency  = 50;
+Arch1_3DView.NumPointsToRedraw    = 0;
+Arch1_3DView.ShowPlot             = true;
+
+%----------------------------------------
+%---------- Ground track
+%----------------------------------------
+% NOTE: GroundTrackPlot is left commented out on purpose. When a
+% GroundTrackPlot is active in a headless GmatConsole run, the spacecraft
+% ephemeris coverage handed to the ContactLocator comes back empty and no
+% contact events are reported. Uncomment when running in the GMAT GUI.
+% Create GroundTrackPlot Arch1_GroundTrack;
+% Arch1_GroundTrack.Add         = {AGAP1, EO_1, EO_2, EO_3, GS_QC, GS_ILOILO, GS_DAVAO};
+% Arch1_GroundTrack.CentralBody = Earth;
+
+%----------------------------------------
+%---------- Mission Sequence
+%----------------------------------------
+
+BeginMissionSequence;
+
+% 7 days covers roughly 3 laps against the 620 km partner and 5 against
+% the 500 km partner. Raise to 30 for the full MCR experiment campaign.
+GMAT simDays = 10;
+
+% Earth equatorial radius plus 100 km for atmosphere and refraction.
+GMAT limbRadius = 6478.14;
+
+% MCR slide 5: ISL > 100 Mbps for distances up to 1500 km.
+GMAT maxIslRange = 1500;
+
+While AGAP1.ElapsedDays < simDays
+
+   Propagate LEOProp(AGAP1, EO_1, EO_2, EO_3) {AGAP1.ElapsedSecs = 60};
+
+   GMAT hostPos(1,1) = AGAP1.EarthMJ2000Eq.X;
+   GMAT hostPos(2,1) = AGAP1.EarthMJ2000Eq.Y;
+   GMAT hostPos(3,1) = AGAP1.EarthMJ2000Eq.Z;
+
+   GMAT partX(1,1) = EO_1.EarthMJ2000Eq.X;
+   GMAT partY(1,1) = EO_1.EarthMJ2000Eq.Y;
+   GMAT partZ(1,1) = EO_1.EarthMJ2000Eq.Z;
+   GMAT partX(1,2) = EO_2.EarthMJ2000Eq.X;
+   GMAT partY(1,2) = EO_2.EarthMJ2000Eq.Y;
+   GMAT partZ(1,2) = EO_2.EarthMJ2000Eq.Z;
+   GMAT partX(1,3) = EO_3.EarthMJ2000Eq.X;
+   GMAT partY(1,3) = EO_3.EarthMJ2000Eq.Y;
+   GMAT partZ(1,3) = EO_3.EarthMJ2000Eq.Z;
+
+   GMAT rHost   = sqrt(hostPos(1,1)^2 + hostPos(2,1)^2 + hostPos(3,1)^2);
+   GMAT nUsable = 0;
+
+   For i = 1:1:3
+
+      GMAT dx  = partX(1,i) - hostPos(1,1);
+      GMAT dy  = partY(1,i) - hostPos(2,1);
+      GMAT dz  = partZ(1,i) - hostPos(3,1);
+      GMAT rng = sqrt(dx^2 + dy^2 + dz^2);
+
+      GMAT rPart = sqrt(partX(1,i)^2 + partY(1,i)^2 + partZ(1,i)^2);
+
+      % Closest approach of the line of sight segment to Earth centre
+      GMAT tPar = -(hostPos(1,1)*dx + hostPos(2,1)*dy + hostPos(3,1)*dz)/rng;
+
+      If tPar <= 0
+         GMAT dMin = rHost;
+      Else
+         If tPar >= rng
+            GMAT dMin = rPart;
+         Else
+            GMAT dMin = sqrt(abs(rHost^2 - tPar^2));
+         EndIf
+      EndIf
+
+      GMAT islRange(1,i) = rng;
+      GMAT islLimb(1,i)  = dMin - 6378.14;
+
+      % Usable requires BOTH a clear limb and the 1500 km link budget
+      GMAT islUsable(1,i) = 0;
+      If dMin > limbRadius
+         If rng <= maxIslRange
+            GMAT islUsable(1,i) = 1;
+            GMAT nUsable        = nUsable + 1;
+         EndIf
+      EndIf
+
+   EndFor
+
+   Report rptISL AGAP1.ElapsedDays islRange islLimb islUsable nUsable;
+
+EndWhile

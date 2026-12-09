@@ -1,0 +1,35 @@
+﻿
+Screening at access angle 55 deg, 10 min allowance. 'offsets' = AI phase shifts against the EOs {0,30,60,90} deg (worst offset shown for mean and worst case).
+EO layout                    AI layout                                    stations        obs long gap  mean h  worst h  w/in 6h  meets
+E3 one plane                 hub (1 AI, 750 km)                           PH3+SVAL         32    12.25   15.28    29.67    25.0%     no
+E3 one plane                 hub (1 AI, 750 km)                           PH3+SVAL+TROLL   32    12.25   14.93    28.72    25.0%     no
+E3 one plane                 ring6 (v1, 750 km)                           PH3+SVAL         32    12.25    2.46     4.50   100.0%    YES
+E3 one plane                 ring6 (v1, 750 km)                           PH3+SVAL+TROLL   32    12.25    1.64     3.49   100.0%    YES
+E3 one plane                 ring3 (3 AI, 750 km)                         PH3+SVAL         32    12.25    4.68     9.12    65.6%     no
+E3 one plane                 ring3 (3 AI, 750 km)                         PH3+SVAL+TROLL   32    12.25    4.12     8.18    68.8%     no
+E3 one plane                 trailing3 (3 AI beside EO, 500 km)           PH3+SVAL         32    12.25    2.37     4.46   100.0%    YES
+E3 one plane                 trailing3 (3 AI beside EO, 500 km)           PH3+SVAL+TROLL   32    12.25    0.38     0.46   100.0%    YES
+E6 one plane, even           hub (1 AI, 750 km)                           PH3+SVAL         61    11.97   14.53    29.67    29.5%     no
+E6 one plane, even           hub (1 AI, 750 km)                           PH3+SVAL+TROLL   61    11.97   14.11    28.72    29.5%     no
+E6 one plane, even           ring6 (v1, 750 km)                           PH3+SVAL         61    11.97    2.44     4.50   100.0%    YES
+E6 one plane, even           ring6 (v1, 750 km)                           PH3+SVAL+TROLL   61    11.97    1.54     3.49   100.0%    YES
+E6 one plane, even           ring3 (3 AI, 750 km)                         PH3+SVAL         61    11.97    4.55     9.13    67.2%     no
+E6 one plane, even           ring3 (3 AI, 750 km)                         PH3+SVAL+TROLL   61    11.97    3.86     8.18    70.5%     no
+E6 two planes 17:16+10:30    hub (1 AI, 750 km)                           PH3+SVAL         65     7.08   15.11    29.89    21.5%     no
+E6 two planes 17:16+10:30    hub (1 AI, 750 km)                           PH3+SVAL+TROLL   65     7.08   14.68    28.76    21.5%     no
+E6 two planes 17:16+10:30    ring6 (v1, 750 km)                           PH3+SVAL         65     7.08    2.26     4.50   100.0%    YES
+E6 two planes 17:16+10:30    ring6 (v1, 750 km)                           PH3+SVAL+TROLL   65     7.08    1.60     3.51   100.0%    YES
+E6 two planes 17:16+10:30    ring3 (3 AI, 750 km)                         PH3+SVAL         65     7.08    4.26    10.80    73.8%     no
+E6 two planes 17:16+10:30    ring3 (3 AI, 750 km)                         PH3+SVAL+TROLL   65     7.08    3.79     8.23    73.8%     no
+E6 two planes 17:16+10:30    split 2+1 (750 km, two planes)               PH3+SVAL         65     7.08    5.86    16.28    63.1%     no
+E6 two planes 17:16+10:30    split 2+1 (750 km, two planes)               PH3+SVAL+TROLL   65     7.08    4.97    13.79    66.2%     no
+E6 two planes 17:16+10:30    split 3+3 (6 AI, two planes)                 PH3+SVAL         65     7.08    2.51     5.99   100.0%    YES
+E6 two planes 17:16+10:30    split 3+3 (6 AI, two planes)                 PH3+SVAL+TROLL   65     7.08    1.84     5.70   100.0%    YES
+E6 three close pairs         hub (1 AI, 750 km)                           PH3+SVAL         62    12.18   16.13    29.67    21.0%     no
+E6 three close pairs         hub (1 AI, 750 km)                           PH3+SVAL+TROLL   62    12.18   15.69    28.72    21.0%     no
+E6 three close pairs         ring6 (v1, 750 km)                           PH3+SVAL         62    12.18    2.40     4.50   100.0%    YES
+E6 three close pairs         ring6 (v1, 750 km)                           PH3+SVAL+TROLL   62    12.18    1.53     3.49   100.0%    YES
+E6 three close pairs         ring3 (3 AI, 750 km)                         PH3+SVAL         62    12.18    4.62     9.12    67.7%     no
+E6 three close pairs         ring3 (3 AI, 750 km)                         PH3+SVAL+TROLL   62    12.18    4.18     8.18    72.6%     no
+E6 three close pairs         pair3 (1 AI between each EO pair, 500 km)    PH3+SVAL         62    12.18    2.41     4.46   100.0%    YES
+E6 three close pairs         pair3 (1 AI between each EO pair, 500 km)    PH3+SVAL+TROLL   62    12.18    0.35     0.46   100.0%    YES

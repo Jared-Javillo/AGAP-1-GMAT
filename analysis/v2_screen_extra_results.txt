@@ -1,0 +1,31 @@
+﻿
+Extra screening at 55 deg, 10 min allowance
+configuration                    stations                            obs long gap  mean h  worst h  w/in 6h  w/in 30m  meets
+E3 + trailing3 (3 AI)            PH3+SVAL                             32    12.25    2.37     4.46   100.0%     50.0%    YES
+E3 + trailing3 (3 AI)            PH3+SVAL+TROLL                       32    12.25    0.38     0.46   100.0%    100.0%    YES
+E3 + trailing3 (3 AI)            PH3+SVAL+INUVIK                      32    12.25    0.73     1.18   100.0%     50.0%    YES
+E3 + trailing3 (3 AI)            PH3+SVAL+DONGARA                     32    12.25    0.24     0.32   100.0%    100.0%    YES
+E3 + trailing3 (3 AI)            PH3+SVAL+TROLL+INUVIK                32    12.25    0.38     0.46   100.0%    100.0%    YES
+E3 + trailing3 (3 AI)            PH3+TROLL+INUVIK (no Svalbard)       32    12.25    2.06     5.13   100.0%     50.0%    YES
+E3 + trailing3 (3 AI)            PH3+TROLL                            32    12.25    3.58     7.51    75.0%     50.0%     no
+E6 pairs + pair3 (3 AI)          PH3+SVAL                             62    12.18    2.41     4.46   100.0%     48.4%    YES
+E6 pairs + pair3 (3 AI)          PH3+SVAL+TROLL                       62    12.18    0.35     0.46   100.0%    100.0%    YES
+E6 pairs + pair3 (3 AI)          PH3+SVAL+INUVIK                      62    12.18    0.72     1.17   100.0%     48.4%    YES
+E6 pairs + pair3 (3 AI)          PH3+SVAL+DONGARA                     62    12.18    0.23     0.32   100.0%    100.0%    YES
+E6 pairs + pair3 (3 AI)          PH3+SVAL+TROLL+INUVIK                62    12.18    0.35     0.46   100.0%    100.0%    YES
+E6 pairs + pair3 (3 AI)          PH3+TROLL+INUVIK (no Svalbard)       62    12.18    2.01     5.12   100.0%     51.6%    YES
+E6 pairs + pair3 (3 AI)          PH3+TROLL                            62    12.18    3.63     7.50    64.5%     51.6%     no
+E6 even + 6 trailing AI          PH3+SVAL                             61    11.97    2.48     4.46   100.0%     47.5%    YES
+E6 even + 6 trailing AI          PH3+SVAL+TROLL                       61    11.97    0.38     0.46   100.0%    100.0%    YES
+E6 even + 6 trailing AI          PH3+SVAL+INUVIK                      61    11.97    0.75     1.18   100.0%     47.5%    YES
+E6 even + 6 trailing AI          PH3+SVAL+DONGARA                     61    11.97    0.24     0.32   100.0%    100.0%    YES
+E6 even + 6 trailing AI          PH3+SVAL+TROLL+INUVIK                61    11.97    0.38     0.46   100.0%    100.0%    YES
+E6 even + 6 trailing AI          PH3+TROLL+INUVIK (no Svalbard)       61    11.97    1.99     5.13   100.0%     52.5%    YES
+E6 even + 6 trailing AI          PH3+TROLL                            61    11.97    3.52     7.51    70.5%     52.5%     no
+E6 two planes + 6 trailing AI    PH3+SVAL                             65     7.08    2.34     4.46   100.0%     50.8%    YES
+E6 two planes + 6 trailing AI    PH3+SVAL+TROLL                       65     7.08    0.38     0.46   100.0%    100.0%    YES
+E6 two planes + 6 trailing AI    PH3+SVAL+INUVIK                      65     7.08    0.72     1.18   100.0%     50.8%    YES
+E6 two planes + 6 trailing AI    PH3+SVAL+DONGARA                     65     7.08    0.24     0.32   100.0%    100.0%    YES
+E6 two planes + 6 trailing AI    PH3+SVAL+TROLL+INUVIK                65     7.08    0.38     0.46   100.0%    100.0%    YES
+E6 two planes + 6 trailing AI    PH3+TROLL+INUVIK (no Svalbard)       65     7.08    2.09     5.13   100.0%     49.2%    YES
+E6 two planes + 6 trailing AI    PH3+TROLL                            65     7.08    3.74     7.51    67.7%     49.2%     no

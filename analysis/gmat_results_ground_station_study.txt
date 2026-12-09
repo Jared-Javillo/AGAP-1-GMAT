@@ -1,0 +1,61 @@
+Ground station study: live baseline (3 AGAP-1 at 750 km, 6 EO in two planes, 61 deg access, 5000 km link, 10 min allowance), first 7 days,
+three ring phasings pooled (153 observations). Stations are added to the three PhilSA stations (QC, Iloilo, Davao). Coordinates approximate; service availability not checked.
+
+station set                           mean h  worst h  <=30m   <=1h   <=6h | per-phasing mean h (o0, o40, o80)
+PhilSA only                             7.38    12.05   7.2%   7.2%  31.4% | 7.38, 7.58, 7.17
++ Svalbard                              1.38     4.29  34.0%  45.1% 100.0% | 1.30, 1.45, 1.39
++ Svalbard + Troll (baseline)           0.77     3.35  52.3%  85.6% 100.0% | 0.53, 0.80, 0.97
++ Svalbard + Inuvik                     1.12     4.12  34.0%  48.4% 100.0% | 0.90, 1.19, 1.26
++ Svalbard + Tromso                     1.33     4.29  36.6%  49.7% 100.0% | 1.23, 1.38, 1.38
++ Svalbard + Kiruna                     1.30     4.29  38.6%  51.6% 100.0% | 1.23, 1.38, 1.29
++ Svalbard + Fairbanks                  1.11     4.11  34.0%  46.4% 100.0% | 0.89, 1.18, 1.25
++ Svalbard + Punta Arenas               1.00     4.29  41.2%  60.8% 100.0% | 0.78, 1.04, 1.19
++ Svalbard + Troll + Fairbanks          0.76     3.35  52.3%  86.3% 100.0% | 0.53, 0.80, 0.95
++ Svalbard + Troll + Inuvik             0.76     3.35  52.3%  86.3% 100.0% | 0.53, 0.80, 0.95
++ Troll + Fairbanks                     1.74     5.48  25.5%  58.2% 100.0% | 1.49, 1.81, 1.93
++ Troll + Tromso                        0.75     3.35  54.9%  85.6% 100.0% | 0.50, 0.78, 0.97
++ Troll + Kiruna                        0.74     3.35  56.2%  85.6% 100.0% | 0.50, 0.78, 0.93
++ Troll + Inuvik                        1.41     3.81  25.5%  58.8% 100.0% | 1.23, 1.45, 1.56
++ Tromso                                1.64     4.78  36.6%  49.7% 100.0% | 1.60, 1.72, 1.59
++ Kiruna                                1.61     4.79  37.9%  51.6% 100.0% | 1.60, 1.72, 1.51
++ Fairbanks                             2.24     5.48   7.2%  12.4% 100.0% | 1.98, 2.34, 2.40
++ Inuvik                                2.78     6.64   7.2%  15.0%  86.3% | 2.68, 2.82, 2.85
++ Troll                                 2.06     6.30  25.5%  53.6%  85.0% | 1.81, 2.13, 2.25
++ Punta Arenas                          3.79    11.99  14.4%  35.3%  82.3% | 3.17, 3.73, 4.48
+
+Contact time per site, hours a day per AGAP-1 satellite (first 7 days, mean of 3 satellites and 3 phasings), and the union with the PhilSA stations
+
+  QC          0.41 h/day
+  ILOILO      0.40 h/day
+  DAVAO       0.40 h/day
+  SVALBARD    1.70 h/day
+  TROLL       1.50 h/day
+  INUVIK      1.35 h/day
+  TROMSO      1.39 h/day
+  KIRUNA      1.33 h/day
+  FAIRBANKS   1.20 h/day
+  PUNTA       0.71 h/day
+  DONGARA     0.46 h/day
+
+Distinct contact time of each station set, h/day per satellite
+
+  PhilSA only                           0.53 h/day
+  + Svalbard                            2.23 h/day
+  + Svalbard + Troll (baseline)         3.73 h/day
+  + Svalbard + Inuvik                   3.48 h/day
+  + Svalbard + Tromso                   2.46 h/day
+  + Svalbard + Kiruna                   2.50 h/day
+  + Svalbard + Fairbanks                3.43 h/day
+  + Svalbard + Punta Arenas             2.95 h/day
+  + Svalbard + Troll + Fairbanks        4.93 h/day
+  + Svalbard + Troll + Inuvik           4.98 h/day
+  + Troll + Fairbanks                   3.22 h/day
+  + Troll + Tromso                      3.42 h/day
+  + Troll + Kiruna                      3.36 h/day
+  + Troll + Inuvik                      3.38 h/day
+  + Tromso                              1.92 h/day
+  + Kiruna                              1.86 h/day
+  + Fairbanks                           1.73 h/day
+  + Inuvik                              1.88 h/day
+  + Troll                               2.03 h/day
+  + Punta Arenas                        1.24 h/day

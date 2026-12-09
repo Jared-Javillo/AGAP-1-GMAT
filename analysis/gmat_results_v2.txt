@@ -1,0 +1,39 @@
+﻿GMAT R2026a, baseline v2 screening confirmed in GMAT: delivery time per configuration and station set (access angle 55 deg, 10 min allowance). Scorer: 06_Baseline_v2\v2_latency.pl
+A_3EO_trail3             QC,ILOILO,DAVAO                              obs  34  n= 34 mean 11.10 h med 11.67 h max 11.90 h | <=30m   0.0% <=1h   0.0% <=3h   0.0% <=6h   0.0%
+A_3EO_trail3             QC,ILOILO,DAVAO,SVALBARD                     obs  34  n= 34 mean  2.37 h med  4.42 h max  4.46 h | <=30m  50.0% <=1h  50.0% <=3h  50.0% <=6h 100.0%
+A_3EO_trail3             QC,ILOILO,DAVAO,SVALBARD,TROLL               obs  34  n= 34 mean  0.37 h med  0.43 h max  0.46 h | <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+A_3EO_trail3             QC,ILOILO,DAVAO,SVALBARD,DONGARA             obs  34  n= 34 mean  0.24 h med  0.29 h max  0.32 h | <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+A_3EO_trail3             QC,ILOILO,DAVAO,SVALBARD,TROLL,DONGARA       obs  34  n= 34 mean  0.24 h med  0.29 h max  0.32 h | <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+A_3EO_trail3             QC,ILOILO,DAVAO,TROLL,DONGARA                obs  34  n= 34 mean  1.31 h med  1.34 h max  5.96 h | <=30m  50.0% <=1h  50.0% <=3h  88.2% <=6h 100.0%
+B_6EO_pair3              QC,ILOILO,DAVAO                              obs  68  n= 68 mean 11.14 h med 11.63 h max 11.90 h | <=30m   0.0% <=1h   0.0% <=3h   0.0% <=6h   0.0%
+B_6EO_pair3              QC,ILOILO,DAVAO,SVALBARD                     obs  68  n= 68 mean  2.28 h med  0.32 h max  4.45 h | <=30m  51.5% <=1h  51.5% <=3h  51.5% <=6h 100.0%
+B_6EO_pair3              QC,ILOILO,DAVAO,SVALBARD,TROLL               obs  68  n= 68 mean  0.34 h med  0.32 h max  0.46 h | <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+B_6EO_pair3              QC,ILOILO,DAVAO,SVALBARD,DONGARA             obs  68  n= 68 mean  0.23 h med  0.24 h max  0.32 h | <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+B_6EO_pair3              QC,ILOILO,DAVAO,SVALBARD,TROLL,DONGARA       obs  68  n= 68 mean  0.23 h med  0.24 h max  0.32 h | <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+B_6EO_pair3              QC,ILOILO,DAVAO,TROLL,DONGARA                obs  68  n= 68 mean  1.38 h med  1.29 h max  5.96 h | <=30m  48.5% <=1h  48.5% <=3h  86.8% <=6h 100.0%
+C_6EO_hub                QC,ILOILO,DAVAO                              obs  68  n= 68 mean 19.63 h med 22.19 h max 35.80 h | <=30m   0.0% <=1h   0.0% <=3h   0.0% <=6h   0.0%
+C_6EO_hub                QC,ILOILO,DAVAO,SVALBARD                     obs  68  n= 68 mean 15.42 h med 18.44 h max 28.64 h | <=30m   2.9% <=1h   2.9% <=3h   7.4% <=6h  20.6%
+C_6EO_hub                QC,ILOILO,DAVAO,SVALBARD,TROLL               obs  68  n= 68 mean 15.02 h med 17.79 h max 28.64 h | <=30m   2.9% <=1h   2.9% <=3h   7.4% <=6h  23.5%
+C_6EO_hub                QC,ILOILO,DAVAO,SVALBARD,DONGARA             obs  68  n= 68 mean 15.42 h med 18.44 h max 28.64 h | <=30m   2.9% <=1h   2.9% <=3h   7.4% <=6h  20.6%
+C_6EO_hub                QC,ILOILO,DAVAO,SVALBARD,TROLL,DONGARA       obs  68  n= 68 mean 15.02 h med 17.79 h max 28.64 h | <=30m   2.9% <=1h   2.9% <=3h   7.4% <=6h  23.5%
+C_6EO_hub                QC,ILOILO,DAVAO,TROLL,DONGARA                obs  68  n= 68 mean 15.49 h med 17.83 h max 29.75 h | <=30m   0.0% <=1h   0.0% <=3h   5.9% <=6h  23.5%
+D_3EO_hub                QC,ILOILO,DAVAO                              obs  34  n= 34 mean 18.97 h med 22.15 h max 35.74 h | <=30m   0.0% <=1h   0.0% <=3h   0.0% <=6h   0.0%
+D_3EO_hub                QC,ILOILO,DAVAO,SVALBARD                     obs  34  n= 34 mean 15.36 h med 18.45 h max 28.61 h | <=30m   5.9% <=1h   5.9% <=3h   5.9% <=6h  20.6%
+D_3EO_hub                QC,ILOILO,DAVAO,SVALBARD,TROLL               obs  34  n= 34 mean 14.78 h med 17.79 h max 28.61 h | <=30m   5.9% <=1h   5.9% <=3h   5.9% <=6h  26.5%
+D_3EO_hub                QC,ILOILO,DAVAO,SVALBARD,DONGARA             obs  34  n= 34 mean 15.36 h med 18.45 h max 28.61 h | <=30m   5.9% <=1h   5.9% <=3h   5.9% <=6h  20.6%
+D_3EO_hub                QC,ILOILO,DAVAO,SVALBARD,TROLL,DONGARA       obs  34  n= 34 mean 14.78 h med 17.79 h max 28.61 h | <=30m   5.9% <=1h   5.9% <=3h   5.9% <=6h  26.5%
+D_3EO_hub                QC,ILOILO,DAVAO,TROLL,DONGARA                obs  34  n= 34 mean 15.00 h med 17.79 h max 29.69 h | <=30m   0.0% <=1h   0.0% <=3h   5.9% <=6h  26.5%
+G_6EO_2planes_trail6     QC,ILOILO,DAVAO                              obs  68  n= 68 mean 11.15 h med 11.67 h max 11.90 h | <=30m   0.0% <=1h   0.0% <=3h   0.0% <=6h   0.0%
+G_6EO_2planes_trail6     QC,ILOILO,DAVAO,SVALBARD                     obs  68  n= 68 mean  2.37 h med  4.42 h max  4.47 h | <=30m  50.0% <=1h  50.0% <=3h  50.0% <=6h 100.0%
+G_6EO_2planes_trail6     QC,ILOILO,DAVAO,SVALBARD,TROLL               obs  68  n= 68 mean  0.37 h med  0.42 h max  0.46 h | <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+G_6EO_2planes_trail6     QC,ILOILO,DAVAO,SVALBARD,DONGARA             obs  68  n= 68 mean  0.24 h med  0.29 h max  0.32 h | <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+G_6EO_2planes_trail6     QC,ILOILO,DAVAO,SVALBARD,TROLL,DONGARA       obs  68  n= 68 mean  0.24 h med  0.29 h max  0.32 h | <=30m 100.0% <=1h 100.0% <=3h 100.0% <=6h 100.0%
+G_6EO_2planes_trail6     QC,ILOILO,DAVAO,TROLL,DONGARA                obs  68  n= 68 mean  1.38 h med  1.34 h max  5.96 h | <=30m  50.0% <=1h  50.0% <=3h  86.8% <=6h 100.0%
+
+Ring of 6 AI (old v1 AI layout) with 3 EO at 55 deg (files GSX_, observations E55HUB_):
+PH3 only                      GS_QC,GS_ILOILO,GS_DAVAO                             n= 34 mean 10.72 h med 10.65 h max 12.07 h | <=30m   0.0% <=1h   0.0% <=3h   0.0% <=6h   0.0%
+PH3+SVAL (v1 stations)        GS_QC,GS_ILOILO,GS_DAVAO,GS_SVALBARD                 n= 34 mean  2.41 h med  2.90 h max  4.43 h | <=30m  17.6% <=1h  17.6% <=3h  76.5% <=6h 100.0%
+PH3+SVAL+TROLL                GS_QC,GS_ILOILO,GS_DAVAO,GS_SVALBARD,GS_TROLL        n= 34 mean  1.54 h med  1.81 h max  3.48 h | <=30m  47.1% <=1h  47.1% <=3h  79.4% <=6h 100.0%
+PH3+SVAL+DONGARA              GS_QC,GS_ILOILO,GS_DAVAO,GS_SVALBARD,GS_DONGARA      n= 34 mean  1.82 h med  1.32 h max  4.43 h | <=30m  35.3% <=1h  35.3% <=3h  79.4% <=6h 100.0%
+PH3+SVAL+TROLL+DONGARA        GS_QC,GS_ILOILO,GS_DAVAO,GS_SVALBARD,GS_TROLL,GS_DONGARA n= 34 mean  1.41 h med  1.29 h max  3.48 h | <=30m  47.1% <=1h  47.1% <=3h  79.4% <=6h 100.0%
+PH3+TROLL+DONGARA (no SVAL)   GS_QC,GS_ILOILO,GS_DAVAO,GS_TROLL,GS_DONGARA         n= 34 mean  2.06 h med  1.35 h max  6.06 h | <=30m  29.4% <=1h  29.4% <=3h  70.6% <=6h  85.3%

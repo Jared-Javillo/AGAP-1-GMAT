@@ -1,0 +1,312 @@
+%General Mission Analysis Tool(GMAT) Script
+%--------------------------------------------------------------------------
+% AGAP-1 HUB architecture (one 750 km hub + three PhilSA partners): VIEW-ONLY script for slow, smooth animation.
+% The hub, partners and points follow AGAP1_WPS_Hub_750km_Svalbard_10d.script; stations from the ring script (AGAP1 = the single 180 kg hub at 750 km, EO_1 to EO_3 = partners).
+%
+% HOW TO SLOW THE ANIMATION
+%  1. Data spacing: MaxStep = 1 below stores a point every second, so the slowest possible playback is about 60x
+%     (one stored point per frame at about 60 frames a second). With MaxStep = 5 the floor is 300x; with the 60 s
+%     points of the analysis scripts it is 3600x. The analysis scripts store one every 60 s
+%     over 10 days, and playback cannot advance slower than one stored point per frame, so the speed
+%     control stops responding there. That is why those scripts cannot be slowed down.
+%  2. PlaybackTimeScale (in the view block) is mission seconds per real second. 600 = 10 min per second.
+%     Lower it to go slower: 120 = 2 min per second, 60 = 1 min per second. The toolbar slider scales it.
+%  3. Run length: the Propagate at the bottom ends at 12000 s (about 3.3 orbits). Change that number to see
+%     more or less. 34300 s reaches the time when a partner passes over the WPS points.
+% This script produces no analysis. Use the *_10d.script files for numbers.
+%--------------------------------------------------------------------------
+
+%----------------------------------------
+
+% ---- AGAP-1 hub: 750 km SSO, HPC + Ka SDR + optical transceiver ----
+Create Spacecraft AGAP1;
+AGAP1.DateFormat        = UTCGregorian;
+AGAP1.Epoch             = '01 Jan 2028 00:00:00.000';
+AGAP1.CoordinateSystem  = EarthMJ2000Eq;
+AGAP1.DisplayStateType  = BrouwerMeanLong;
+AGAP1.BrouwerLongSMA               = 7128.14;
+AGAP1.BrouwerLongECC               = 0.001;
+AGAP1.BrouwerLongINC               = 98.393;
+AGAP1.BrouwerLongRAAN              = 0;
+AGAP1.BrouwerLongAOP               = 0;
+AGAP1.BrouwerLongMA                = 0;
+AGAP1.DryMass           = 180;
+AGAP1.Cd                = 2.2;
+AGAP1.Cr                = 1.8;
+AGAP1.DragArea          = 2.5;
+AGAP1.SRPArea           = 2.5;
+AGAP1.Id                = 'AGAP1-HUB';
+AGAP1.OrbitColor        = Yellow;
+
+%----------------------------------------
+%---------- Partner EO satellites (identical to Architecture 1)
+%----------------------------------------
+
+% ---- Partner EO-1: 400 km SSO, coplanar with the AGAP host orbit.
+% This one is the workhorse of the illustration. Sitting 350 km below
+% both the Arch 2 nodes and the Arch 1 hub, it is the fastest
+% of the three and laps the host often: every 21.2 h against the hub.
+% Its mean anomaly is tuned so the first conjunction lands 35 min into
+% the Architecture 1 view window, and so that in Architecture 2 it
+% enters the string at node A and sweeps the full 55 deg arc out past
+% node F inside that view window. ----
+Create Spacecraft EO_1;
+EO_1.DateFormat       = UTCGregorian;
+EO_1.Epoch            = '01 Jan 2028 00:00:00.000';
+EO_1.CoordinateSystem = EarthMJ2000Eq;
+EO_1.DisplayStateType = BrouwerMeanLong;
+EO_1.BrouwerLongSMA  = 6878.14;
+EO_1.BrouwerLongECC  = 0.001;
+EO_1.BrouwerLongINC  = 97.401;
+EO_1.BrouwerLongRAAN = 0;
+EO_1.BrouwerLongAOP  = 0;
+EO_1.BrouwerLongMA   = 0;
+EO_1.DryMass          = 80;
+EO_1.Cd               = 2.2;
+EO_1.Cr               = 1.8;
+EO_1.DragArea         = 1.0;
+EO_1.SRPArea          = 1.0;
+EO_1.Id               = 'EO-1';
+EO_1.OrbitColor       = Red;
+
+% ---- Partner EO-2: 500 km SSO, coplanar, phased to arrive late.
+% Its conjunction with the Arch 1 hub falls about 150 min into the view
+% window, well after EO_1 has come and gone, so the hub is seen serving
+% two different partners in sequence rather than one. Against the Arch 2
+% string it closes much more slowly and reaches node A only near the end
+% of that window, which is the second partner arriving. ----
+Create Spacecraft EO_2;
+EO_2.DateFormat       = UTCGregorian;
+EO_2.Epoch            = '01 Jan 2028 00:00:00.000';
+EO_2.CoordinateSystem = EarthMJ2000Eq;
+EO_2.DisplayStateType = BrouwerMeanLong;
+EO_2.BrouwerLongSMA  = 6878.14;
+EO_2.BrouwerLongECC  = 0.001;
+EO_2.BrouwerLongINC  = 97.401;
+EO_2.BrouwerLongRAAN = 0;
+EO_2.BrouwerLongAOP  = 0;
+EO_2.BrouwerLongMA   = 120;
+EO_2.DryMass          = 100;
+EO_2.Cd               = 2.2;
+EO_2.Cr               = 1.8;
+EO_2.DragArea         = 1.2;
+EO_2.SRPArea          = 1.2;
+EO_2.Id               = 'EO-2';
+EO_2.OrbitColor       = Green;
+
+% ---- Partner EO-3: 550 km SSO but 25 deg out of plane. This is the
+% counterexample and it is here on purpose. Two orbit planes with the
+% same inclination and different RAAN intersect along one line, so an
+% out-of-plane partner is reachable ONLY near that intersection and only
+% when both spacecraft happen to arrive there together. Everywhere else
+% the planes are tens of degrees apart and the link is impossible.
+% Access is therefore rare, brief and geometrically pinned, in contrast
+% to the long regular windows a coplanar partner gives. All these orbits
+% are sun-synchronous, so they precess together and the 25 deg offset
+% never washes out: this penalty is permanent, not something that
+% averages away. It is the argument for launching AGAP-1 into a plane
+% matched to the partners it intends to serve. ----
+Create Spacecraft EO_3;
+EO_3.DateFormat       = UTCGregorian;
+EO_3.Epoch            = '01 Jan 2028 00:00:00.000';
+EO_3.CoordinateSystem = EarthMJ2000Eq;
+EO_3.DisplayStateType = BrouwerMeanLong;
+EO_3.BrouwerLongSMA  = 6878.14;
+EO_3.BrouwerLongECC  = 0.001;
+EO_3.BrouwerLongINC  = 97.401;
+EO_3.BrouwerLongRAAN = 0;
+EO_3.BrouwerLongAOP  = 0;
+EO_3.BrouwerLongMA   = 240;
+EO_3.DryMass          = 100;
+EO_3.Cd               = 2.2;
+EO_3.Cr               = 1.8;
+EO_3.DragArea         = 1.2;
+EO_3.SRPArea          = 1.2;
+EO_3.Id               = 'EO-3';
+EO_3.OrbitColor       = Cyan;
+
+%----------------------------------------
+%---------- Ground segment (MCR slide 9)
+%----------------------------------------
+
+Create GroundStation GS_QC;
+GS_QC.CentralBody           = Earth;
+GS_QC.StateType             = Spherical;
+GS_QC.HorizonReference      = Ellipsoid;
+GS_QC.Location1             = 14.6500;
+GS_QC.Location2             = 121.0640;
+GS_QC.Location3             = 0.070;
+GS_QC.Id                    = 'QC';
+GS_QC.MinimumElevationAngle = 10;
+
+Create GroundStation GS_ILOILO;
+GS_ILOILO.CentralBody           = Earth;
+GS_ILOILO.StateType             = Spherical;
+GS_ILOILO.HorizonReference      = Ellipsoid;
+GS_ILOILO.Location1             = 10.7200;
+GS_ILOILO.Location2             = 122.5620;
+GS_ILOILO.Location3             = 0.010;
+GS_ILOILO.Id                    = 'ILOILO';
+GS_ILOILO.MinimumElevationAngle = 10;
+
+Create GroundStation GS_DAVAO;
+GS_DAVAO.CentralBody           = Earth;
+GS_DAVAO.StateType             = Spherical;
+GS_DAVAO.HorizonReference      = Ellipsoid;
+GS_DAVAO.Location1             = 7.0700;
+GS_DAVAO.Location2             = 125.6100;
+GS_DAVAO.Location3             = 0.030;
+GS_DAVAO.Id                    = 'DAVAO';
+GS_DAVAO.MinimumElevationAngle = 10;
+
+% Fix 2 test: high-latitude station. A polar SSO passes over it on nearly every orbit.
+Create GroundStation GS_SVALBARD;
+GS_SVALBARD.CentralBody           = Earth;
+GS_SVALBARD.StateType             = Spherical;
+GS_SVALBARD.HorizonReference      = Ellipsoid;
+GS_SVALBARD.Location1             = 78.2306;
+GS_SVALBARD.Location2             = 15.3894;
+GS_SVALBARD.Location3             = 0.500;
+GS_SVALBARD.Id                    = 'SVALBARD';
+GS_SVALBARD.MinimumElevationAngle = 10;
+
+%----------------------------------------
+%---------- ForceModel / Propagator
+%----------------------------------------
+
+%----------------------------------------
+%---------- ForceModel / Propagator (same physics as the analysis scripts, finer step)
+%----------------------------------------
+
+%---------- WPS monitoring points (45 deg elevation criterion), copied from the hub script
+Create GroundStation WPS_SCARBOROUGH;
+WPS_SCARBOROUGH.CentralBody           = Earth;
+WPS_SCARBOROUGH.StateType             = Spherical;
+WPS_SCARBOROUGH.HorizonReference      = Ellipsoid;
+WPS_SCARBOROUGH.Location1             = 15.18;
+WPS_SCARBOROUGH.Location2             = 117.76;
+WPS_SCARBOROUGH.Location3             = 0;
+WPS_SCARBOROUGH.Id                    = 'SCARBOROUGH';
+WPS_SCARBOROUGH.MinimumElevationAngle = 45;
+
+Create GroundStation WPS_PAGASA;
+WPS_PAGASA.CentralBody           = Earth;
+WPS_PAGASA.StateType             = Spherical;
+WPS_PAGASA.HorizonReference      = Ellipsoid;
+WPS_PAGASA.Location1             = 11.05;
+WPS_PAGASA.Location2             = 114.28;
+WPS_PAGASA.Location3             = 0;
+WPS_PAGASA.Id                    = 'PAGASA';
+WPS_PAGASA.MinimumElevationAngle = 45;
+
+Create GroundStation WPS_AYUNGIN;
+WPS_AYUNGIN.CentralBody           = Earth;
+WPS_AYUNGIN.StateType             = Spherical;
+WPS_AYUNGIN.HorizonReference      = Ellipsoid;
+WPS_AYUNGIN.Location1             = 9.73;
+WPS_AYUNGIN.Location2             = 115.87;
+WPS_AYUNGIN.Location3             = 0;
+WPS_AYUNGIN.Id                    = 'AYUNGIN';
+WPS_AYUNGIN.MinimumElevationAngle = 45;
+
+Create ForceModel VizProp_ForceModel;
+VizProp_ForceModel.CentralBody                      = Earth;
+VizProp_ForceModel.PrimaryBodies                    = {Earth};
+VizProp_ForceModel.GravityField.Earth.PotentialFile = 'JGM2.cof';
+VizProp_ForceModel.GravityField.Earth.Degree        = 21;
+VizProp_ForceModel.GravityField.Earth.Order         = 21;
+VizProp_ForceModel.GravityField.Earth.TideModel     = 'None';
+VizProp_ForceModel.PointMasses                      = {Luna, Sun};
+VizProp_ForceModel.Drag.AtmosphereModel             = JacchiaRoberts;
+VizProp_ForceModel.Drag.F107                        = 150;
+VizProp_ForceModel.Drag.F107A                       = 150;
+VizProp_ForceModel.Drag.MagneticIndex               = 3;
+VizProp_ForceModel.SRP                              = On;
+VizProp_ForceModel.RelativisticCorrection           = Off;
+VizProp_ForceModel.ErrorControl                     = RSSStep;
+
+Create Propagator VizProp;
+VizProp.FM              = VizProp_ForceModel;
+VizProp.Type            = RungeKutta89;
+VizProp.InitialStepSize = 5;
+VizProp.Accuracy        = 1e-11;
+VizProp.MinStep         = 0.001;
+VizProp.MaxStep         = 5;
+VizProp.MaxStepAttempts = 50;
+
+%----------------------------------------
+%---------- View (explicit OpenFramesInterface + OpenFramesView, copied from AGAP1_Arch2_Viz.script)
+%----------------------------------------
+
+% PRESET 3: MULTI-DAY Philippines view (3 days). Data spacing is 5 s (slowest playback about 300x; default 1200x = 3 days in about 3.6 minutes);
+% trajectories are off because 3 days of tracks would be an unreadable tangle, so watch the satellite markers sweep across the region.
+% To go slower, change MaxStep and InitialStepSize to 1 (floor 60x) and shorten the Propagate.
+% (Preset 2 description follows.) PRESET 2: Philippines view. The frame turns with the Earth (EarthFixed), so the stations and the three WPS points stand
+% still and the satellites sweep past. The DEFAULT VIEW IS ON THE WPS: the eye is 10500 km from the Earth's centre (about 4100 km up) straight above 12 N 116 E,
+% the middle of the three monitoring points, looking down, north up. The view spans about 2500 km, so the three points and the three
+% Philippine stations are in frame. To zoom out, make DefaultEye longer along the same direction (for example [ -6860 14066 3326 ]). Runs 3 days; the partner passes start at
+% about 9.5 h (34300 s) are included; at 120x that is about 5 minutes of viewing.
+Create OpenFramesInterface Hub_Viz;
+Hub_Viz.SolverIterations = Current;
+Hub_Viz.UpperLeft = [ 0.2428571428571429 0.03451882845188285 ];
+Hub_Viz.Size = [ 0.5081632653061224 0.5606694560669456 ];
+Hub_Viz.RelativeZOrder = 276;
+Hub_Viz.Maximized = false;
+Hub_Viz.Add = {AGAP1, EO_1, EO_2, EO_3, GS_QC, GS_ILOILO, GS_DAVAO, WPS_SCARBOROUGH, WPS_PAGASA, WPS_AYUNGIN, Earth};
+Hub_Viz.View = {Hub_Viz_View};
+Hub_Viz.CoordinateSystem = EarthFixed;
+Hub_Viz.DrawObject = [ true true true true true true true true true true true ];
+Hub_Viz.DrawTrajectory = [ false false false false false false false false false false false ];
+Hub_Viz.DrawAxes = [ false false false false false false false false false false false ];
+Hub_Viz.DrawXYPlane = [ false false false false false false false false false false false ];
+Hub_Viz.DrawLabel = [ true true true true true true true true true true false ];
+Hub_Viz.DrawUsePropLabel = [ false false false false false false false false false false false ];
+Hub_Viz.DrawCenterPoint = [ true true true true true true true true true true true ];
+Hub_Viz.DrawEndPoints = [ true true true true true true true true true true true ];
+Hub_Viz.DrawVelocity = [ false false false false false false false false false false false ];
+Hub_Viz.DrawGrid = [ false false false false false false false false false false false ];
+Hub_Viz.DrawLineWidth = [ 2 2 2 2 1 1 1 1 1 1 1 ];
+Hub_Viz.DrawMarkerSize = [ 10 10 10 10 7 7 7 7 7 7 7 ];
+Hub_Viz.DrawFontSize = [ 18 18 18 18 11 11 11 11 11 11 11 ];
+Hub_Viz.Axes = On;
+Hub_Viz.AxesLength = 12756.2726;
+Hub_Viz.AxesLabels = On;
+Hub_Viz.FrameLabel = Off;
+Hub_Viz.XYPlane = Off;
+Hub_Viz.EclipticPlane = Off;
+Hub_Viz.EnableStars = On;
+Hub_Viz.StarCatalog = 'inp_StarsHYGv3.txt';
+Hub_Viz.StarCount = 40000;
+Hub_Viz.MinStarMag = -2;
+Hub_Viz.MaxStarMag = 6;
+Hub_Viz.MinStarPixels = 1;
+Hub_Viz.MaxStarPixels = 10;
+Hub_Viz.MinStarDimRatio = 0.5;
+Hub_Viz.ShowPlot = true;
+Hub_Viz.ShowToolbar = true;
+Hub_Viz.SolverIterLastN = 1;
+Hub_Viz.ShowVR = false;
+Hub_Viz.PlaybackTimeScale = 1200;
+Hub_Viz.MultisampleAntiAliasing = On;
+Hub_Viz.MSAASamples = 2;
+Hub_Viz.DrawFontPosition = {'Top-Right', 'Top-Right', 'Top-Right', 'Top-Right', 'Top-Right', 'Top-Right', 'Top-Right', 'Top-Right', 'Top-Right', 'Top-Right', 'Top-Right'};
+
+Create OpenFramesView Hub_Viz_View;
+Hub_Viz_View.ViewFrame = CoordinateSystem;
+Hub_Viz_View.ViewTrajectory = Off;
+Hub_Viz_View.InertialFrame = Off;
+Hub_Viz_View.SetDefaultLocation = On;
+Hub_Viz_View.DefaultEye = [ -4502 9231 2183 ];
+Hub_Viz_View.DefaultCenter = [ 0 0 0 ];
+Hub_Viz_View.DefaultUp = [ 0 0 1 ];
+Hub_Viz_View.SetCurrentLocation = Off;
+Hub_Viz_View.FOVy = 35;
+
+%----------------------------------------
+%---------- Mission Sequence
+%----------------------------------------
+
+BeginMissionSequence;
+
+% 259200 s = 3 days (7 days = 604800). The first partner pass over the WPS points is at about 34300 s, then about twice a day.
+Propagate VizProp(AGAP1, EO_1, EO_2, EO_3) {AGAP1.ElapsedSecs = 259200};

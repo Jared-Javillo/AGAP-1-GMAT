@@ -1,0 +1,16 @@
+﻿GMAT R2026a: effect of extra ground stations on the ring baseline (10 min allowance, 44 observations). PhilSA = GS_QC,GS_ILOILO,GS_DAVAO. Station sites are approximate; availability and cost not checked. Run: AGAP1_VAR_GS_RING.script (prefix GSX_), scorer gs_latency.pl
+GS_QC,GS_ILOILO,GS_DAVAO                             n= 44 mean 10.70 h med 10.65 h max 12.07 h | <=30m   0.0% <=1h   0.0% <=3h   0.0% <=6h   0.0%
+GS_QC,GS_ILOILO,GS_DAVAO,GS_SVALBARD                 n= 44 mean  2.42 h med  2.90 h max  4.50 h | <=30m  20.5% <=1h  20.5% <=3h  77.3% <=6h 100.0%
+GS_QC,GS_ILOILO,GS_DAVAO,GS_DONGARA                  n= 44 mean  5.81 h med 10.50 h max 10.79 h | <=30m  15.9% <=1h  15.9% <=3h  50.0% <=6h  50.0%
+GS_QC,GS_ILOILO,GS_DAVAO,GS_ALICE                    n= 44 mean 10.36 h med 10.58 h max 10.71 h | <=30m   0.0% <=1h   0.0% <=3h   0.0% <=6h   0.0%
+GS_QC,GS_ILOILO,GS_DAVAO,GS_TROLL                    n= 44 mean  3.75 h med  3.50 h max  6.25 h | <=30m  27.3% <=1h  27.3% <=3h  36.4% <=6h  52.3%
+GS_QC,GS_ILOILO,GS_DAVAO,GS_OKINAWA                  n= 44 mean 10.36 h med 10.55 h max 12.01 h | <=30m   0.0% <=1h   0.0% <=3h   0.0% <=6h   0.0%
+GS_QC,GS_ILOILO,GS_DAVAO,GS_GUAM                     n= 44 mean  9.53 h med  9.16 h max 10.61 h | <=30m   0.0% <=1h   0.0% <=3h   0.0% <=6h   0.0%
+GS_QC,GS_ILOILO,GS_DAVAO,GS_INUVIK                   n= 44 mean  2.81 h med  3.55 h max  4.25 h | <=30m   0.0% <=1h   0.0% <=3h  45.5% <=6h 100.0%
+GS_QC,GS_ILOILO,GS_DAVAO,GS_SVALBARD,GS_DONGARA      n= 44 mean  1.90 h med  2.77 h max  4.50 h | <=30m  36.4% <=1h  36.4% <=3h  77.3% <=6h 100.0%
+GS_QC,GS_ILOILO,GS_DAVAO,GS_SVALBARD,GS_TROLL        n= 44 mean  1.53 h med  1.80 h max  3.48 h | <=30m  47.7% <=1h  47.7% <=3h  79.5% <=6h 100.0%
+GS_QC,GS_ILOILO,GS_DAVAO,GS_DONGARA,GS_TROLL         n= 44 mean  2.07 h med  1.36 h max  6.06 h | <=30m  27.3% <=1h  27.3% <=3h  70.5% <=6h  86.4%
+GS_QC,GS_ILOILO,GS_DAVAO,GS_SVALBARD,GS_DONGARA,GS_TROLL n= 44 mean  1.42 h med  1.28 h max  3.48 h | <=30m  47.7% <=1h  47.7% <=3h  79.5% <=6h 100.0%
+GS_QC,GS_ILOILO,GS_DAVAO,GS_SVALBARD,GS_INUVIK       n= 44 mean  1.84 h med  1.80 h max  4.25 h | <=30m  20.5% <=1h  20.5% <=3h  79.5% <=6h 100.0%
+GS_QC,GS_ILOILO,GS_DAVAO,GS_SVALBARD,GS_OKINAWA      n= 44 mean  2.42 h med  2.90 h max  4.50 h | <=30m  20.5% <=1h  20.5% <=3h  77.3% <=6h 100.0%
+GS_QC,GS_ILOILO,GS_DAVAO,GS_SVALBARD,GS_DONGARA,GS_TROLL,GS_OKINAWA,GS_GUAM,GS_ALICE,GS_INUVIK n= 44 mean  1.41 h med  1.28 h max  3.48 h | <=30m  47.7% <=1h  47.7% <=3h  79.5% <=6h 100.0%

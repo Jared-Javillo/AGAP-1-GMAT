@@ -1,0 +1,646 @@
+%General Mission Analysis Tool(GMAT) Script
+%--------------------------------------------------------------------------
+% AGAP-1 / TALINO  Mission Architecture 2: Distributed Constellation
+% (MCR slide 14)
+%
+% Six AGAP nodes, each with its own edge-AI compute payload, fly as a
+% co-orbital string in one 750 km sun-synchronous plane. There is no hub.
+% Each node ingests from whichever partner EO satellite it is near, runs
+% inference locally, and either downlinks on its own pass or hands the
+% product along the chain to a node that has a pass sooner.
+%
+% This script scores the SAME requirements, at the SAME altitude, over the
+% SAME 7 day window, and against the SAME partner EO satellites as
+% AGAP1_Arch1_HubHighLEO.script. That is deliberate: the trade between a
+% single hub and a distributed string is only meaningful if altitude is
+% held fixed, otherwise altitude and architecture are confounded and the
+% per-satellite comparison means nothing.
+%
+% REQUIREMENTS SCORED (MCR slides 4, 5, 9)
+%   R1  ISL > 100 Mbps at ranges up to 1500 km
+%           -> every link, node-to-node and node-to-EO, is counted as
+%              USABLE only at <= 1500 km with a clear Earth limb.
+%   R2  Latency < 15 min to actionable results on the ground.
+%   R3  700-800 km SSO (MCR slide 5). Both architectures implement 750 km.
+%
+% WHY 11 DEG PHASING
+% The chain spacing is set by the 1500 km link budget, not by Earth
+% blockage. Adjacent-node separation is the chord 2*r*sin(theta/2), and at
+% the 7128.14 km orbit radius of a 750 km circular orbit:
+%     60 deg spacing -> 7128 km chord, and the line of sight passes 205 km
+%                       below the surface. No link at all.
+%     30 deg spacing -> 3690 km chord. Clears the limb by 507 km but is
+%                       2.5x over the 1500 km budget. Still no link.
+%     12 deg spacing -> 1490 km chord. Inside budget by only 10 km, which
+%                       is 0.7 percent. Not defensible.
+%     11 deg spacing -> 1366 km chord. Inside budget by 134 km, 8.9
+%                       percent, and clears the limb by 717 km.
+% 11 deg is therefore the first spacing with real margin. Note that the
+% earlier 600 km version of this script used 12 deg: at that lower radius
+% the same 12 deg gave a 1459 km chord. Raising the string to 750 km
+% lengthens every chord, so the spacing had to come down with it.
+%
+% The six nodes span a 55 deg arc, not the full ring. Closing the ring end
+% to end at this spacing would need 33 nodes.
+%
+% WHAT TO EXPECT FROM EO ACCESS
+% All spacecraft are sun-synchronous so they precess together at about
+% 0.9856 deg/day and relative RAAN is nearly frozen. Access is then set by
+% the period difference. At 750 km the node period is 99.82 min, so the
+% string laps the 400 km EO_1 every 21.2 h and the 500 km EO_2 every
+% 30.2 h, identical to the Architecture 1 hub. Because the six nodes are
+% spread 11 deg apart in mean anomaly, a partner sweeping past the string
+% is handed from node to node rather than served by one. The run is 7
+% days, matching Architecture 1, which captures about 8 laps of EO_1 and
+% 5 of EO_2.
+%
+% THE PARTNER EO SATELLITES ARE IDEALISED, NOT REAL SPACECRAFT.
+% Earlier drafts used stand-ins for Diwata-2, MULA and a commercial
+% constellation member. Those orbits were realistic but they illustrated
+% the architecture badly: access was governed by lap periods of 1.3 to
+% 15.7 days, so nothing legible happened inside any window short enough
+% to watch. EO_1 through EO_3 below are chosen instead to make the
+% architecture visible, while staying physically ordinary sun-synchronous
+% orbits. Two are coplanar with the host and phased to produce
+% conjunctions on cue. The third is deliberately out of plane and never
+% closes. Substitute real TLE-derived elements before quoting any number
+% from this script as a result.
+%--------------------------------------------------------------------------
+
+%----------------------------------------
+%---------- AGAP nodes: co-orbital string, 11 deg mean-anomaly spacing, 750 km SSO
+%----------------------------------------
+
+Create Spacecraft AGAP1a;
+AGAP1a.DateFormat       = UTCGregorian;
+AGAP1a.Epoch            = '01 Jan 2028 00:00:00.000';
+AGAP1a.CoordinateSystem = EarthMJ2000Eq;
+AGAP1a.DisplayStateType = BrouwerMeanLong;
+AGAP1a.BrouwerLongSMA              = 7128.14;
+AGAP1a.BrouwerLongECC              = 0.001;
+AGAP1a.BrouwerLongINC              = 98.393;
+AGAP1a.BrouwerLongRAAN             = 0;
+AGAP1a.BrouwerLongAOP              = 0;
+AGAP1a.BrouwerLongMA               = 0;
+AGAP1a.DryMass          = 120;
+AGAP1a.Cd               = 2.2;
+AGAP1a.Cr               = 1.8;
+AGAP1a.DragArea         = 1.8;
+AGAP1a.SRPArea          = 1.8;
+AGAP1a.Id               = 'AGAP1-A';
+AGAP1a.OrbitColor       = Yellow;
+
+Create Spacecraft AGAP1b;
+AGAP1b.DateFormat       = UTCGregorian;
+AGAP1b.Epoch            = '01 Jan 2028 00:00:00.000';
+AGAP1b.CoordinateSystem = EarthMJ2000Eq;
+AGAP1b.DisplayStateType = BrouwerMeanLong;
+AGAP1b.BrouwerLongSMA              = 7128.14;
+AGAP1b.BrouwerLongECC              = 0.001;
+AGAP1b.BrouwerLongINC              = 98.393;
+AGAP1b.BrouwerLongRAAN             = 0;
+AGAP1b.BrouwerLongAOP              = 0;
+AGAP1b.BrouwerLongMA               = 11;
+AGAP1b.DryMass          = 120;
+AGAP1b.Cd               = 2.2;
+AGAP1b.Cr               = 1.8;
+AGAP1b.DragArea         = 1.8;
+AGAP1b.SRPArea          = 1.8;
+AGAP1b.Id               = 'AGAP1-B';
+AGAP1b.OrbitColor       = Red;
+
+Create Spacecraft AGAP1c;
+AGAP1c.DateFormat       = UTCGregorian;
+AGAP1c.Epoch            = '01 Jan 2028 00:00:00.000';
+AGAP1c.CoordinateSystem = EarthMJ2000Eq;
+AGAP1c.DisplayStateType = BrouwerMeanLong;
+AGAP1c.BrouwerLongSMA              = 7128.14;
+AGAP1c.BrouwerLongECC              = 0.001;
+AGAP1c.BrouwerLongINC              = 98.393;
+AGAP1c.BrouwerLongRAAN             = 0;
+AGAP1c.BrouwerLongAOP              = 0;
+AGAP1c.BrouwerLongMA               = 22;
+AGAP1c.DryMass          = 120;
+AGAP1c.Cd               = 2.2;
+AGAP1c.Cr               = 1.8;
+AGAP1c.DragArea         = 1.8;
+AGAP1c.SRPArea          = 1.8;
+AGAP1c.Id               = 'AGAP1-C';
+AGAP1c.OrbitColor       = Green;
+
+Create Spacecraft AGAP1d;
+AGAP1d.DateFormat       = UTCGregorian;
+AGAP1d.Epoch            = '01 Jan 2028 00:00:00.000';
+AGAP1d.CoordinateSystem = EarthMJ2000Eq;
+AGAP1d.DisplayStateType = BrouwerMeanLong;
+AGAP1d.BrouwerLongSMA              = 7128.14;
+AGAP1d.BrouwerLongECC              = 0.001;
+AGAP1d.BrouwerLongINC              = 98.393;
+AGAP1d.BrouwerLongRAAN             = 0;
+AGAP1d.BrouwerLongAOP              = 0;
+AGAP1d.BrouwerLongMA               = 33;
+AGAP1d.DryMass          = 120;
+AGAP1d.Cd               = 2.2;
+AGAP1d.Cr               = 1.8;
+AGAP1d.DragArea         = 1.8;
+AGAP1d.SRPArea          = 1.8;
+AGAP1d.Id               = 'AGAP1-D';
+AGAP1d.OrbitColor       = Cyan;
+
+Create Spacecraft AGAP1e;
+AGAP1e.DateFormat       = UTCGregorian;
+AGAP1e.Epoch            = '01 Jan 2028 00:00:00.000';
+AGAP1e.CoordinateSystem = EarthMJ2000Eq;
+AGAP1e.DisplayStateType = BrouwerMeanLong;
+AGAP1e.BrouwerLongSMA              = 7128.14;
+AGAP1e.BrouwerLongECC              = 0.001;
+AGAP1e.BrouwerLongINC              = 98.393;
+AGAP1e.BrouwerLongRAAN             = 0;
+AGAP1e.BrouwerLongAOP              = 0;
+AGAP1e.BrouwerLongMA               = 44;
+AGAP1e.DryMass          = 120;
+AGAP1e.Cd               = 2.2;
+AGAP1e.Cr               = 1.8;
+AGAP1e.DragArea         = 1.8;
+AGAP1e.SRPArea          = 1.8;
+AGAP1e.Id               = 'AGAP1-E';
+AGAP1e.OrbitColor       = Magenta;
+
+Create Spacecraft AGAP1f;
+AGAP1f.DateFormat       = UTCGregorian;
+AGAP1f.Epoch            = '01 Jan 2028 00:00:00.000';
+AGAP1f.CoordinateSystem = EarthMJ2000Eq;
+AGAP1f.DisplayStateType = BrouwerMeanLong;
+AGAP1f.BrouwerLongSMA              = 7128.14;
+AGAP1f.BrouwerLongECC              = 0.001;
+AGAP1f.BrouwerLongINC              = 98.393;
+AGAP1f.BrouwerLongRAAN             = 0;
+AGAP1f.BrouwerLongAOP              = 0;
+AGAP1f.BrouwerLongMA               = 55;
+AGAP1f.DryMass          = 120;
+AGAP1f.Cd               = 2.2;
+AGAP1f.Cr               = 1.8;
+AGAP1f.DragArea         = 1.8;
+AGAP1f.SRPArea          = 1.8;
+AGAP1f.Id               = 'AGAP1-F';
+AGAP1f.OrbitColor       = Orange;
+
+%----------------------------------------
+%---------- Partner EO satellites (identical to Architecture 1)
+%----------------------------------------
+
+% ---- Partner EO-1: 400 km SSO, coplanar with the AGAP host orbit.
+% This one is the workhorse of the illustration. Sitting 350 km below
+% both the Arch 2 nodes and the Arch 1 hub, it is the fastest
+% of the three and laps the host often: every 21.2 h against the hub.
+% Its mean anomaly is tuned so the first conjunction lands 35 min into
+% the Architecture 1 view window, and so that in Architecture 2 it
+% enters the string at node A and sweeps the full 55 deg arc out past
+% node F inside that view window. ----
+Create Spacecraft EO_1;
+EO_1.DateFormat       = UTCGregorian;
+EO_1.Epoch            = '01 Jan 2028 00:00:00.000';
+EO_1.CoordinateSystem = EarthMJ2000Eq;
+EO_1.DisplayStateType = BrouwerMeanLong;
+EO_1.BrouwerLongSMA  = 6878.14;
+EO_1.BrouwerLongECC  = 0.001;
+EO_1.BrouwerLongINC  = 97.401;
+EO_1.BrouwerLongRAAN = 0;
+EO_1.BrouwerLongAOP  = 0;
+EO_1.BrouwerLongMA   = 0;
+EO_1.DryMass          = 80;
+EO_1.Cd               = 2.2;
+EO_1.Cr               = 1.8;
+EO_1.DragArea         = 1.0;
+EO_1.SRPArea          = 1.0;
+EO_1.Id               = 'EO-1';
+EO_1.OrbitColor       = Red;
+
+% ---- Partner EO-2: 500 km SSO, coplanar, phased to arrive late.
+% Its conjunction with the Arch 1 hub falls about 150 min into the view
+% window, well after EO_1 has come and gone, so the hub is seen serving
+% two different partners in sequence rather than one. Against the Arch 2
+% string it closes much more slowly and reaches node A only near the end
+% of that window, which is the second partner arriving. ----
+Create Spacecraft EO_2;
+EO_2.DateFormat       = UTCGregorian;
+EO_2.Epoch            = '01 Jan 2028 00:00:00.000';
+EO_2.CoordinateSystem = EarthMJ2000Eq;
+EO_2.DisplayStateType = BrouwerMeanLong;
+EO_2.BrouwerLongSMA  = 6878.14;
+EO_2.BrouwerLongECC  = 0.001;
+EO_2.BrouwerLongINC  = 97.401;
+EO_2.BrouwerLongRAAN = 0;
+EO_2.BrouwerLongAOP  = 0;
+EO_2.BrouwerLongMA   = 120;
+EO_2.DryMass          = 100;
+EO_2.Cd               = 2.2;
+EO_2.Cr               = 1.8;
+EO_2.DragArea         = 1.2;
+EO_2.SRPArea          = 1.2;
+EO_2.Id               = 'EO-2';
+EO_2.OrbitColor       = Green;
+
+% ---- Partner EO-3: 550 km SSO but 25 deg out of plane. This is the
+% counterexample and it is here on purpose. Two orbit planes with the
+% same inclination and different RAAN intersect along one line, so an
+% out-of-plane partner is reachable ONLY near that intersection and only
+% when both spacecraft happen to arrive there together. Everywhere else
+% the planes are tens of degrees apart and the link is impossible.
+% Access is therefore rare, brief and geometrically pinned, in contrast
+% to the long regular windows a coplanar partner gives. All these orbits
+% are sun-synchronous, so they precess together and the 25 deg offset
+% never washes out: this penalty is permanent, not something that
+% averages away. It is the argument for launching AGAP-1 into a plane
+% matched to the partners it intends to serve. ----
+Create Spacecraft EO_3;
+EO_3.DateFormat       = UTCGregorian;
+EO_3.Epoch            = '01 Jan 2028 00:00:00.000';
+EO_3.CoordinateSystem = EarthMJ2000Eq;
+EO_3.DisplayStateType = BrouwerMeanLong;
+EO_3.BrouwerLongSMA  = 6878.14;
+EO_3.BrouwerLongECC  = 0.001;
+EO_3.BrouwerLongINC  = 97.401;
+EO_3.BrouwerLongRAAN = 0;
+EO_3.BrouwerLongAOP  = 0;
+EO_3.BrouwerLongMA   = 240;
+EO_3.DryMass          = 100;
+EO_3.Cd               = 2.2;
+EO_3.Cr               = 1.8;
+EO_3.DragArea         = 1.2;
+EO_3.SRPArea          = 1.2;
+EO_3.Id               = 'EO-3';
+EO_3.OrbitColor       = Cyan;
+
+%----------------------------------------
+%---------- Ground segment (MCR slide 9)
+%----------------------------------------
+
+Create GroundStation GS_QC;
+GS_QC.CentralBody           = Earth;
+GS_QC.StateType             = Spherical;
+GS_QC.HorizonReference      = Ellipsoid;
+GS_QC.Location1             = 14.6500;
+GS_QC.Location2             = 121.0640;
+GS_QC.Location3             = 0.070;
+GS_QC.Id                    = 'QC';
+GS_QC.MinimumElevationAngle = 10;
+
+Create GroundStation GS_ILOILO;
+GS_ILOILO.CentralBody           = Earth;
+GS_ILOILO.StateType             = Spherical;
+GS_ILOILO.HorizonReference      = Ellipsoid;
+GS_ILOILO.Location1             = 10.7200;
+GS_ILOILO.Location2             = 122.5620;
+GS_ILOILO.Location3             = 0.010;
+GS_ILOILO.Id                    = 'ILOILO';
+GS_ILOILO.MinimumElevationAngle = 10;
+
+Create GroundStation GS_DAVAO;
+GS_DAVAO.CentralBody           = Earth;
+GS_DAVAO.StateType             = Spherical;
+GS_DAVAO.HorizonReference      = Ellipsoid;
+GS_DAVAO.Location1             = 7.0700;
+GS_DAVAO.Location2             = 125.6100;
+GS_DAVAO.Location3             = 0.030;
+GS_DAVAO.Id                    = 'DAVAO';
+GS_DAVAO.MinimumElevationAngle = 10;
+
+% Fix 2 test: high-latitude station. A polar SSO passes over it on nearly every orbit.
+Create GroundStation GS_SVALBARD;
+GS_SVALBARD.CentralBody           = Earth;
+GS_SVALBARD.StateType             = Spherical;
+GS_SVALBARD.HorizonReference      = Ellipsoid;
+GS_SVALBARD.Location1             = 78.2306;
+GS_SVALBARD.Location2             = 15.3894;
+GS_SVALBARD.Location3             = 0.500;
+GS_SVALBARD.Id                    = 'SVALBARD';
+GS_SVALBARD.MinimumElevationAngle = 10;
+
+%----------------------------------------
+%---------- ForceModel / Propagator
+%----------------------------------------
+
+Create ForceModel LEOProp_ForceModel;
+LEOProp_ForceModel.CentralBody                      = Earth;
+LEOProp_ForceModel.PrimaryBodies                    = {Earth};
+LEOProp_ForceModel.GravityField.Earth.PotentialFile = 'JGM2.cof';
+LEOProp_ForceModel.GravityField.Earth.Degree        = 21;
+LEOProp_ForceModel.GravityField.Earth.Order         = 21;
+LEOProp_ForceModel.GravityField.Earth.TideModel     = 'None';
+LEOProp_ForceModel.PointMasses                      = {Luna, Sun};
+LEOProp_ForceModel.Drag.AtmosphereModel             = JacchiaRoberts;
+LEOProp_ForceModel.Drag.F107                        = 150;
+LEOProp_ForceModel.Drag.F107A                       = 150;
+LEOProp_ForceModel.Drag.MagneticIndex               = 3;
+LEOProp_ForceModel.SRP                              = On;
+LEOProp_ForceModel.RelativisticCorrection           = Off;
+LEOProp_ForceModel.ErrorControl                     = RSSStep;
+
+Create Propagator LEOProp;
+LEOProp.FM              = LEOProp_ForceModel;
+LEOProp.Type            = RungeKutta89;
+LEOProp.InitialStepSize = 30;
+LEOProp.Accuracy        = 1e-11;
+LEOProp.MinStep         = 0.001;
+LEOProp.MaxStep         = 60;
+LEOProp.MaxStepAttempts = 50;
+
+%----------------------------------------
+%---------- Downlink windows
+%----------------------------------------
+
+Create ContactLocator Contact_A;
+Contact_A.Target            = AGAP1a;
+Contact_A.Observers         = {GS_QC, GS_ILOILO, GS_DAVAO, GS_SVALBARD};
+Contact_A.Filename          = 'WPSSTR_Contacts_A.txt';
+Contact_A.StepSize          = 30;
+Contact_A.UseEntireInterval = true;
+Contact_A.WriteReport       = true;
+Contact_A.RunMode           = Automatic;
+
+Create ContactLocator Contact_D;
+Contact_D.Target            = AGAP1d;
+Contact_D.Observers         = {GS_QC, GS_ILOILO, GS_DAVAO, GS_SVALBARD};
+Contact_D.Filename          = 'WPSSTR_Contacts_D.txt';
+Contact_D.StepSize          = 30;
+Contact_D.UseEntireInterval = true;
+Contact_D.WriteReport       = true;
+Contact_D.RunMode           = Automatic;
+
+Create ContactLocator Contact_F;
+Contact_F.Target            = AGAP1f;
+Contact_F.Observers         = {GS_QC, GS_ILOILO, GS_DAVAO, GS_SVALBARD};
+Contact_F.Filename          = 'WPSSTR_Contacts_F.txt';
+Contact_F.StepSize          = 30;
+Contact_F.UseEntireInterval = true;
+Contact_F.WriteReport       = true;
+Contact_F.RunMode           = Automatic;
+
+Create ContactLocator Contact_B;
+Contact_B.Target            = AGAP1b;
+Contact_B.Observers         = {GS_QC, GS_ILOILO, GS_DAVAO, GS_SVALBARD};
+Contact_B.Filename          = 'WPSSTR_Contacts_B.txt';
+Contact_B.StepSize          = 30;
+Contact_B.UseEntireInterval = true;
+Contact_B.WriteReport       = true;
+Contact_B.RunMode           = Automatic;
+
+Create ContactLocator Contact_C;
+Contact_C.Target            = AGAP1c;
+Contact_C.Observers         = {GS_QC, GS_ILOILO, GS_DAVAO, GS_SVALBARD};
+Contact_C.Filename          = 'WPSSTR_Contacts_C.txt';
+Contact_C.StepSize          = 30;
+Contact_C.UseEntireInterval = true;
+Contact_C.WriteReport       = true;
+Contact_C.RunMode           = Automatic;
+
+Create ContactLocator Contact_E;
+Contact_E.Target            = AGAP1e;
+Contact_E.Observers         = {GS_QC, GS_ILOILO, GS_DAVAO, GS_SVALBARD};
+Contact_E.Filename          = 'WPSSTR_Contacts_E.txt';
+Contact_E.StepSize          = 30;
+Contact_E.UseEntireInterval = true;
+Contact_E.WriteReport       = true;
+Contact_E.RunMode           = Automatic;
+
+% Bent-pipe baseline: what the partners get without AGAP-1 at all.
+Create ContactLocator Contact_EO1;
+Contact_EO1.Target            = EO_1;
+Contact_EO1.Observers         = {GS_QC, GS_ILOILO, GS_DAVAO, GS_SVALBARD};
+Contact_EO1.Filename          = 'WPSSTR_Contacts_EO1.txt';
+Contact_EO1.StepSize          = 30;
+Contact_EO1.UseEntireInterval = true;
+Contact_EO1.WriteReport       = true;
+Contact_EO1.RunMode           = Automatic;
+
+%----------------------------------------
+%---------- Variables and Arrays
+%----------------------------------------
+
+Create Variable simDays limbRadius maxIslRange i j k idx;
+Create Variable dx dy dz rng tPar rA rB dMin;
+Create Variable nNodesLinked nChainUp;
+Create Array nodeX[1,6] nodeY[1,6] nodeZ[1,6];
+Create Array partX[1,3] partY[1,3] partZ[1,3];
+Create Array chainRange[1,5] chainUsable[1,5];
+Create Array eoRange[1,18] eoUsable[1,18];
+Create Array nodeBest[1,6];
+
+%----------------------------------------
+%---------- Output
+%----------------------------------------
+
+% rptChain columns: elapsed days | node-to-node range A-B..E-F (km) |
+%                   usable flag per chain link | number of chain links up
+Create ReportFile rptChain;
+rptChain.Filename     = 'WPSSTR_ISL_Chain.txt';
+rptChain.WriteHeaders = true;
+rptChain.LeftJustify  = On;
+rptChain.ZeroFill     = Off;
+rptChain.ColumnWidth  = 25;
+rptChain.WriteReport  = true;
+
+% rptEO columns: elapsed days |
+%   eoRange, 18 values ordered node A..F x partner (EO_1, EO_2, EO_3) |
+%   eoUsable, same ordering |
+%   nodeBest, closest USABLE partner range per node, 0 if none |
+%   nNodesLinked, how many of the six nodes can ingest right now
+Create ReportFile rptEO;
+rptEO.Filename     = 'WPSSTR_EO_Access.txt';
+rptEO.WriteHeaders = true;
+rptEO.LeftJustify  = On;
+rptEO.ZeroFill     = Off;
+rptEO.ColumnWidth  = 25;
+rptEO.WriteReport  = true;
+
+Create ReportFile rptOrbit;
+rptOrbit.Filename     = 'WPSSTR_OrbitStates.txt';
+rptOrbit.Add          = {AGAP1a.UTCGregorian, AGAP1a.Earth.Altitude, AGAP1f.Earth.Altitude, ...
+                         AGAP1a.Earth.RMAG, AGAP1f.Earth.RMAG, ...
+                         EO_1.Earth.Altitude, EO_2.Earth.Altitude, EO_3.Earth.Altitude};
+rptOrbit.WriteHeaders = true;
+rptOrbit.ColumnWidth  = 22;
+
+Create OrbitView Arch2_3DView;
+Arch2_3DView.Add                = {AGAP1a, AGAP1b, AGAP1c, AGAP1d, AGAP1e, AGAP1f, ...
+                                   EO_1, EO_2, EO_3, Earth};
+Arch2_3DView.CoordinateSystem   = EarthMJ2000Eq;
+Arch2_3DView.ViewPointReference = Earth;
+Arch2_3DView.ViewPointVector    = [ 0 0 30000 ];
+Arch2_3DView.ViewDirection      = Earth;
+Arch2_3DView.ViewUpAxis         = X;
+Arch2_3DView.EclipticPlane      = Off;
+Arch2_3DView.XYPlane            = Off;
+% ANIMATION SPEED. This install loads the libOVtoOFI plugin, which
+% silently converts every OrbitView into an OpenFramesInterface object.
+% GMAT says so in the message window when you run. The consequence is that
+% the toolbar speed slider is scaled by PlaybackTimeScale, in mission
+% seconds per real second, and a view that never sets it inherits a much
+% lower default. That is why this window showed 28.125x at full slider
+% while EE298_Lab01, which sets 3600, showed 450x.
+% 3600 here matches the Lab 1 script so the slider behaves identically.
+% Lower it to animate slower: 600 for 10 min of mission per real second,
+% 60 for 1 min per real second.
+Arch2_3DView.PlaybackTimeScale    = 3600;
+Arch2_3DView.DataCollectFrequency = 1;
+Arch2_3DView.UpdatePlotFrequency  = 50;
+Arch2_3DView.NumPointsToRedraw    = 0;
+Arch2_3DView.ShowPlot             = true;
+
+%----------------------------------------
+%---------- Ground track
+%----------------------------------------
+% NOTE: see the Architecture 1 script. An active GroundTrackPlot empties
+% the ContactLocator ephemeris coverage in headless GmatConsole runs.
+% Uncomment when running in the GMAT GUI.
+% Create GroundTrackPlot Arch2_GroundTrack;
+% Arch2_GroundTrack.Add         = {AGAP1a, AGAP1f, EO_1, GS_QC, GS_ILOILO, GS_DAVAO};
+% Arch2_GroundTrack.CentralBody = Earth;
+
+%----------------------------------------
+%---------- Mission Sequence
+%----------------------------------------
+
+BeginMissionSequence;
+
+% 7 days matches the Architecture 1 run exactly, and captures about 8
+% laps against the 400 km partner and 5 against the 500 km partner.
+GMAT simDays = 10;
+
+GMAT limbRadius  = 6478.14;
+GMAT maxIslRange = 1500;
+
+While AGAP1a.ElapsedDays < simDays
+
+   Propagate LEOProp(AGAP1a, AGAP1b, AGAP1c, AGAP1d, AGAP1e, AGAP1f, ...
+                     EO_1, EO_2, EO_3) {AGAP1a.ElapsedSecs = 60};
+
+   GMAT nodeX(1,1) = AGAP1a.EarthMJ2000Eq.X;
+   GMAT nodeY(1,1) = AGAP1a.EarthMJ2000Eq.Y;
+   GMAT nodeZ(1,1) = AGAP1a.EarthMJ2000Eq.Z;
+   GMAT nodeX(1,2) = AGAP1b.EarthMJ2000Eq.X;
+   GMAT nodeY(1,2) = AGAP1b.EarthMJ2000Eq.Y;
+   GMAT nodeZ(1,2) = AGAP1b.EarthMJ2000Eq.Z;
+   GMAT nodeX(1,3) = AGAP1c.EarthMJ2000Eq.X;
+   GMAT nodeY(1,3) = AGAP1c.EarthMJ2000Eq.Y;
+   GMAT nodeZ(1,3) = AGAP1c.EarthMJ2000Eq.Z;
+   GMAT nodeX(1,4) = AGAP1d.EarthMJ2000Eq.X;
+   GMAT nodeY(1,4) = AGAP1d.EarthMJ2000Eq.Y;
+   GMAT nodeZ(1,4) = AGAP1d.EarthMJ2000Eq.Z;
+   GMAT nodeX(1,5) = AGAP1e.EarthMJ2000Eq.X;
+   GMAT nodeY(1,5) = AGAP1e.EarthMJ2000Eq.Y;
+   GMAT nodeZ(1,5) = AGAP1e.EarthMJ2000Eq.Z;
+   GMAT nodeX(1,6) = AGAP1f.EarthMJ2000Eq.X;
+   GMAT nodeY(1,6) = AGAP1f.EarthMJ2000Eq.Y;
+   GMAT nodeZ(1,6) = AGAP1f.EarthMJ2000Eq.Z;
+
+   GMAT partX(1,1) = EO_1.EarthMJ2000Eq.X;
+   GMAT partY(1,1) = EO_1.EarthMJ2000Eq.Y;
+   GMAT partZ(1,1) = EO_1.EarthMJ2000Eq.Z;
+   GMAT partX(1,2) = EO_2.EarthMJ2000Eq.X;
+   GMAT partY(1,2) = EO_2.EarthMJ2000Eq.Y;
+   GMAT partZ(1,2) = EO_2.EarthMJ2000Eq.Z;
+   GMAT partX(1,3) = EO_3.EarthMJ2000Eq.X;
+   GMAT partY(1,3) = EO_3.EarthMJ2000Eq.Y;
+   GMAT partZ(1,3) = EO_3.EarthMJ2000Eq.Z;
+
+   % ---- Node to node chain, A-B through E-F ----
+   GMAT nChainUp = 0;
+
+   For i = 1:1:5
+
+      % GMAT forbids arithmetic inside an array index, so the downstream
+      % neighbour index is held in its own variable.
+      GMAT j = i + 1;
+
+      GMAT dx  = nodeX(1,j) - nodeX(1,i);
+      GMAT dy  = nodeY(1,j) - nodeY(1,i);
+      GMAT dz  = nodeZ(1,j) - nodeZ(1,i);
+      GMAT rng = sqrt(dx^2 + dy^2 + dz^2);
+
+      GMAT rA = sqrt(nodeX(1,i)^2 + nodeY(1,i)^2 + nodeZ(1,i)^2);
+      GMAT rB = sqrt(nodeX(1,j)^2 + nodeY(1,j)^2 + nodeZ(1,j)^2);
+
+      GMAT tPar = -(nodeX(1,i)*dx + nodeY(1,i)*dy + nodeZ(1,i)*dz)/rng;
+
+      If tPar <= 0
+         GMAT dMin = rA;
+      Else
+         If tPar >= rng
+            GMAT dMin = rB;
+         Else
+            GMAT dMin = sqrt(abs(rA^2 - tPar^2));
+         EndIf
+      EndIf
+
+      GMAT chainRange(1,i)  = rng;
+      GMAT chainUsable(1,i) = 0;
+      If dMin > limbRadius
+         If rng <= maxIslRange
+            GMAT chainUsable(1,i) = 1;
+            GMAT nChainUp         = nChainUp + 1;
+         EndIf
+      EndIf
+
+   EndFor
+
+   % ---- Node to partner EO, all 6 x 3 combinations ----
+   GMAT nNodesLinked = 0;
+
+   For i = 1:1:6
+
+      GMAT nodeBest(1,i) = 0;
+      GMAT rA = sqrt(nodeX(1,i)^2 + nodeY(1,i)^2 + nodeZ(1,i)^2);
+
+      For k = 1:1:3
+
+         GMAT idx = (i-1)*3 + k;
+
+         GMAT dx  = partX(1,k) - nodeX(1,i);
+         GMAT dy  = partY(1,k) - nodeY(1,i);
+         GMAT dz  = partZ(1,k) - nodeZ(1,i);
+         GMAT rng = sqrt(dx^2 + dy^2 + dz^2);
+
+         GMAT rB = sqrt(partX(1,k)^2 + partY(1,k)^2 + partZ(1,k)^2);
+
+         GMAT tPar = -(nodeX(1,i)*dx + nodeY(1,i)*dy + nodeZ(1,i)*dz)/rng;
+
+         If tPar <= 0
+            GMAT dMin = rA;
+         Else
+            If tPar >= rng
+               GMAT dMin = rB;
+            Else
+               GMAT dMin = sqrt(abs(rA^2 - tPar^2));
+            EndIf
+         EndIf
+
+         GMAT eoRange(1,idx)  = rng;
+         GMAT eoUsable(1,idx) = 0;
+
+         If dMin > limbRadius
+            If rng <= maxIslRange
+               GMAT eoUsable(1,idx) = 1;
+               If nodeBest(1,i) == 0
+                  GMAT nodeBest(1,i) = rng;
+               Else
+                  If rng < nodeBest(1,i)
+                     GMAT nodeBest(1,i) = rng;
+                  EndIf
+               EndIf
+            EndIf
+         EndIf
+
+      EndFor
+
+      If nodeBest(1,i) > 0
+         GMAT nNodesLinked = nNodesLinked + 1;
+      EndIf
+
+   EndFor
+
+   Report rptChain AGAP1a.ElapsedDays chainRange chainUsable nChainUp;
+   Report rptEO    AGAP1a.ElapsedDays eoRange eoUsable nodeBest nNodesLinked;
+
+EndWhile

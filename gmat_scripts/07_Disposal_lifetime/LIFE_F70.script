@@ -1,0 +1,61 @@
+%General Mission Analysis Tool(GMAT) Script
+%--------------------------------------------------------------------------
+% AGAP-1 disposal orbit lifetime: 750 x 300 km SSO, F10.7 = 70, drag area 1.8 m2, mass 100 kg (disposal-basis study, 22 Oct 2026)
+% Same force model family as the baseline scripts (Jacchia-Roberts drag), lower gravity degree for speed.
+%--------------------------------------------------------------------------
+Create Spacecraft Sat;
+Sat.DateFormat       = UTCGregorian;
+Sat.Epoch            = '01 Jan 2028 00:00:00.000';
+Sat.CoordinateSystem = EarthMJ2000Eq;
+Sat.DisplayStateType = Keplerian;
+Sat.SMA              = 6903.14;
+Sat.ECC              = 0.03259;
+Sat.INC              = 98.393;
+Sat.RAAN             = 0;
+Sat.AOP              = 0;
+Sat.TA               = 180;
+Sat.DryMass          = 100;
+Sat.Cd               = 2.2;
+Sat.Cr               = 1.8;
+Sat.DragArea         = 1.8;
+Sat.SRPArea          = 1.8;
+
+Create ForceModel FM;
+FM.CentralBody                      = Earth;
+FM.PrimaryBodies                    = {Earth};
+FM.GravityField.Earth.PotentialFile = 'JGM2.cof';
+FM.GravityField.Earth.Degree        = 8;
+FM.GravityField.Earth.Order         = 8;
+FM.GravityField.Earth.TideModel     = 'None';
+FM.PointMasses                      = {Luna, Sun};
+FM.Drag.AtmosphereModel             = JacchiaRoberts;
+FM.Drag.F107                        = 70;
+FM.Drag.F107A                       = 70;
+FM.Drag.MagneticIndex               = 3;
+FM.SRP                              = On;
+FM.RelativisticCorrection           = Off;
+FM.ErrorControl                     = RSSStep;
+
+Create Propagator Prop;
+Prop.FM              = FM;
+Prop.Type            = RungeKutta89;
+Prop.InitialStepSize = 60;
+Prop.Accuracy        = 1e-10;
+Prop.MinStep         = 0.001;
+Prop.MaxStep         = 300;
+Prop.MaxStepAttempts = 50;
+
+Create ReportFile rpt;
+rpt.Filename     = 'LIFE_F70.txt';
+rpt.WriteHeaders = true;
+rpt.LeftJustify  = On;
+rpt.ZeroFill     = Off;
+rpt.ColumnWidth  = 20;
+rpt.WriteReport  = true;
+
+BeginMissionSequence;
+
+While Sat.ElapsedDays < 3650 & Sat.Earth.RadPer > 6500
+   Propagate Prop(Sat) {Sat.ElapsedSecs = 864000};
+   Report rpt Sat.ElapsedDays Sat.Earth.SMA Sat.Earth.ECC Sat.Earth.RadPer Sat.Earth.RadApo;
+EndWhile

@@ -1,0 +1,31 @@
+﻿GMAT R2026a: how many AGAP-1 (AI) satellites in the ring? 10 min allowance, same 44 observations. N=1,2,3 are subsets of the six-satellite run (A; A+D; A+C+E, validated: N=1 reproduces the team's hub run exactly); N=4 and N=5 are their own GMAT runs (90 and 72 deg apart); N=6 is the baseline. Scorer: 04_Robustness_checks\var_latency.pl <out> <ring prefix> WPSHUB_ 600 <satellite letters>
+WPSRING_ nodes A (partner observations from WPSHUB_): 44 observations in 7 days, allowance 600 s
+  PhilSA only       wait for encounter : n= 44 mean 14.65 h med 17.62 h max 27.56 h | <=15m   4.5% <=30m   4.5% <=1h   4.5% <=3h  11.4% <=6h  25.0%
+  PhilSA only       product on ground  : n= 44 mean 19.70 h med 22.19 h max 35.74 h | <=15m   0.0% <=30m   0.0% <=1h   0.0% <=3h   0.0% <=6h   0.0%
+  +Svalbard         wait for encounter : n= 44 mean 14.65 h med 17.62 h max 27.56 h | <=15m   4.5% <=30m   4.5% <=1h   4.5% <=3h  11.4% <=6h  25.0%
+  +Svalbard         product on ground  : n= 44 mean 15.73 h med 18.45 h max 28.61 h | <=15m   0.0% <=30m   4.5% <=1h   4.5% <=3h   4.5% <=6h  20.5%
+WPSRING_ nodes AD (partner observations from WPSHUB_): 44 observations in 7 days, allowance 600 s
+  PhilSA only       wait for encounter : n= 44 mean  6.38 h med  5.70 h max 12.36 h | <=15m   6.8% <=30m   6.8% <=1h   6.8% <=3h  22.7% <=6h  59.1%
+  PhilSA only       product on ground  : n= 44 mean 11.21 h med 10.62 h max 22.52 h | <=15m   0.0% <=30m   0.0% <=1h   0.0% <=3h   0.0% <=6h   0.0%
+  +Svalbard         wait for encounter : n= 44 mean  6.38 h med  5.70 h max 12.36 h | <=15m   6.8% <=30m   6.8% <=1h   6.8% <=3h  22.7% <=6h  59.1%
+  +Svalbard         product on ground  : n= 44 mean  7.16 h med  6.50 h max 13.79 h | <=15m   0.0% <=30m   6.8% <=1h   6.8% <=3h  13.6% <=6h  47.7%
+WPSRING_ nodes ACE (partner observations from WPSHUB_): 44 observations in 7 days, allowance 600 s
+  PhilSA only       wait for encounter : n= 44 mean  3.34 h med  3.54 h max  7.55 h | <=15m  27.3% <=30m  27.3% <=1h  34.1% <=3h  50.0% <=6h  75.0%
+  PhilSA only       product on ground  : n= 44 mean 10.68 h med 10.58 h max 11.96 h | <=15m   0.0% <=30m   0.0% <=1h   0.0% <=3h   0.0% <=6h   0.0%
+  +Svalbard         wait for encounter : n= 44 mean  3.34 h med  3.54 h max  7.55 h | <=15m  27.3% <=30m  27.3% <=1h  34.1% <=3h  50.0% <=6h  75.0%
+  +Svalbard         product on ground  : n= 44 mean  4.50 h med  4.40 h max  9.12 h | <=15m   6.8% <=30m  13.6% <=1h  13.6% <=3h  36.4% <=6h  70.5%
+N4_ nodes ABCD (partner observations from WPSHUB_): 44 observations in 7 days, allowance 600 s
+  PhilSA only       wait for encounter : n= 44 mean  2.68 h med  2.71 h max  4.90 h | <=15m  22.7% <=30m  22.7% <=1h  22.7% <=3h  54.5% <=6h 100.0%
+  PhilSA only       product on ground  : n= 44 mean 10.75 h med 10.63 h max 12.00 h | <=15m   0.0% <=30m   0.0% <=1h   0.0% <=3h   0.0% <=6h   0.0%
+  +Svalbard         wait for encounter : n= 44 mean  2.68 h med  2.71 h max  4.90 h | <=15m  22.7% <=30m  22.7% <=1h  22.7% <=3h  54.5% <=6h 100.0%
+  +Svalbard         product on ground  : n= 44 mean  3.49 h med  4.38 h max  6.53 h | <=15m   2.3% <=30m  22.7% <=1h  22.7% <=3h  36.4% <=6h  97.7%
+N5_ nodes ABCDE (partner observations from WPSHUB_): 44 observations in 7 days, allowance 600 s
+  PhilSA only       wait for encounter : n= 44 mean  1.05 h med  0.67 h max  3.54 h | <=15m  45.5% <=30m  45.5% <=1h  59.1% <=3h  95.5% <=6h 100.0%
+  PhilSA only       product on ground  : n= 44 mean 10.77 h med 10.69 h max 12.16 h | <=15m   0.0% <=30m   0.0% <=1h   0.0% <=3h   0.0% <=6h   0.0%
+  +Svalbard         wait for encounter : n= 44 mean  1.05 h med  0.67 h max  3.54 h | <=15m  45.5% <=30m  45.5% <=1h  59.1% <=3h  95.5% <=6h 100.0%
+  +Svalbard         product on ground  : n= 44 mean  2.46 h med  2.89 h max  4.95 h | <=15m   4.5% <=30m  20.5% <=1h  20.5% <=3h  68.2% <=6h 100.0%
+WPSRING_ nodes ABCDEF (partner observations from WPSHUB_): 44 observations in 7 days, allowance 600 s
+  PhilSA only       wait for encounter : n= 44 mean  0.92 h med  0.65 h max  2.67 h | <=15m  47.7% <=30m  47.7% <=1h  59.1% <=3h 100.0% <=6h 100.0%
+  PhilSA only       product on ground  : n= 44 mean 10.70 h med 10.65 h max 12.07 h | <=15m   0.0% <=30m   0.0% <=1h   0.0% <=3h   0.0% <=6h   0.0%
+  +Svalbard         wait for encounter : n= 44 mean  0.92 h med  0.65 h max  2.67 h | <=15m  47.7% <=30m  47.7% <=1h  59.1% <=3h 100.0% <=6h 100.0%
+  +Svalbard         product on ground  : n= 44 mean  2.42 h med  2.90 h max  4.50 h | <=15m  11.4% <=30m  20.5% <=1h  20.5% <=3h  77.3% <=6h 100.0%

@@ -1,0 +1,3 @@
+﻿A_3EO_trail3             observations  34 ( 4.9/day) | visits  18 (2.6/day) | longest gap 12.24 h | mean gap  9.18 h
+B_6EO_pair3              observations  68 ( 9.7/day) | visits  19 (2.7/day) | longest gap 12.18 h | mean gap  8.62 h
+G_6EO_2planes_trail6     observations  68 ( 9.7/day) | visits  37 (5.3/day) | longest gap  7.07 h | mean gap  4.51 h

@@ -1,0 +1,6 @@
+PhilSA ground stations only (QC, Iloilo, Davao), live baseline (3 AGAP-1 at 750 km, 6 EO in two planes, 61 deg access, 5000 km link, 10 min allowance, first 7 days, 51 observations per phasing), scored with 06_Baseline_v2\v2_latency.pl on the stored S1E61 runs, 23-24 Oct 2026.
+S1E61_o0   mean 7.38 h  median 6.29 h  max 11.94 h  <=30m 7.8%  <=1h 7.8%  <=3h 7.8%  <=6h 29.4%
+S1E61_o40  mean 7.58 h  median 6.42 h  max 10.80 h  <=30m 3.9%  <=1h 3.9%  <=3h 3.9%  <=6h 35.3%
+S1E61_o80  mean 7.17 h  median 6.33 h  max 12.05 h  <=30m 9.8%  <=1h 9.8%  <=3h 9.8%  <=6h 29.4%
+Validation: the same scorer with all five stations gives S1E61_o0 mean 0.53 h max 3.23 h (matches gmat_results_ltan.txt); PhilSA plus Svalbard gives 1.30, 1.45 and 1.39 h (MAS: 1.30 to 1.45 h).
+Note: the earlier 0% within 6 h with mean 10.7 h was the six-satellite ring study with a 1500 km link (gmat_results_elevation.txt), not this baseline.

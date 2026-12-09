@@ -1,0 +1,339 @@
+%General Mission Analysis Tool(GMAT) Script
+%--------------------------------------------------------------------------
+% AGAP-1 / TALINO  Architecture 2, Distributed Constellation: VIEW-ONLY companion script
+%
+% This file exists purely to look at the geometry and to grab screenshots.
+% It runs in seconds. It produces NO analysis: no ContactLocator, no ISL
+% access report, no orbit state report. Use AGAP1_Arch2_DistributedConstellation.script
+% for anything you intend to quote.
+%
+% The spacecraft blocks below are copied verbatim from that script, so the
+% orbits, the epoch and the Brouwer mean elements are identical. If you
+% change an orbit there, change it here too or the picture stops matching
+% the numbers.
+%
+% WHY THIS IS A SEPARATE FILE
+% Animation smoothness is set by how closely spaced the stored data points
+% are, not by the toolbar speed box. The playback cannot advance slower
+% than one stored point per frame, so a coarse run hits that floor and the
+% speed control stops responding no matter what number you type. The
+% analysis script stores a point every 60 s across 7 days, which is
+% exactly that situation. This one stores a point every 5 s across two
+% orbits, which is roughly 12x finer and animates smoothly.
+%
+% The fine spacing comes from MaxStep = 5 on the propagator plus
+% DataCollectFrequency = 1 on the view. Both are needed.
+%--------------------------------------------------------------------------
+
+%----------------------------------------
+%---------- Spacecraft
+%----------------------------------------
+
+Create Spacecraft AGAP1a;
+AGAP1a.DateFormat       = UTCGregorian;
+AGAP1a.Epoch            = '01 Jan 2028 00:00:00.000';
+AGAP1a.CoordinateSystem = EarthMJ2000Eq;
+AGAP1a.DisplayStateType = BrouwerMeanLong;
+AGAP1a.BrouwerLongSMA              = 7128.14;
+AGAP1a.BrouwerLongECC              = 0.001;
+AGAP1a.BrouwerLongINC              = 98.393;
+AGAP1a.BrouwerLongRAAN             = 0;
+AGAP1a.BrouwerLongAOP              = 0;
+AGAP1a.BrouwerLongMA               = 0;
+AGAP1a.DryMass          = 120;
+AGAP1a.Cd               = 2.2;
+AGAP1a.Cr               = 1.8;
+AGAP1a.DragArea         = 1.8;
+AGAP1a.SRPArea          = 1.8;
+AGAP1a.Id               = 'AGAP1-A';
+AGAP1a.OrbitColor       = Yellow;
+
+Create Spacecraft AGAP1b;
+AGAP1b.DateFormat       = UTCGregorian;
+AGAP1b.Epoch            = '01 Jan 2028 00:00:00.000';
+AGAP1b.CoordinateSystem = EarthMJ2000Eq;
+AGAP1b.DisplayStateType = BrouwerMeanLong;
+AGAP1b.BrouwerLongSMA              = 7128.14;
+AGAP1b.BrouwerLongECC              = 0.001;
+AGAP1b.BrouwerLongINC              = 98.393;
+AGAP1b.BrouwerLongRAAN             = 0;
+AGAP1b.BrouwerLongAOP              = 0;
+AGAP1b.BrouwerLongMA               = 11;
+AGAP1b.DryMass          = 120;
+AGAP1b.Cd               = 2.2;
+AGAP1b.Cr               = 1.8;
+AGAP1b.DragArea         = 1.8;
+AGAP1b.SRPArea          = 1.8;
+AGAP1b.Id               = 'AGAP1-B';
+AGAP1b.OrbitColor       = Red;
+
+Create Spacecraft AGAP1c;
+AGAP1c.DateFormat       = UTCGregorian;
+AGAP1c.Epoch            = '01 Jan 2028 00:00:00.000';
+AGAP1c.CoordinateSystem = EarthMJ2000Eq;
+AGAP1c.DisplayStateType = BrouwerMeanLong;
+AGAP1c.BrouwerLongSMA              = 7128.14;
+AGAP1c.BrouwerLongECC              = 0.001;
+AGAP1c.BrouwerLongINC              = 98.393;
+AGAP1c.BrouwerLongRAAN             = 0;
+AGAP1c.BrouwerLongAOP              = 0;
+AGAP1c.BrouwerLongMA               = 22;
+AGAP1c.DryMass          = 120;
+AGAP1c.Cd               = 2.2;
+AGAP1c.Cr               = 1.8;
+AGAP1c.DragArea         = 1.8;
+AGAP1c.SRPArea          = 1.8;
+AGAP1c.Id               = 'AGAP1-C';
+AGAP1c.OrbitColor       = Green;
+
+Create Spacecraft AGAP1d;
+AGAP1d.DateFormat       = UTCGregorian;
+AGAP1d.Epoch            = '01 Jan 2028 00:00:00.000';
+AGAP1d.CoordinateSystem = EarthMJ2000Eq;
+AGAP1d.DisplayStateType = BrouwerMeanLong;
+AGAP1d.BrouwerLongSMA              = 7128.14;
+AGAP1d.BrouwerLongECC              = 0.001;
+AGAP1d.BrouwerLongINC              = 98.393;
+AGAP1d.BrouwerLongRAAN             = 0;
+AGAP1d.BrouwerLongAOP              = 0;
+AGAP1d.BrouwerLongMA               = 33;
+AGAP1d.DryMass          = 120;
+AGAP1d.Cd               = 2.2;
+AGAP1d.Cr               = 1.8;
+AGAP1d.DragArea         = 1.8;
+AGAP1d.SRPArea          = 1.8;
+AGAP1d.Id               = 'AGAP1-D';
+AGAP1d.OrbitColor       = Cyan;
+
+Create Spacecraft AGAP1e;
+AGAP1e.DateFormat       = UTCGregorian;
+AGAP1e.Epoch            = '01 Jan 2028 00:00:00.000';
+AGAP1e.CoordinateSystem = EarthMJ2000Eq;
+AGAP1e.DisplayStateType = BrouwerMeanLong;
+AGAP1e.BrouwerLongSMA              = 7128.14;
+AGAP1e.BrouwerLongECC              = 0.001;
+AGAP1e.BrouwerLongINC              = 98.393;
+AGAP1e.BrouwerLongRAAN             = 0;
+AGAP1e.BrouwerLongAOP              = 0;
+AGAP1e.BrouwerLongMA               = 44;
+AGAP1e.DryMass          = 120;
+AGAP1e.Cd               = 2.2;
+AGAP1e.Cr               = 1.8;
+AGAP1e.DragArea         = 1.8;
+AGAP1e.SRPArea          = 1.8;
+AGAP1e.Id               = 'AGAP1-E';
+AGAP1e.OrbitColor       = Magenta;
+
+Create Spacecraft AGAP1f;
+AGAP1f.DateFormat       = UTCGregorian;
+AGAP1f.Epoch            = '01 Jan 2028 00:00:00.000';
+AGAP1f.CoordinateSystem = EarthMJ2000Eq;
+AGAP1f.DisplayStateType = BrouwerMeanLong;
+AGAP1f.BrouwerLongSMA              = 7128.14;
+AGAP1f.BrouwerLongECC              = 0.001;
+AGAP1f.BrouwerLongINC              = 98.393;
+AGAP1f.BrouwerLongRAAN             = 0;
+AGAP1f.BrouwerLongAOP              = 0;
+AGAP1f.BrouwerLongMA               = 55;
+AGAP1f.DryMass          = 120;
+AGAP1f.Cd               = 2.2;
+AGAP1f.Cr               = 1.8;
+AGAP1f.DragArea         = 1.8;
+AGAP1f.SRPArea          = 1.8;
+AGAP1f.Id               = 'AGAP1-F';
+AGAP1f.OrbitColor       = Orange;
+
+% ---- Partner EO-1: 400 km SSO, coplanar with the AGAP host orbit.
+% This one is the workhorse of the illustration. Sitting 350 km below
+% both the Arch 2 nodes and the Arch 1 hub, it is the fastest
+% of the three and laps the host often: every 21.2 h against the hub.
+% Its mean anomaly is tuned so the first conjunction lands 35 min into
+% the Architecture 1 view window, and so that in Architecture 2 it
+% enters the string at node A and sweeps the full 55 deg arc out past
+% node F inside that view window. ----
+Create Spacecraft EO_1;
+EO_1.DateFormat       = UTCGregorian;
+EO_1.Epoch            = '01 Jan 2028 00:00:00.000';
+EO_1.CoordinateSystem = EarthMJ2000Eq;
+EO_1.DisplayStateType = BrouwerMeanLong;
+EO_1.BrouwerLongSMA  = 6778.14;
+EO_1.BrouwerLongECC  = 0.001;
+EO_1.BrouwerLongINC  = 97.03;
+EO_1.BrouwerLongRAAN = 0;
+EO_1.BrouwerLongAOP  = 0;
+EO_1.BrouwerLongMA   = 350.1;
+EO_1.DryMass          = 80;
+EO_1.Cd               = 2.2;
+EO_1.Cr               = 1.8;
+EO_1.DragArea         = 1.0;
+EO_1.SRPArea          = 1.0;
+EO_1.Id               = 'EO-1';
+EO_1.OrbitColor       = Red;
+
+% ---- Partner EO-2: 500 km SSO, coplanar, phased to arrive late.
+% Its conjunction with the Arch 1 hub falls about 150 min into the view
+% window, well after EO_1 has come and gone, so the hub is seen serving
+% two different partners in sequence rather than one. Against the Arch 2
+% string it closes much more slowly and reaches node A only near the end
+% of that window, which is the second partner arriving. ----
+Create Spacecraft EO_2;
+EO_2.DateFormat       = UTCGregorian;
+EO_2.Epoch            = '01 Jan 2028 00:00:00.000';
+EO_2.CoordinateSystem = EarthMJ2000Eq;
+EO_2.DisplayStateType = BrouwerMeanLong;
+EO_2.BrouwerLongSMA  = 6878.14;
+EO_2.BrouwerLongECC  = 0.001;
+EO_2.BrouwerLongINC  = 97.401;
+EO_2.BrouwerLongRAAN = 0;
+EO_2.BrouwerLongAOP  = 0;
+EO_2.BrouwerLongMA   = 330.22;
+EO_2.DryMass          = 100;
+EO_2.Cd               = 2.2;
+EO_2.Cr               = 1.8;
+EO_2.DragArea         = 1.2;
+EO_2.SRPArea          = 1.2;
+EO_2.Id               = 'EO-2';
+EO_2.OrbitColor       = Green;
+
+% ---- Partner EO-3: 550 km SSO but 25 deg out of plane. This is the
+% counterexample and it is here on purpose. Two orbit planes with the
+% same inclination and different RAAN intersect along one line, so an
+% out-of-plane partner is reachable ONLY near that intersection and only
+% when both spacecraft happen to arrive there together. Everywhere else
+% the planes are tens of degrees apart and the link is impossible.
+% Access is therefore rare, brief and geometrically pinned, in contrast
+% to the long regular windows a coplanar partner gives. All these orbits
+% are sun-synchronous, so they precess together and the 25 deg offset
+% never washes out: this penalty is permanent, not something that
+% averages away. It is the argument for launching AGAP-1 into a plane
+% matched to the partners it intends to serve. ----
+Create Spacecraft EO_3;
+EO_3.DateFormat       = UTCGregorian;
+EO_3.Epoch            = '01 Jan 2028 00:00:00.000';
+EO_3.CoordinateSystem = EarthMJ2000Eq;
+EO_3.DisplayStateType = BrouwerMeanLong;
+EO_3.BrouwerLongSMA  = 6928.14;
+EO_3.BrouwerLongECC  = 0.001;
+EO_3.BrouwerLongINC  = 97.593;
+EO_3.BrouwerLongRAAN = 25;
+EO_3.BrouwerLongAOP  = 0;
+EO_3.BrouwerLongMA   = 0;
+EO_3.DryMass          = 100;
+EO_3.Cd               = 2.2;
+EO_3.Cr               = 1.8;
+EO_3.DragArea         = 1.2;
+EO_3.SRPArea          = 1.2;
+EO_3.Id               = 'EO-3';
+EO_3.OrbitColor       = Cyan;
+
+%----------------------------------------
+%---------- ForceModel / Propagator
+%----------------------------------------
+
+Create ForceModel VizProp_ForceModel;
+VizProp_ForceModel.CentralBody                      = Earth;
+VizProp_ForceModel.PrimaryBodies                    = {Earth};
+VizProp_ForceModel.GravityField.Earth.PotentialFile = 'JGM2.cof';
+VizProp_ForceModel.GravityField.Earth.Degree        = 21;
+VizProp_ForceModel.GravityField.Earth.Order         = 21;
+VizProp_ForceModel.GravityField.Earth.TideModel     = 'None';
+VizProp_ForceModel.PointMasses                      = {Luna, Sun};
+VizProp_ForceModel.Drag.AtmosphereModel             = JacchiaRoberts;
+VizProp_ForceModel.Drag.F107                        = 150;
+VizProp_ForceModel.Drag.F107A                       = 150;
+VizProp_ForceModel.Drag.MagneticIndex               = 3;
+VizProp_ForceModel.SRP                              = On;
+VizProp_ForceModel.RelativisticCorrection           = Off;
+VizProp_ForceModel.ErrorControl                     = RSSStep;
+
+Create Propagator VizProp;
+VizProp.FM              = VizProp_ForceModel;
+VizProp.Type            = RungeKutta89;
+VizProp.InitialStepSize = 5;
+VizProp.Accuracy        = 1e-11;
+VizProp.MinStep         = 0.001;
+VizProp.MaxStep         = 5;
+VizProp.MaxStepAttempts = 50;
+
+%----------------------------------------
+%---------- View
+%----------------------------------------
+
+% VIEW BLOCK WRITTEN AS AN EXPLICIT OpenFramesInterface + OpenFramesView
+% PAIR, copied field for field from EE298_Lab01_Javillo_script, which is
+% the one configuration on this machine where the toolbar play/pause and
+% speed slider are known to work. Relying on the libOVtoOFI plugin to
+% auto-convert a plain OrbitView produced a view whose playback started
+% and immediately stopped. DrawTrajectory and the paired OpenFramesView
+% object are the fields the auto-conversion does not supply.
+% PlaybackTimeScale is mission seconds per real second: 600 = 10 min of
+% mission per real second. Lower it to animate slower.
+Create OpenFramesInterface Arch2_Viz;
+Arch2_Viz.SolverIterations = Current;
+Arch2_Viz.UpperLeft = [ 0.2428571428571429 0.03451882845188285 ];
+Arch2_Viz.Size = [ 0.5081632653061224 0.5606694560669456 ];
+Arch2_Viz.RelativeZOrder = 276;
+Arch2_Viz.Maximized = false;
+Arch2_Viz.Add = {AGAP1a, AGAP1b, AGAP1c, AGAP1d, AGAP1e, AGAP1f, EO_1, EO_2, EO_3, Earth};
+Arch2_Viz.View = {Arch2_Viz_View};
+Arch2_Viz.CoordinateSystem = EarthMJ2000Eq;
+Arch2_Viz.DrawObject = [ true true true true true true true true true true ];
+Arch2_Viz.DrawTrajectory = [ true true true true true true true true true true ];
+Arch2_Viz.DrawAxes = [ false false false false false false false false false false ];
+Arch2_Viz.DrawXYPlane = [ false false false false false false false false false false ];
+Arch2_Viz.DrawLabel = [ true true true true true true true true true true ];
+Arch2_Viz.DrawUsePropLabel = [ false false false false false false false false false false ];
+Arch2_Viz.DrawCenterPoint = [ true true true true true true true true true true ];
+Arch2_Viz.DrawEndPoints = [ true true true true true true true true true true ];
+Arch2_Viz.DrawVelocity = [ false false false false false false false false false false ];
+Arch2_Viz.DrawGrid = [ false false false false false false false false false false ];
+Arch2_Viz.DrawLineWidth = [ 2 2 2 2 2 2 2 2 2 2 ];
+Arch2_Viz.DrawMarkerSize = [ 10 10 10 10 10 10 10 10 10 10 ];
+Arch2_Viz.DrawFontSize = [ 20 20 20 20 20 20 20 20 20 20 ];
+Arch2_Viz.Axes = On;
+Arch2_Viz.AxesLength = 12756.2726;
+Arch2_Viz.AxesLabels = On;
+Arch2_Viz.FrameLabel = Off;
+Arch2_Viz.XYPlane = Off;
+Arch2_Viz.EclipticPlane = Off;
+Arch2_Viz.EnableStars = On;
+Arch2_Viz.StarCatalog = 'inp_StarsHYGv3.txt';
+Arch2_Viz.StarCount = 40000;
+Arch2_Viz.MinStarMag = -2;
+Arch2_Viz.MaxStarMag = 6;
+Arch2_Viz.MinStarPixels = 1;
+Arch2_Viz.MaxStarPixels = 10;
+Arch2_Viz.MinStarDimRatio = 0.5;
+Arch2_Viz.ShowPlot = true;
+Arch2_Viz.ShowToolbar = true;
+Arch2_Viz.SolverIterLastN = 1;
+Arch2_Viz.ShowVR = false;
+Arch2_Viz.PlaybackTimeScale = 600;
+Arch2_Viz.MultisampleAntiAliasing = On;
+Arch2_Viz.MSAASamples = 2;
+Arch2_Viz.DrawFontPosition = {'Top-Right', 'Top-Right', 'Top-Right', 'Top-Right', 'Top-Right', 'Top-Right', 'Top-Right', 'Top-Right', 'Top-Right', 'Top-Right'};
+
+Create OpenFramesView Arch2_Viz_View;
+Arch2_Viz_View.ViewFrame = CoordinateSystem;
+Arch2_Viz_View.ViewTrajectory = Off;
+Arch2_Viz_View.InertialFrame = Off;
+Arch2_Viz_View.SetDefaultLocation = On;
+Arch2_Viz_View.DefaultEye = [ -30000 15000 12000 ];
+Arch2_Viz_View.DefaultCenter = [ 0 0 0 ];
+Arch2_Viz_View.DefaultUp = [ 0 0 1 ];
+Arch2_Viz_View.SetCurrentLocation = Off;
+Arch2_Viz_View.FOVy = 45;
+
+%----------------------------------------
+%---------- Mission Sequence
+%----------------------------------------
+
+BeginMissionSequence;
+
+% 4.5 node revolutions. Node period at 750 km is 99.82 min, so 27000 s
+% is long enough for EO_1 to enter the string alongside node A and sweep
+% the whole 55 deg arc out past node F. That handoff from node to node
+% IS the distributed architecture, and it is the thing to watch.
+% About 5400 stored points at 5 s spacing.
+Propagate VizProp(AGAP1a, AGAP1b, AGAP1c, AGAP1d, AGAP1e, AGAP1f, ...
+                  EO_1, EO_2, EO_3) {AGAP1a.ElapsedSecs = 27000};

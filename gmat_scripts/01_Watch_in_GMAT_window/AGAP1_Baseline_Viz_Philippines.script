@@ -1,0 +1,404 @@
+%General Mission Analysis Tool(GMAT) Script
+%--------------------------------------------------------------------------
+% AGAP-1 baseline (ring + three PhilSA partners): VIEW-ONLY script for slow, smooth animation.
+% Spacecraft and stations are copied from AGAP1_WPS_Ring60_750km_Svalbard_10d.script (A to F = ring, EO_1 to EO_3 = partners).
+%
+% HOW TO SLOW THE ANIMATION
+%  1. Data spacing: MaxStep = 1 below stores a point every second, so the slowest possible playback is about 60x
+%     (one stored point per frame at about 60 frames a second). With MaxStep = 5 the floor is 300x; with the 60 s
+%     points of the analysis scripts it is 3600x. The analysis scripts store one every 60 s
+%     over 10 days, and playback cannot advance slower than one stored point per frame, so the speed
+%     control stops responding there. That is why those scripts cannot be slowed down.
+%  2. PlaybackTimeScale (in the view block) is mission seconds per real second. 600 = 10 min per second.
+%     Lower it to go slower: 120 = 2 min per second, 60 = 1 min per second. The toolbar slider scales it.
+%  3. Run length: the Propagate at the bottom ends at 12000 s (about 3.3 orbits). Change that number to see
+%     more or less. 34300 s reaches the time when a partner passes over the WPS points.
+% This script produces no analysis. Use the *_10d.script files for numbers.
+%--------------------------------------------------------------------------
+
+%----------------------------------------
+
+Create Spacecraft AGAP1a;
+AGAP1a.DateFormat       = UTCGregorian;
+AGAP1a.Epoch            = '01 Jan 2028 00:00:00.000';
+AGAP1a.CoordinateSystem = EarthMJ2000Eq;
+AGAP1a.DisplayStateType = BrouwerMeanLong;
+AGAP1a.BrouwerLongSMA              = 7128.14;
+AGAP1a.BrouwerLongECC              = 0.001;
+AGAP1a.BrouwerLongINC              = 98.393;
+AGAP1a.BrouwerLongRAAN             = 0;
+AGAP1a.BrouwerLongAOP              = 0;
+AGAP1a.BrouwerLongMA               = 0;
+AGAP1a.DryMass          = 120;
+AGAP1a.Cd               = 2.2;
+AGAP1a.Cr               = 1.8;
+AGAP1a.DragArea         = 1.8;
+AGAP1a.SRPArea          = 1.8;
+AGAP1a.Id               = 'AGAP1-A';
+AGAP1a.OrbitColor       = Yellow;
+
+Create Spacecraft AGAP1b;
+AGAP1b.DateFormat       = UTCGregorian;
+AGAP1b.Epoch            = '01 Jan 2028 00:00:00.000';
+AGAP1b.CoordinateSystem = EarthMJ2000Eq;
+AGAP1b.DisplayStateType = BrouwerMeanLong;
+AGAP1b.BrouwerLongSMA              = 7128.14;
+AGAP1b.BrouwerLongECC              = 0.001;
+AGAP1b.BrouwerLongINC              = 98.393;
+AGAP1b.BrouwerLongRAAN             = 0;
+AGAP1b.BrouwerLongAOP              = 0;
+AGAP1b.BrouwerLongMA               = 60;
+AGAP1b.DryMass          = 120;
+AGAP1b.Cd               = 2.2;
+AGAP1b.Cr               = 1.8;
+AGAP1b.DragArea         = 1.8;
+AGAP1b.SRPArea          = 1.8;
+AGAP1b.Id               = 'AGAP1-B';
+AGAP1b.OrbitColor       = Red;
+
+Create Spacecraft AGAP1c;
+AGAP1c.DateFormat       = UTCGregorian;
+AGAP1c.Epoch            = '01 Jan 2028 00:00:00.000';
+AGAP1c.CoordinateSystem = EarthMJ2000Eq;
+AGAP1c.DisplayStateType = BrouwerMeanLong;
+AGAP1c.BrouwerLongSMA              = 7128.14;
+AGAP1c.BrouwerLongECC              = 0.001;
+AGAP1c.BrouwerLongINC              = 98.393;
+AGAP1c.BrouwerLongRAAN             = 0;
+AGAP1c.BrouwerLongAOP              = 0;
+AGAP1c.BrouwerLongMA               = 120;
+AGAP1c.DryMass          = 120;
+AGAP1c.Cd               = 2.2;
+AGAP1c.Cr               = 1.8;
+AGAP1c.DragArea         = 1.8;
+AGAP1c.SRPArea          = 1.8;
+AGAP1c.Id               = 'AGAP1-C';
+AGAP1c.OrbitColor       = Green;
+
+Create Spacecraft AGAP1d;
+AGAP1d.DateFormat       = UTCGregorian;
+AGAP1d.Epoch            = '01 Jan 2028 00:00:00.000';
+AGAP1d.CoordinateSystem = EarthMJ2000Eq;
+AGAP1d.DisplayStateType = BrouwerMeanLong;
+AGAP1d.BrouwerLongSMA              = 7128.14;
+AGAP1d.BrouwerLongECC              = 0.001;
+AGAP1d.BrouwerLongINC              = 98.393;
+AGAP1d.BrouwerLongRAAN             = 0;
+AGAP1d.BrouwerLongAOP              = 0;
+AGAP1d.BrouwerLongMA               = 180;
+AGAP1d.DryMass          = 120;
+AGAP1d.Cd               = 2.2;
+AGAP1d.Cr               = 1.8;
+AGAP1d.DragArea         = 1.8;
+AGAP1d.SRPArea          = 1.8;
+AGAP1d.Id               = 'AGAP1-D';
+AGAP1d.OrbitColor       = Cyan;
+
+Create Spacecraft AGAP1e;
+AGAP1e.DateFormat       = UTCGregorian;
+AGAP1e.Epoch            = '01 Jan 2028 00:00:00.000';
+AGAP1e.CoordinateSystem = EarthMJ2000Eq;
+AGAP1e.DisplayStateType = BrouwerMeanLong;
+AGAP1e.BrouwerLongSMA              = 7128.14;
+AGAP1e.BrouwerLongECC              = 0.001;
+AGAP1e.BrouwerLongINC              = 98.393;
+AGAP1e.BrouwerLongRAAN             = 0;
+AGAP1e.BrouwerLongAOP              = 0;
+AGAP1e.BrouwerLongMA               = 240;
+AGAP1e.DryMass          = 120;
+AGAP1e.Cd               = 2.2;
+AGAP1e.Cr               = 1.8;
+AGAP1e.DragArea         = 1.8;
+AGAP1e.SRPArea          = 1.8;
+AGAP1e.Id               = 'AGAP1-E';
+AGAP1e.OrbitColor       = Magenta;
+
+Create Spacecraft AGAP1f;
+AGAP1f.DateFormat       = UTCGregorian;
+AGAP1f.Epoch            = '01 Jan 2028 00:00:00.000';
+AGAP1f.CoordinateSystem = EarthMJ2000Eq;
+AGAP1f.DisplayStateType = BrouwerMeanLong;
+AGAP1f.BrouwerLongSMA              = 7128.14;
+AGAP1f.BrouwerLongECC              = 0.001;
+AGAP1f.BrouwerLongINC              = 98.393;
+AGAP1f.BrouwerLongRAAN             = 0;
+AGAP1f.BrouwerLongAOP              = 0;
+AGAP1f.BrouwerLongMA               = 300;
+AGAP1f.DryMass          = 120;
+AGAP1f.Cd               = 2.2;
+AGAP1f.Cr               = 1.8;
+AGAP1f.DragArea         = 1.8;
+AGAP1f.SRPArea          = 1.8;
+AGAP1f.Id               = 'AGAP1-F';
+AGAP1f.OrbitColor       = Orange;
+
+%----------------------------------------
+%---------- Partner EO satellites (identical to Architecture 1)
+%----------------------------------------
+
+% ---- Partner EO-1: 400 km SSO, coplanar with the AGAP host orbit.
+% This one is the workhorse of the illustration. Sitting 350 km below
+% both the Arch 2 nodes and the Arch 1 hub, it is the fastest
+% of the three and laps the host often: every 21.2 h against the hub.
+% Its mean anomaly is tuned so the first conjunction lands 35 min into
+% the Architecture 1 view window, and so that in Architecture 2 it
+% enters the string at node A and sweeps the full 55 deg arc out past
+% node F inside that view window. ----
+Create Spacecraft EO_1;
+EO_1.DateFormat       = UTCGregorian;
+EO_1.Epoch            = '01 Jan 2028 00:00:00.000';
+EO_1.CoordinateSystem = EarthMJ2000Eq;
+EO_1.DisplayStateType = BrouwerMeanLong;
+EO_1.BrouwerLongSMA  = 6878.14;
+EO_1.BrouwerLongECC  = 0.001;
+EO_1.BrouwerLongINC  = 97.401;
+EO_1.BrouwerLongRAAN = 0;
+EO_1.BrouwerLongAOP  = 0;
+EO_1.BrouwerLongMA   = 0;
+EO_1.DryMass          = 80;
+EO_1.Cd               = 2.2;
+EO_1.Cr               = 1.8;
+EO_1.DragArea         = 1.0;
+EO_1.SRPArea          = 1.0;
+EO_1.Id               = 'EO-1';
+EO_1.OrbitColor       = Red;
+
+% ---- Partner EO-2: 500 km SSO, coplanar, phased to arrive late.
+% Its conjunction with the Arch 1 hub falls about 150 min into the view
+% window, well after EO_1 has come and gone, so the hub is seen serving
+% two different partners in sequence rather than one. Against the Arch 2
+% string it closes much more slowly and reaches node A only near the end
+% of that window, which is the second partner arriving. ----
+Create Spacecraft EO_2;
+EO_2.DateFormat       = UTCGregorian;
+EO_2.Epoch            = '01 Jan 2028 00:00:00.000';
+EO_2.CoordinateSystem = EarthMJ2000Eq;
+EO_2.DisplayStateType = BrouwerMeanLong;
+EO_2.BrouwerLongSMA  = 6878.14;
+EO_2.BrouwerLongECC  = 0.001;
+EO_2.BrouwerLongINC  = 97.401;
+EO_2.BrouwerLongRAAN = 0;
+EO_2.BrouwerLongAOP  = 0;
+EO_2.BrouwerLongMA   = 120;
+EO_2.DryMass          = 100;
+EO_2.Cd               = 2.2;
+EO_2.Cr               = 1.8;
+EO_2.DragArea         = 1.2;
+EO_2.SRPArea          = 1.2;
+EO_2.Id               = 'EO-2';
+EO_2.OrbitColor       = Green;
+
+% ---- Partner EO-3: 550 km SSO but 25 deg out of plane. This is the
+% counterexample and it is here on purpose. Two orbit planes with the
+% same inclination and different RAAN intersect along one line, so an
+% out-of-plane partner is reachable ONLY near that intersection and only
+% when both spacecraft happen to arrive there together. Everywhere else
+% the planes are tens of degrees apart and the link is impossible.
+% Access is therefore rare, brief and geometrically pinned, in contrast
+% to the long regular windows a coplanar partner gives. All these orbits
+% are sun-synchronous, so they precess together and the 25 deg offset
+% never washes out: this penalty is permanent, not something that
+% averages away. It is the argument for launching AGAP-1 into a plane
+% matched to the partners it intends to serve. ----
+Create Spacecraft EO_3;
+EO_3.DateFormat       = UTCGregorian;
+EO_3.Epoch            = '01 Jan 2028 00:00:00.000';
+EO_3.CoordinateSystem = EarthMJ2000Eq;
+EO_3.DisplayStateType = BrouwerMeanLong;
+EO_3.BrouwerLongSMA  = 6878.14;
+EO_3.BrouwerLongECC  = 0.001;
+EO_3.BrouwerLongINC  = 97.401;
+EO_3.BrouwerLongRAAN = 0;
+EO_3.BrouwerLongAOP  = 0;
+EO_3.BrouwerLongMA   = 240;
+EO_3.DryMass          = 100;
+EO_3.Cd               = 2.2;
+EO_3.Cr               = 1.8;
+EO_3.DragArea         = 1.2;
+EO_3.SRPArea          = 1.2;
+EO_3.Id               = 'EO-3';
+EO_3.OrbitColor       = Cyan;
+
+%----------------------------------------
+%---------- Ground segment (MCR slide 9)
+%----------------------------------------
+
+Create GroundStation GS_QC;
+GS_QC.CentralBody           = Earth;
+GS_QC.StateType             = Spherical;
+GS_QC.HorizonReference      = Ellipsoid;
+GS_QC.Location1             = 14.6500;
+GS_QC.Location2             = 121.0640;
+GS_QC.Location3             = 0.070;
+GS_QC.Id                    = 'QC';
+GS_QC.MinimumElevationAngle = 10;
+
+Create GroundStation GS_ILOILO;
+GS_ILOILO.CentralBody           = Earth;
+GS_ILOILO.StateType             = Spherical;
+GS_ILOILO.HorizonReference      = Ellipsoid;
+GS_ILOILO.Location1             = 10.7200;
+GS_ILOILO.Location2             = 122.5620;
+GS_ILOILO.Location3             = 0.010;
+GS_ILOILO.Id                    = 'ILOILO';
+GS_ILOILO.MinimumElevationAngle = 10;
+
+Create GroundStation GS_DAVAO;
+GS_DAVAO.CentralBody           = Earth;
+GS_DAVAO.StateType             = Spherical;
+GS_DAVAO.HorizonReference      = Ellipsoid;
+GS_DAVAO.Location1             = 7.0700;
+GS_DAVAO.Location2             = 125.6100;
+GS_DAVAO.Location3             = 0.030;
+GS_DAVAO.Id                    = 'DAVAO';
+GS_DAVAO.MinimumElevationAngle = 10;
+
+% Fix 2 test: high-latitude station. A polar SSO passes over it on nearly every orbit.
+Create GroundStation GS_SVALBARD;
+GS_SVALBARD.CentralBody           = Earth;
+GS_SVALBARD.StateType             = Spherical;
+GS_SVALBARD.HorizonReference      = Ellipsoid;
+GS_SVALBARD.Location1             = 78.2306;
+GS_SVALBARD.Location2             = 15.3894;
+GS_SVALBARD.Location3             = 0.500;
+GS_SVALBARD.Id                    = 'SVALBARD';
+GS_SVALBARD.MinimumElevationAngle = 10;
+
+%----------------------------------------
+%---------- ForceModel / Propagator
+%----------------------------------------
+
+%----------------------------------------
+%---------- ForceModel / Propagator (same physics as the analysis scripts, finer step)
+%----------------------------------------
+
+%---------- WPS monitoring points (45 deg elevation criterion), copied from the hub script
+Create GroundStation WPS_SCARBOROUGH;
+WPS_SCARBOROUGH.CentralBody           = Earth;
+WPS_SCARBOROUGH.StateType             = Spherical;
+WPS_SCARBOROUGH.HorizonReference      = Ellipsoid;
+WPS_SCARBOROUGH.Location1             = 15.18;
+WPS_SCARBOROUGH.Location2             = 117.76;
+WPS_SCARBOROUGH.Location3             = 0;
+WPS_SCARBOROUGH.Id                    = 'SCARBOROUGH';
+WPS_SCARBOROUGH.MinimumElevationAngle = 45;
+
+Create GroundStation WPS_PAGASA;
+WPS_PAGASA.CentralBody           = Earth;
+WPS_PAGASA.StateType             = Spherical;
+WPS_PAGASA.HorizonReference      = Ellipsoid;
+WPS_PAGASA.Location1             = 11.05;
+WPS_PAGASA.Location2             = 114.28;
+WPS_PAGASA.Location3             = 0;
+WPS_PAGASA.Id                    = 'PAGASA';
+WPS_PAGASA.MinimumElevationAngle = 45;
+
+Create GroundStation WPS_AYUNGIN;
+WPS_AYUNGIN.CentralBody           = Earth;
+WPS_AYUNGIN.StateType             = Spherical;
+WPS_AYUNGIN.HorizonReference      = Ellipsoid;
+WPS_AYUNGIN.Location1             = 9.73;
+WPS_AYUNGIN.Location2             = 115.87;
+WPS_AYUNGIN.Location3             = 0;
+WPS_AYUNGIN.Id                    = 'AYUNGIN';
+WPS_AYUNGIN.MinimumElevationAngle = 45;
+
+Create ForceModel VizProp_ForceModel;
+VizProp_ForceModel.CentralBody                      = Earth;
+VizProp_ForceModel.PrimaryBodies                    = {Earth};
+VizProp_ForceModel.GravityField.Earth.PotentialFile = 'JGM2.cof';
+VizProp_ForceModel.GravityField.Earth.Degree        = 21;
+VizProp_ForceModel.GravityField.Earth.Order         = 21;
+VizProp_ForceModel.GravityField.Earth.TideModel     = 'None';
+VizProp_ForceModel.PointMasses                      = {Luna, Sun};
+VizProp_ForceModel.Drag.AtmosphereModel             = JacchiaRoberts;
+VizProp_ForceModel.Drag.F107                        = 150;
+VizProp_ForceModel.Drag.F107A                       = 150;
+VizProp_ForceModel.Drag.MagneticIndex               = 3;
+VizProp_ForceModel.SRP                              = On;
+VizProp_ForceModel.RelativisticCorrection           = Off;
+VizProp_ForceModel.ErrorControl                     = RSSStep;
+
+Create Propagator VizProp;
+VizProp.FM              = VizProp_ForceModel;
+VizProp.Type            = RungeKutta89;
+VizProp.InitialStepSize = 1;
+VizProp.Accuracy        = 1e-11;
+VizProp.MinStep         = 0.001;
+VizProp.MaxStep         = 1;
+VizProp.MaxStepAttempts = 50;
+
+%----------------------------------------
+%---------- View (explicit OpenFramesInterface + OpenFramesView, copied from AGAP1_Arch2_Viz.script)
+%----------------------------------------
+
+% PRESET 2: Philippines view. The frame turns with the Earth (EarthFixed), so the stations and the three WPS points stand
+% still and the satellites sweep past. The DEFAULT VIEW IS ON THE WPS: the eye is 10500 km from the Earth's centre (about 4100 km up) straight above 12 N 116 E,
+% the middle of the three monitoring points, looking down, north up. The view spans about 2500 km, so the three points and the three
+% Philippine stations are in frame. To zoom out, make DefaultEye longer along the same direction (for example [ -6860 14066 3326 ]). Runs 38000 s so the partner passes at
+% about 9.5 h (34300 s) are included; at 120x that is about 5 minutes of viewing.
+Create OpenFramesInterface Base_Viz;
+Base_Viz.SolverIterations = Current;
+Base_Viz.UpperLeft = [ 0.2428571428571429 0.03451882845188285 ];
+Base_Viz.Size = [ 0.5081632653061224 0.5606694560669456 ];
+Base_Viz.RelativeZOrder = 276;
+Base_Viz.Maximized = false;
+Base_Viz.Add = {AGAP1a, AGAP1b, AGAP1c, AGAP1d, AGAP1e, AGAP1f, EO_1, EO_2, EO_3, GS_QC, GS_ILOILO, GS_DAVAO, WPS_SCARBOROUGH, WPS_PAGASA, WPS_AYUNGIN, Earth};
+Base_Viz.View = {Base_Viz_View};
+Base_Viz.CoordinateSystem = EarthFixed;
+Base_Viz.DrawObject = [ true true true true true true true true true true true true true true true true ];
+Base_Viz.DrawTrajectory = [ true true true true true true true true true false false false false false false false ];
+Base_Viz.DrawAxes = [ false false false false false false false false false false false false false false false false ];
+Base_Viz.DrawXYPlane = [ false false false false false false false false false false false false false false false false ];
+Base_Viz.DrawLabel = [ true true true true true true true true true true true true true true true false ];
+Base_Viz.DrawUsePropLabel = [ false false false false false false false false false false false false false false false false ];
+Base_Viz.DrawCenterPoint = [ true true true true true true true true true true true true true true true true ];
+Base_Viz.DrawEndPoints = [ true true true true true true true true true true true true true true true true ];
+Base_Viz.DrawVelocity = [ false false false false false false false false false false false false false false false false ];
+Base_Viz.DrawGrid = [ false false false false false false false false false false false false false false false false ];
+Base_Viz.DrawLineWidth = [ 2 2 2 2 2 2 2 2 2 1 1 1 1 1 1 1 ];
+Base_Viz.DrawMarkerSize = [ 10 10 10 10 10 10 10 10 10 7 7 7 7 7 7 7 ];
+Base_Viz.DrawFontSize = [ 18 18 18 18 18 18 18 18 18 11 11 11 11 11 11 11 ];
+Base_Viz.Axes = On;
+Base_Viz.AxesLength = 12756.2726;
+Base_Viz.AxesLabels = On;
+Base_Viz.FrameLabel = Off;
+Base_Viz.XYPlane = Off;
+Base_Viz.EclipticPlane = Off;
+Base_Viz.EnableStars = On;
+Base_Viz.StarCatalog = 'inp_StarsHYGv3.txt';
+Base_Viz.StarCount = 40000;
+Base_Viz.MinStarMag = -2;
+Base_Viz.MaxStarMag = 6;
+Base_Viz.MinStarPixels = 1;
+Base_Viz.MaxStarPixels = 10;
+Base_Viz.MinStarDimRatio = 0.5;
+Base_Viz.ShowPlot = true;
+Base_Viz.ShowToolbar = true;
+Base_Viz.SolverIterLastN = 1;
+Base_Viz.ShowVR = false;
+Base_Viz.PlaybackTimeScale = 120;
+Base_Viz.MultisampleAntiAliasing = On;
+Base_Viz.MSAASamples = 2;
+Base_Viz.DrawFontPosition = {'Top-Right', 'Top-Right', 'Top-Right', 'Top-Right', 'Top-Right', 'Top-Right', 'Top-Right', 'Top-Right', 'Top-Right', 'Top-Right', 'Top-Right', 'Top-Right', 'Top-Right', 'Top-Right', 'Top-Right', 'Top-Right'};
+
+Create OpenFramesView Base_Viz_View;
+Base_Viz_View.ViewFrame = CoordinateSystem;
+Base_Viz_View.ViewTrajectory = Off;
+Base_Viz_View.InertialFrame = Off;
+Base_Viz_View.SetDefaultLocation = On;
+Base_Viz_View.DefaultEye = [ -4502 9231 2183 ];
+Base_Viz_View.DefaultCenter = [ 0 0 0 ];
+Base_Viz_View.DefaultUp = [ 0 0 1 ];
+Base_Viz_View.SetCurrentLocation = Off;
+Base_Viz_View.FOVy = 35;
+
+%----------------------------------------
+%---------- Mission Sequence
+%----------------------------------------
+
+BeginMissionSequence;
+
+% 38000 s covers the first partner pass over the WPS points (about 34300 s).
+Propagate VizProp(AGAP1a, AGAP1b, AGAP1c, AGAP1d, AGAP1e, AGAP1f, ...
+                  EO_1, EO_2, EO_3) {AGAP1a.ElapsedSecs = 38000};
